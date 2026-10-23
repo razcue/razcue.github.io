@@ -76,6 +76,10 @@ export default [
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
+      // TypeScript already reports undefined names (astro check / tsc), and
+      // no-undef doesn't know browser and DOM types; typescript-eslint
+      // recommends turning it off for TS files
+      'no-undef': 'off',
     },
   },
   {

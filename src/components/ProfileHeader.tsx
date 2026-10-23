@@ -10,7 +10,7 @@ export default function ProfileHeader({ locale }: ProfileHeaderProps) {
   return (
     <div className="flex items-center justify-between gap-8 lg:space-y-4">
       <div className="space-y-1 lg:space-y-4 flex-0 w-fit lg:flex-1">
-        <p className="text-accent/80 text-xs md:text-base font-medium mb-2">
+        <p className="text-accent text-xs md:text-base font-medium mb-2">
           {t.hero.greeting}
         </p>
 
@@ -27,7 +27,7 @@ export default function ProfileHeader({ locale }: ProfileHeaderProps) {
               href="https://github.com/razcue"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label={t.a11y.github}
             />
           </div>
         </div>

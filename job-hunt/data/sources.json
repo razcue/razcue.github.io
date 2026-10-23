@@ -15,7 +15,8 @@
       "Remote talent platforms that only hire in countries where they have an entity (e.g. 'Colombia, Mexico, Argentina') are not eligible from Cuba",
       "Local boards (InfoJobs, Tecnoempleo, OCC, Computrabajo, SEEK…) mostly list jobs for people who already have work rights: shortlist only postings that say they sponsor visas or support relocation",
       "For Track A, prefer postings that mention visa sponsorship, relocation package or dependants",
-      "Add new sources here only if they publish postings that can be read and linked; skip homepages that only market developers to clients"
+      "Add new sources here only if they publish postings that can be read and linked; skip homepages that only market developers to clients",
+      "Ashby and Lever application forms often mark LinkedIn as required. Check the form early; prefer sources where you apply by email, through the platform itself (Get on Board, Arc, Relocate.me) or via company forms without a required LinkedIn field"
     ],
     "excluded": "Companies from Relocate.me and its handbook left out for deal-breakers: The Workshop, Betsson (gambling); Magic Square, BytePitch, Uphold (crypto/blockchain); Exness, XM, MetaQuotes, FxPro (forex trading). Left out for having no findable careers page: EXADS, Palta, Vivid Money."
   },

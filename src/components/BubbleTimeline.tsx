@@ -60,7 +60,7 @@ const entries: Record<'en' | 'es', TimelineEntry[]> = {
       mood: 'bear',
       headline: 'The institutions weigh in',
       detail:
-        'IMF, Australia\'s central bank and Ray Dalio warn of a bust. OpenAI run-rate ~$50B disappoints. Anthropic IPO slips to November.',
+        "IMF, Australia's central bank and Ray Dalio warn of a bust. OpenAI run-rate ~$50B disappoints. Anthropic IPO slips to November.",
     },
   ],
   es: [
@@ -117,8 +117,18 @@ const entries: Record<'en' | 'es', TimelineEntry[]> = {
 };
 
 const labels = {
-  en: { title: 'Seven Months of the AI Bubble Debate', bull: 'Bullish', bear: 'Bearish', mixed: 'Mixed' },
-  es: { title: 'Siete meses del debate de la burbuja de IA', bull: 'Alcista', bear: 'Bajista', mixed: 'Mixto' },
+  en: {
+    title: 'Seven Months of the AI Bubble Debate',
+    bull: 'Bullish',
+    bear: 'Bearish',
+    mixed: 'Mixed',
+  },
+  es: {
+    title: 'Siete meses del debate de la burbuja de IA',
+    bull: 'Alcista',
+    bear: 'Bajista',
+    mixed: 'Mixto',
+  },
 };
 
 const moodStyles: Record<Mood, { dot: string; text: string }> = {

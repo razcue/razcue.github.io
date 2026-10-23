@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type ToastType = 'download' | 'chat' | null;
+type ToastType = 'download' | 'chat' | null;
 
 interface ToastState {
   activeToast: ToastType;
@@ -25,8 +25,12 @@ export const useToastStore = create<ToastState>((set, get) => {
 
     if (activeDialog || activeToast) return;
 
-    const downloadTime = downloadDismissed ? now - parseInt(downloadDismissed) : ONE_HOUR_MS + 1;
-    const chatTime = chatDismissed ? now - parseInt(chatDismissed) : ONE_HOUR_MS + 1;
+    const downloadTime = downloadDismissed
+      ? now - parseInt(downloadDismissed)
+      : ONE_HOUR_MS + 1;
+    const chatTime = chatDismissed
+      ? now - parseInt(chatDismissed)
+      : ONE_HOUR_MS + 1;
 
     if (!downloadDismissed || downloadTime > ONE_HOUR_MS) {
       set({ activeToast: 'download' });

@@ -21,13 +21,13 @@ Find a few good, reachable openings and prepare a strong application for each on
 
 Read these fresh on every run:
 
-| File | What it gives you |
-|---|---|
-| `job-hunt/preferences.md` (private) | Family situation, relocation and remote priorities, destination criteria, salary floor, countries to prefer or avoid |
-| `resume-build/KNOWLEDGE_BASE.md` / `KNOWLEDGE_BASE.es.md` | Experience, skills, achievements (source of truth for claims) |
-| `resume-build/configs/default.json` | Base resume and target keywords |
-| `src/i18n/en.ts` (job status section) | Current target roles and availability shown on the site |
-| `job-hunt/data/sources.json` | Job boards, talent platforms and careers pages |
+| File                                                      | What it gives you                                                                                                    |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `job-hunt/preferences.md` (private)                       | Family situation, relocation and remote priorities, destination criteria, salary floor, countries to prefer or avoid |
+| `resume-build/KNOWLEDGE_BASE.md` / `KNOWLEDGE_BASE.es.md` | Experience, skills, achievements (source of truth for claims)                                                        |
+| `resume-build/configs/default.json`                       | Base resume and target keywords                                                                                      |
+| `src/i18n/en.ts` (job status section)                     | Current target roles and availability shown on the site                                                              |
+| `job-hunt/data/sources.json`                              | Job boards, talent platforms and careers pages                                                                       |
 
 If `job-hunt/preferences.md` is missing, copy `job-hunt/preferences.example.md` to it and ask Rayko to fill it in before searching.
 
@@ -35,7 +35,7 @@ If `job-hunt/preferences.md` is missing, copy `job-hunt/preferences.example.md` 
 
 Run two tracks. Track A is the priority. Track B gives income and stability, and in some countries a remote job can itself support a residence permit. Flag that only after verifying it per Rule 7.
 
-- **Track A: Relocation with sponsorship.** Roles that sponsor a work visa for Rayko *and* his dependents.
+- **Track A: Relocation with sponsorship.** Roles that sponsor a work visa for Rayko _and_ his dependents.
   Example queries: `"visa sponsorship" "relocation" senior frontend`, `"relocation package" Vue developer`, `"we sponsor visas" full stack engineer`, plus the destinations listed in preferences.
 - **Track B: Remote.** Roles open to hiring from Cuba (worldwide or LATAM, or contractors through a platform that can pay people in Cuba). Rank higher the remote roles that state a path to relocation or sponsorship later ("remote first, then relocate"); label them **B→A** in the shortlist.
   Example queries: `"Vue.js" OR "Nuxt" remote LATAM`, `"senior frontend" remote worldwide`, `"desarrollador frontend" remoto Vue`.
@@ -44,17 +44,18 @@ Also check the boards in `sources.json` (use each source's `track` and `cuba_eli
 
 **Open each posting and read it in full.** Never shortlist from a search snippet. For every candidate, collect evidence (quote the posting):
 
-| Check | Pass when |
-|---|---|
-| **Open** | Posted within ~30 days and not marked closed |
-| **Eligible from Cuba** | Track A: sponsorship explicitly offered, with no nationality restriction. Track B: worldwide / anywhere / LATAM without a country list that excludes Cuba |
-| **Hiring restrictions** | No sign the company can't hire or pay people in Cuba (US payroll only, country list without Cuba, "must reside in…", "must already have work authorization") |
-| **Stack fit** | Most of the required stack is in the knowledge base. If not, a promising job goes to Step 3; don't reject it straight away |
-| **Seniority fit** | The levels listed in `preferences.md` (including any "only if…" conditions) |
-| **Role and setup** | Role type, employer type and work mode match `preferences.md`; use its order of preference for ranking |
-| **Deal-breakers** | None of the deal-breakers in `preferences.md` apply (e.g. night-hours overlap, long unpaid tests, excluded industries) |
-| **Pay** | Meets the minimums in `preferences.md`; for relocation, judge against the local cost of living for the family |
-| **Real channel** | There's a clear way to apply: an application form, a named recruiter, or an address shown in the posting |
+| Check                   | Pass when                                                                                                                                                                                                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Open**                | Posted within ~30 days and not marked closed                                                                                                                                                                                                                                |
+| **Eligible from Cuba**  | Track A: sponsorship explicitly offered, with no nationality restriction. Track B: worldwide / anywhere / LATAM without a country list that excludes Cuba                                                                                                                   |
+| **Hiring restrictions** | No sign the company can't hire or pay people in Cuba (US payroll only, country list without Cuba, "must reside in…", "must already have work authorization")                                                                                                                |
+| **Stack fit**           | Most of the required stack is in the knowledge base. If not, a promising job goes to Step 3; don't reject it straight away                                                                                                                                                  |
+| **Seniority fit**       | The levels listed in `preferences.md` (including any "only if…" conditions)                                                                                                                                                                                                 |
+| **Role and setup**      | Role type, employer type and work mode match `preferences.md`; use its order of preference for ranking                                                                                                                                                                      |
+| **Deal-breakers**       | None of the deal-breakers in `preferences.md` apply (e.g. night-hours overlap, long unpaid tests, excluded industries)                                                                                                                                                      |
+| **Pay**                 | Meets the minimums in `preferences.md`; for relocation, judge against the local cost of living for the family                                                                                                                                                               |
+| **Real channel**        | There's a clear way to apply: an application form, a named recruiter, or an address shown in the posting                                                                                                                                                                    |
+| **Application form**    | Open the actual application form before shortlisting and note any required field Rayko can't fill truthfully (e.g. LinkedIn, see `preferences.md`). Don't reject for this alone: apply the _Blocked form fields_ steps below. Never fill a required field with a substitute |
 
 For Track A jobs, also record the **family relocation package**. Mark each item ✅ stated, ❓ not mentioned (ask in interview), or ❌ excluded:
 
@@ -67,7 +68,16 @@ For Track A jobs, also record the **family relocation package**. Mark each item 
 
 And rate the **destination** against the criteria in `preferences.md` (climate, healthcare, education, lifestyle, Latin community / friendliness, IT market). Give one short line per criterion, from current sources, not stereotypes.
 
-Skip anything that fails *Open*, *Eligible*, *Real channel* or *Deal-breakers*, or whose destination is on the "Avoid" list. Write down the reason in the shortlist's "Rejected" section so Rayko can override it.
+**Blocked form fields (e.g. required LinkedIn).** When the form requires something Rayko doesn't have, look for another channel before giving up, in this order:
+
+1. **Another way to apply in the posting or careers page:** an email address, a "send us your CV" option, or a general talent pool form that doesn't require the field.
+2. **The same job on another platform** whose form doesn't require it (company site vs. ATS page, Get on Board, Arc, Relocate.me, Jaabz, Welcome to the Jungle, InfoJobs/Tecnoempleo…).
+3. **A named recruiter or hiring manager** in the posting or on the company's official site. Prepare a short email (in `email.md`) with the resume and a one-line note that Rayko has no LinkedIn profile and is sharing his portfolio and resume instead.
+4. **If none exists:** keep the job only if its fit is high. Mark it **"LinkedIn-locked"** in the shortlist's red flags, rank it below jobs with an open channel, and let Rayko decide.
+
+Never ask the employer to waive a field via the form itself, and never invent contacts.
+
+Skip anything that fails _Open_, _Eligible_, _Real channel_ or _Deal-breakers_, or whose destination is on the "Avoid" list. Write down the reason in the shortlist's "Rejected" section so Rayko can override it.
 
 ## Step 2: Shortlist (wait for approval)
 
@@ -87,7 +97,7 @@ Then **stop and ask which jobs to prepare** and ask the skill questions. Don't c
 The knowledge base may not list everything Rayko knows. Before rejecting a promising job, or when an accepted job asks for something the knowledge base doesn't cover:
 
 1. List each missing requirement (tool, domain, practice), grouped by job.
-2. Ask concise questions in **one** message, e.g. *"GraphQL (required by Acme): have you used it? Where, for how long, and what did you build?"*
+2. Ask concise questions in **one** message, e.g. _"GraphQL (required by Acme): have you used it? Where, for how long, and what did you build?"_
 3. Treat the answer as the only evidence:
    - **Yes, with details** → you may use it in this application, worded at the level he described.
    - **Some exposure** → mention only as familiarity, or leave it out.
@@ -151,5 +161,4 @@ Don't keep notes about which jobs were sent; Rayko tracks that in his email.
 - `job-hunt/preferences.md`: private preferences (git-ignored); `preferences.example.md` is the public template
 - `job-hunt/data/sources.json`: job boards, talent platforms and careers pages (public, no personal data)
 - `job-hunt/applications/`: private output (git-ignored)
-- `job-hunt/applications/_archive/`: old configs and tracking data from the previous autopilot workflow (private, reference only)
 - `resume-build/`: knowledge base, base resume config and PDF builder

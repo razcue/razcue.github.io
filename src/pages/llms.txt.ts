@@ -1,0 +1,53 @@
+import { getCollection } from 'astro:content';
+
+const baseUrl = 'https://razcue.github.io';
+
+// llms.txt (https://llmstxt.org): a plain-markdown summary of the site for LLMs
+// and AI search. Keep the profile in sync with resume-build/KNOWLEDGE_BASE.md.
+export async function GET() {
+  const posts = (
+    await getCollection(
+      'blog',
+      ({ data }) => data.locale === 'en' && !data.draft
+    )
+  ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  const postLines = posts
+    .map((post) => {
+      const slug = post.id.replace(/^en\//, '');
+      return `- [${post.data.title}](${baseUrl}/blog/${slug}/): ${post.data.description}`;
+    })
+    .join('\n');
+
+  const body = `# Rayko Azcue
+
+> Front End & Full Stack Engineer with 8+ years building scalable, performant web applications across SaaS, e-commerce and enterprise platforms. Expert in Vue, Nuxt, React and TypeScript, with backend experience in Laravel and Node.js. Focus areas: Core Web Vitals optimization, accessible UI and pragmatic component design.
+
+This is Rayko Azcue's personal portfolio and blog. The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
+
+- Open to global remote roles (English or Spanish, hours compatible with the Cuba time zone) and to relocation with family to Spain, Portugal, Latin America, Australia or other Mediterranean countries. Relocation requires visa sponsorship for the family.
+- Target roles: Frontend Developer (preferred), Full Stack Developer, Backend Developer, QA Automation.
+- Languages: Spanish (native), English (C1).
+
+## Profile
+
+- [Portfolio (English)](${baseUrl}/): about, experience, availability and contact form
+- [Portfolio (Spanish)](${baseUrl}/es/): the same content in Spanish
+- [Resume (PDF)](${baseUrl}/Rayko_Azcue_Resume.pdf): one-page resume
+- [CV (PDF)](${baseUrl}/Rayko_Azcue_CV.pdf): full CV
+
+## Blog
+
+${postLines}
+
+## Optional
+
+- [Blog index](${baseUrl}/blog/): all articles, filterable by tag
+- [RSS feed](${baseUrl}/rss.xml)
+- [GitHub](https://github.com/razcue): source code, including this site
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

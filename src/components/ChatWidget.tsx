@@ -66,6 +66,14 @@ export default function ChatWidget({
         }),
       });
 
+      if (response.status === 429) {
+        setMessages((prev) => [
+          ...prev,
+          { role: 'assistant', content: t.chat.rateLimitedMessage },
+        ]);
+        return;
+      }
+
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Failed to get response');
 
@@ -79,7 +87,7 @@ export default function ChatWidget({
         ...prev,
         {
           role: 'assistant',
-          content: 'Sorry, something went wrong. Please try again.',
+          content: t.chat.errorMessage,
         },
       ]);
     } finally {
@@ -187,7 +195,7 @@ function ChatContent({
           className="p-1 w-8 h-8 hover:bg-surface/20 rounded-lg transition-colors cursor-pointer"
           aria-label={t.chat.closeChat}
         >
-          <i className="i-tabler-x text-lg" />
+          <i className="i-tabler-x text-lg" aria-hidden="true" />
         </button>
       </div>
 
@@ -242,6 +250,8 @@ function ChatContent({
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             placeholder={t.chat.placeholder}
+            aria-label={t.a11y.chatInput}
+            maxLength={1000}
             disabled={isLoading}
             className="flex-1 px-4 py-2 bg-background border border-text-secondary rounded-full text-text text-sm placeholder-text-secondary focus:outline-none focus:border-0 focus:ring-2 focus:ring-accent"
           />
@@ -249,8 +259,9 @@ function ChatContent({
             type="submit"
             disabled={!input.trim() || isLoading}
             className="p-2 w-10 h-10 cursor-pointer bg-accent text-surface rounded-full hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            aria-label={t.a11y.sendMessage}
           >
-            <i className="i-tabler-send text-lg" />
+            <i className="i-tabler-send text-lg" aria-hidden="true" />
           </button>
         </div>
       </form>

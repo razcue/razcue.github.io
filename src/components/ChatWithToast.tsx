@@ -9,7 +9,13 @@ interface ChatWithToastProps {
 
 export default function ChatWithToast({ locale }: ChatWithToastProps) {
   const t = getTranslation(locale);
-  const { activeToast, activeDialog, openChatDialog, dismissToast, closeDialog } = useToastStore();
+  const {
+    activeToast,
+    activeDialog,
+    openChatDialog,
+    dismissToast,
+    closeDialog,
+  } = useToastStore();
   const isToastVisible = activeToast === 'chat';
   const isDialogVisible = activeDialog === 'chat';
   const [mounted, setMounted] = useState(false);
@@ -35,16 +41,21 @@ export default function ChatWithToast({ locale }: ChatWithToastProps) {
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={handleChatClick}
         className="text-text-secondary hover:text-accent transition-colors cursor-pointer"
+        aria-label={t.a11y.openChat}
+        aria-haspopup="dialog"
+        aria-expanded={isDialogVisible}
       >
-        <i className="i-tabler-message w-6 h-6" />
+        <i className="i-tabler-message w-6 h-6" aria-hidden="true" />
       </button>
 
       {isDialogVisible && (
         <div
           className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 hidden lg:block animate-fade-in"
           onClick={(e) => e.stopPropagation()}
+          data-chat-container
         >
           <div className="relative bg-surface border border-surface rounded-xl shadow-2xl w-96 h-[500px] flex flex-col">
             <div
@@ -58,13 +69,20 @@ export default function ChatWithToast({ locale }: ChatWithToastProps) {
                 boxShadow: '3px 3px 6px rgba(0,0,0,0.3)',
               }}
             />
-<ChatWidget isOpen={true} onOpen={handleCloseChat} locale={locale} />
+            <ChatWidget
+              isOpen={true}
+              onOpen={handleCloseChat}
+              locale={locale}
+            />
           </div>
         </div>
       )}
 
       {isDialogVisible && (
-        <div className="lg:hidden fixed inset-0 z-50 flex items-start justify-center pt-16 p-2">
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-start justify-center pt-16 p-2"
+          data-chat-container
+        >
           <ChatWidget isOpen={true} onOpen={handleCloseChat} locale={locale} />
         </div>
       )}
@@ -89,9 +107,7 @@ export default function ChatWithToast({ locale }: ChatWithToastProps) {
             />
             <div className="flex items-start gap-3">
               <div className="flex-1">
-                <p className="text-text text-sm">
-                  {t.chat.toastMessage}
-                </p>
+                <p className="text-text text-sm">{t.chat.toastMessage}</p>
                 <div className="flex flex-col gap-2 mt-3 w-full">
                   <button
                     onClick={handleChatClick}
@@ -108,10 +124,12 @@ export default function ChatWithToast({ locale }: ChatWithToastProps) {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={handleDismiss}
                 className="text-text-secondary hover:text-text transition-colors cursor-pointer"
+                aria-label={t.a11y.dismiss}
               >
-                <i className="i-tabler-x text-lg" />
+                <i className="i-tabler-x text-lg" aria-hidden="true" />
               </button>
             </div>
           </div>

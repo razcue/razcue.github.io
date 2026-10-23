@@ -85,8 +85,6 @@ export default function Navigation({ locale }: NavigationProps) {
     { id: 'about', label: t.nav.about },
     { id: 'experience', label: t.nav.experience },
     { id: 'open-to', label: t.nav.openTo },
-    // { id: 'projects', label: t.nav.projects },
-    // { id: 'this-site', label: t.nav.thisSite },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -134,27 +132,18 @@ export default function Navigation({ locale }: NavigationProps) {
         ))}
       </ul>
 
-      {/* Blog and Lab Links */}
+      {/* Blog Link */}
       <div className="pt-6 border-t border-surface">
         <ul className="space-y-4">
           <li>
             <a
-              href={locale === 'es' ? '/es/blog' : '/blog'}
+              href={locale === 'es' ? '/es/blog/' : '/blog/'}
               className="flex items-center gap-3 text-xl text-text-secondary hover:text-accent transition-colors group"
             >
               <i className="i-tabler-external-link w-5 h-5" />
               <span className="font-medium">{t.nav.blog}</span>
             </a>
           </li>
-          {/* <li>
-            <a
-              href={locale === 'es' ? '/es/lab' : '/lab'}
-              className="flex items-center gap-3 text-xl text-text-secondary hover:text-accent transition-colors group"
-            >
-              <i className="i-tabler-external-link w-5 h-5" />
-              <span className="font-medium">{t.nav.lab}</span>
-            </a>
-          </li> */}
         </ul>
       </div>
     </nav>

@@ -4,7 +4,7 @@ Modern, performant portfolio website built with Astro, React, and UnoCSS. Featur
 
 ## 🚀 Tech Stack
 
-- **Framework**: Astro 5.15.3 with React integration
+- **Framework**: Astro 6.4 with React integration
 - **Styling**: UnoCSS with Tailwind preset and Tabler icons
 - **Language**: TypeScript
 - **Content**: Astro Content Collections with MDX

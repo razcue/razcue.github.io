@@ -1,21 +1,36 @@
 import { useState, useEffect } from 'react';
-import {
-  getStoredTheme,
-  setStoredTheme,
-  applyTheme,
-  type Theme,
-} from '../utils/theme';
+import { setStoredTheme, applyTheme, type Theme } from '../utils/theme';
+import { getTranslation, type Locale } from '../utils/i18n';
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('dark');
-  const [mounted, setMounted] = useState(false);
+interface ThemeToggleProps {
+  locale: Locale;
+}
+
+export default function ThemeToggle({ locale }: ThemeToggleProps) {
+  const t = getTranslation(locale);
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    setMounted(true);
-    const initialTheme = getStoredTheme();
-    setTheme(initialTheme);
-    applyTheme(initialTheme);
+    // The inline script in BaseLayout already applied the theme before paint
+    setTheme(
+      document.documentElement.getAttribute('data-theme') === 'light'
+        ? 'light'
+        : 'dark'
+    );
   }, []);
+
+  // Rendered before hydration, when the theme isn't known yet
+  if (!theme) {
+    return (
+      <button
+        type="button"
+        className="p-2 rounded-lg text-text-secondary transition-colors cursor-pointer"
+        aria-label={t.a11y.toggleTheme}
+      >
+        <i className="i-tabler-moon h-6 w-6" aria-hidden="true" />
+      </button>
+    );
+  }
 
   const toggleTheme = () => {
     const newTheme: Theme = theme === 'dark' ? 'light' : 'dark';
@@ -24,26 +39,17 @@ export default function ThemeToggle() {
     applyTheme(newTheme);
   };
 
-  if (!mounted) {
-    return (
-      <button
-        className="p-2 rounded-lg transition-colors cursor-pointer"
-      >
-        <i className="i-tabler-moon h-4 md:h-5 w-4 md:w-5" />
-      </button>
-    );
-  }
-
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       className="p-2 rounded-lg text-text-secondary hover:text-accent transition-colors cursor-pointer"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={theme === 'dark' ? t.a11y.switchToLight : t.a11y.switchToDark}
     >
       {theme === 'dark' ? (
-        <i className="i-tabler-sun h-6 w-6" />
+        <i className="i-tabler-sun h-6 w-6" aria-hidden="true" />
       ) : (
-        <i className="i-tabler-moon h-6 w-6" />
+        <i className="i-tabler-moon h-6 w-6" aria-hidden="true" />
       )}
     </button>
   );

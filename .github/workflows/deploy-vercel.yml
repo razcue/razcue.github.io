@@ -5,36 +5,54 @@ on:
     branches: [master]
     paths:
       - 'api/**'
+      - 'resume-build/configs/default.json'
+      - 'src/i18n/en.ts'
+      - 'scripts/sync-api-profile.mjs'
       - '.github/workflows/deploy-vercel.yml'
   workflow_dispatch:
+
+concurrency:
+  group: 'vercel-api'
+  cancel-in-progress: false
+
+# Runtime secrets (GROQ_API_KEY, RESEND_API_KEY, optional ALEXA_SKILL_ID) are
+# set in the Vercel project's environment variables, not here. This workflow
+# only needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID.
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: api/package-lock.json
 
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+      # Fails the deploy if the chat/Alexa profile wasn't regenerated after
+      # the resume config or the site's i18n changed
+      - name: Check API profile is in sync
+        run: node scripts/sync-api-profile.mjs --check
 
       - name: Install API dependencies
-        run: cd api && npm install
+        run: npm ci
+        working-directory: api
 
-      - name: Pull Vercel Environment Information
-        run: cd api && vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      - name: Type-check
+        run: npx tsc --noEmit -p .
+        working-directory: api
+
+      - name: Pull Vercel environment information
+        run: npx --yes vercel@65 pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: api
 
       - name: Deploy to Vercel
-        run: cd api && vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: npx --yes vercel@65 deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: api

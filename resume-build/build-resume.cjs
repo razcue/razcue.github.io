@@ -9,26 +9,26 @@
  * Tracks build history metadata for easy rebuilds.
  *
  * Usage:
-  *   node build-resume.cjs [config-name]
-  *   node build-resume.cjs 2025-02-10-google-senior-frontend-engineer
-  *   node build-resume.cjs default
-  *   node build-resume.cjs default short    # Build short resume with highlights
-  *   node build-resume.cjs 2025-02-10-google short    # Build short tailored resume
-  *   node build-resume.cjs path/to/resume.json --out path/to/dir   # Config file + output dir
-  *
-  * Config files:
-  *   - resume-build/configs/default.json (base profile, contact, education)
-  *   - resume-build/configs/YYYY-MM-DD-{company}-{role}.json (tailored resumes)
-  *
-  * The script will:
-  *   1. Load the config
-  *   2. Merge missing contactInfo/education from default.json
-  *   3. Render HTML from template
-  *   4. Convert to PDF
-  *   5. Update position-history.json with metadata entry
-  *   6. Save PDF to public/resume.pdf (or public/Rayko_Azcue_Resume.pdf for default)
-  *   7. If "short" param: use experienceHighlights instead of experience
-  */
+ *   node build-resume.cjs [config-name]
+ *   node build-resume.cjs 2025-02-10-google-senior-frontend-engineer
+ *   node build-resume.cjs default
+ *   node build-resume.cjs default short    # Build short resume with highlights
+ *   node build-resume.cjs 2025-02-10-google short    # Build short tailored resume
+ *   node build-resume.cjs path/to/resume.json --out path/to/dir   # Config file + output dir
+ *
+ * Config files:
+ *   - resume-build/configs/default.json (base profile, contact, education)
+ *   - resume-build/configs/YYYY-MM-DD-{company}-{role}.json (tailored resumes)
+ *
+ * The script will:
+ *   1. Load the config
+ *   2. Merge missing contactInfo/education from default.json
+ *   3. Render HTML from template
+ *   4. Convert to PDF
+ *   5. Update position-history.json with metadata entry
+ *   6. Save PDF to public/resume.pdf (or public/Rayko_Azcue_Resume.pdf for default)
+ *   7. If "short" param: use experienceHighlights instead of experience
+ */
 
 const fs = require('fs');
 const path = require('path');
@@ -37,11 +37,7 @@ const puppeteer = require('puppeteer');
 
 const CONFIGS_DIR = path.join(__dirname, 'configs');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
-const DEFAULT_CONFIG_FILE = path.join(
-  __dirname,
-  'configs',
-  'default.json'
-);
+const DEFAULT_CONFIG_FILE = path.join(__dirname, 'configs', 'default.json');
 const POSITION_HISTORY_FILE = path.join(__dirname, 'position-history.json');
 const OUTPUT_DIR = path.join(__dirname, '..', 'public');
 
@@ -192,7 +188,7 @@ function renderResume(templateSource, config, isShort) {
     summary: config.summary || null,
     skills: config.skills || null,
     education: config.education || [],
-    experience: isShort ? [] : (config.experience || []),
+    experience: isShort ? [] : config.experience || [],
     experienceHighlights: parsedHighlights,
     isShort: isShort,
   };
@@ -255,8 +251,15 @@ function savePositionHistory(entry) {
 /**
  * Main build function
  */
-async function buildResume(configName, positionJsonPath, isShort, outputDir = OUTPUT_DIR) {
-  console.log(`\n📄 Building resume from config: ${configName}${isShort ? ' (SHORT)' : ''}\n`);
+async function buildResume(
+  configName,
+  positionJsonPath,
+  isShort,
+  outputDir = OUTPUT_DIR
+) {
+  console.log(
+    `\n📄 Building resume from config: ${configName}${isShort ? ' (SHORT)' : ''}\n`
+  );
 
   try {
     // Register Handlebars helpers
@@ -297,7 +300,9 @@ async function buildResume(configName, positionJsonPath, isShort, outputDir = OU
     // Use unique filename based on config ID to avoid overwriting previous resumes
     const pdfFilename =
       configName === 'default'
-        ? (isShort ? 'Rayko_Azcue_Resume.pdf' : 'Rayko_Azcue_CV.pdf')
+        ? isShort
+          ? 'Rayko_Azcue_Resume.pdf'
+          : 'Rayko_Azcue_CV.pdf'
         : `resume-${path.basename(configName, '.json')}${isShort ? '-short' : ''}.pdf`;
     const pdfOutputPath = path.join(outputDir, pdfFilename);
 
@@ -361,7 +366,8 @@ if (require.main === module) {
   const isShort = args.includes('short');
 
   // positionJsonPath is the last arg if it's not 'short'
-  const positionJsonPath = args.find((arg, idx) => idx > 0 && arg !== 'short') || null;
+  const positionJsonPath =
+    args.find((arg, idx) => idx > 0 && arg !== 'short') || null;
 
   buildResume(configName, positionJsonPath, isShort, outputDir);
 }

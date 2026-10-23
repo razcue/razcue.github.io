@@ -15,22 +15,19 @@
     "check": "npm run format:check && npm run lint && npm run type-check",
     "fix": "npm run format && npm run lint:fix && npm run type-check",
     "build:resume": "node resume-build/build-resume.cjs",
-    "build:linkedin": "node linkedin-guidelines/generate-banners.cjs"
+    "build:linkedin": "node linkedin-guidelines/generate-banners.cjs",
+    "sync:api-profile": "node scripts/sync-api-profile.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.5",
-    "@astrojs/mdx": "^4.3.10",
-    "@astrojs/react": "^4.4.1",
-    "@astrojs/rss": "^4.0.13",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.3.0",
+    "@astrojs/mdx": "^6.0.3",
+    "@astrojs/react": "^5.0.7",
+    "@astrojs/rss": "^4.0.19",
     "@iconify-json/tabler": "^1.2.23",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "@unocss/core": "^66.5.4",
-    "@unocss/preset-icons": "^66.5.4",
-    "@unocss/preset-uno": "^66.5.4",
-    "@unocss/preset-web-fonts": "^66.5.4",
-    "astro": "^5.15.3",
-    "astro-i18n": "^2.2.4",
+    "astro": "^6.4.8",
     "handlebars": "^4.7.8",
     "puppeteer": "^24.31.0",
     "react": "^19.2.0",
@@ -39,18 +36,18 @@
     "zustand": "^5.0.12"
   },
   "devDependencies": {
-    "@astrojs/vercel": "^9.0.0",
+    "@eslint/js": "^9.39.5",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
     "@unocss/astro": "^66.5.6",
     "@unocss/preset-wind4": "^66.5.6",
     "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^1.5.0",
-    "eslint-plugin-prettier": "^5.5.4",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "terser": "^5.37.0",
     "unocss": "^66.5.6"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

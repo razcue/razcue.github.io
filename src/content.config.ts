@@ -1,9 +1,14 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  // Entry ids are the file path without extension: en/<slug>, es/<slug>
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
+    // Shorter <title> for search results when `title` is over ~60 characters
+    seoTitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
@@ -14,8 +19,8 @@ const blog = defineCollection({
     readingTime: z.number(),
     locale: z.enum(['en', 'es']),
     // Optional project links
-    liveUrl: z.string().url().optional(),
-    githubUrl: z.string().url().optional(),
+    liveUrl: z.url().optional(),
+    githubUrl: z.url().optional(),
   }),
 });
 

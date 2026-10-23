@@ -3,13 +3,10 @@ export default {
   nav: {
     home: 'Home',
     about: 'About',
-    thisSite: 'This Site',
     openTo: 'Open To',
     experience: 'Experience',
-    projects: 'Projects',
     contact: 'Contact',
     blog: 'Blog',
-    lab: 'Lab',
   },
 
   // Blog
@@ -18,15 +15,26 @@ export default {
     subtitle: 'Thoughts on web development and more',
     featured: 'Featured',
     allPosts: 'All Posts',
-    filterByTag: 'Filter by Tag',
     noPostsYet: 'No posts yet. Check back soon!',
     readArticle: 'Read Article',
     minRead: 'min read',
-    backToBlog: 'Back to Blog',
     shareArticle: 'Share this article',
     shareOn: 'Share on',
     comments: 'Comments',
     updated: 'Updated',
+    readMore: 'Read more',
+    liveDemo: 'Live Demo',
+    viewCode: 'View Code',
+    filterByTag: 'Filter by tag',
+    sortBy: 'Sort by:',
+    sortDate: 'Date',
+    sortReadingTime: 'Reading time',
+    sortAscending: 'ascending',
+    sortDescending: 'descending',
+    resultsAll: '{count} posts',
+    resultsTag: '{count} posts tagged #{tag}',
+    resultsOne: '1 post',
+    resultsOneTag: '1 post tagged #{tag}',
   },
 
   // Hero Section
@@ -37,9 +45,9 @@ export default {
     subtitle: 'Software Engineer',
     description:
       'I build exceptional digital experiences with modern web technologies.',
-    cta: 'Get In Touch',
     downloadResume: 'Resume',
-    downloadResumeTitle: 'Download my resume, you have two options to choose from',
+    downloadResumeTitle:
+      'Download my resume, you have two options to choose from',
     onePageResume: 'One Page Resume',
     fullResumeCV: 'Full Resume',
   },
@@ -54,106 +62,12 @@ export default {
       'Every business is unique, and so are my solutions. I deliver personalized digital experiences using modern technologies, with a strong emphasis on business metrics, translating your goals into measurable outcomes.',
     ],
     githubStreak: 'GitHub Streak',
-    siteMetrics: 'About This Site',
-    siteMetricsDescription:
-      'Built with performance and best practices in mind.',
-    performance: 'Performance',
-    accessibility: 'Accessibility',
-    bestPractices: 'Best Practices',
-    seo: 'SEO',
-  },
-
-  // This Site Section
-  thisSite: {
-    title: 'This Site',
-    description:
-      'A high-performance portfolio built with modern web technologies.',
-    webVitals: 'Web Vitals',
-    featuresTitle: 'Features',
-    techStack: 'Tech Stack',
-    techStackItems: [
-      'Astro',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'UnoCSS',
-      'Vercel',
-    ],
-    features: {
-      performance: 'High Performance',
-      design: 'Distinctive Design',
-      accessibility: 'WCAG Accessible',
-      seo: 'SEO Optimized',
-      i18n: 'i18n (EN/ES)',
-      responsive: 'Fully Responsive',
-      blog: 'Blog with MDX',
-      ai: {
-        chat: 'AI Chat Assistant',
-        resume: 'AI Resume Builder',
-        jobSearch: 'AI Job Search',
-      },
-    },
-    featureDescriptions: {
-      performance: [
-        'Zero-JS by default with Astro',
-        'Perfect Lighthouse scores',
-        'Optimized asset loading',
-      ],
-      design: [
-        'Unique non-generic aesthetic',
-        'Custom color scheme',
-        'Smooth animations',
-      ],
-      accessibility: [
-        'WCAG 2.1 AA compliant',
-        'Keyboard navigation',
-        'Screen reader support',
-      ],
-      seo: [
-        'Server-side rendering',
-        'Semantic HTML structure',
-        'Open Graph meta tags',
-      ],
-      i18n: [
-        'English & Spanish support',
-        'Auto locale detection',
-        'URL-based localization',
-      ],
-      responsive: [
-        'Mobile-first approach',
-        'Fluid typography',
-        'Adaptive layouts',
-      ],
-      blog: [
-        'MDX content support',
-        'Code syntax highlighting',
-        'RSS feed generation',
-      ],
-    },
-    aiFeatures: {
-      chat: [
-        'Conversational AI powered by LLMs',
-        'Resume context embedding',
-        'Code snippet highlighting',
-      ],
-      resume: [
-        'Tailored resume generation using JD',
-        'ATS-optimized formatting',
-        'PDF export capability',
-      ],
-      jobSearch: [
-        'Automated job discovery',
-        'Smart filtering by tech stack',
-        'One-click Easy Apply integration',
-      ],
-    },
   },
 
   // Experience Section
   experience: {
     title: 'Selected Experience',
     present: 'Present',
-    backToHighlights: 'Back to highlights',
     highlights: [
       'Built a company-wide ERP alone (Nuxt + Supabase) for a 3-province beverage distributor, saving an estimated 30+ hours/week of manual work and cutting stock discrepancies by ~70%. @El Asadito SRL',
       'Increased organic traffic by 38% via polished SEO strategy and improved Core Web Vitals (LCP 3.2s → 1.4s, CLS 0.15 → 0.08). @Delfín Motor Labs SL',
@@ -335,9 +249,6 @@ export default {
 
   // Projects Section
   projects: {
-    title: 'Featured Projects',
-    viewAll: 'View All Projects',
-    talkAbout: "Let's Talk",
     status: {
       deployed: 'Deployed',
       'in-progress': 'In Progress',
@@ -435,8 +346,27 @@ export default {
     chatNow: 'Chat now',
     maybeLater: 'Maybe later',
     closeChat: 'Close chat',
-    toastMessage: "Hi! I can answer questions about Rayko's experience, skills, and availability.",
-    welcomeMessage: "Hi! I'm Rayko's AI assistant. Feel free to ask me anything about his experience, skills, or availability!",
+    toastMessage:
+      "Hi! I can answer questions about Rayko's experience, skills, and availability.",
+    welcomeMessage:
+      "Hi! I'm Rayko's AI assistant. Feel free to ask me anything about his experience, skills, or availability!",
+    errorMessage: 'Sorry, something went wrong. Please try again.',
+    rateLimitedMessage:
+      "You've sent a lot of messages in a short time. Please wait a few minutes and try again, or use the contact form.",
+  },
+
+  // Labels for screen readers (controls without visible text)
+  a11y: {
+    skipToContent: 'Skip to main content',
+    github: 'GitHub profile (opens in a new tab)',
+    openChat: "Chat with Rayko's AI assistant",
+    downloadResume: 'Download resume',
+    dismiss: 'Dismiss',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
+    toggleTheme: 'Toggle color theme',
+    chatInput: 'Your message',
+    sendMessage: 'Send message',
   },
 
   // Footer
@@ -448,21 +378,24 @@ export default {
   seo: {
     title: 'Rayko Azcue - Front End Developer',
     description:
-      'Portfolio of Rayko Azcue - Front End Developer specializing in Vue, Nuxt, React, Astro, Tailwind, UnoCSS, and TypeScript. Experience in modern and responsive web development.',
-    keywords:
-      'Rayko Azcue, front end developer, Vue, Nuxt, React, Astro, TypeScript, JavaScript, Tailwind, UnoCSS, Node.js, Laravel, PHP, web development',
+      'Rayko Azcue, Front End & Full Stack Engineer with 8+ years in Vue, Nuxt, React and TypeScript, building fast, accessible web apps. Open to remote and relocation.',
     ogImageAlt: 'Rayko Azcue - Front End Developer',
     siteName: 'Rayko Azcue Portfolio',
     jobTitle: 'Front End Developer',
   },
- 
+
   // Job status / availability
   openTo: {
     title: 'Currently employed, open to relocation and new opportunities',
     intro:
       "Below are the roles I'm targeting and my availability. If you think I might be a good fit, let's talk!",
     rolesTitle: 'Target Roles',
-    roles: ['Frontend Developer', 'Full Stack Developer', 'Backend Developer', 'QA Automation'],
+    roles: [
+      'Frontend Developer',
+      'Full Stack Developer',
+      'Backend Developer',
+      'QA Automation',
+    ],
     preferredRole: 'Preferred',
     availabilityTitle: 'Availability & Location',
     availability: [

@@ -3,13 +3,10 @@ export default {
   nav: {
     home: 'Inicio',
     about: 'Sobre Mí',
-    thisSite: 'Este Sitio',
     openTo: 'Abierto A',
     experience: 'Experiencia',
-    projects: 'Proyectos',
     contact: 'Contacto',
     blog: 'Blog',
-    lab: 'Laboratorio',
   },
 
   // Estado laboral / disponibilidad
@@ -18,7 +15,12 @@ export default {
     intro:
       'Abajo están los roles que me interesan y mi disponibilidad. Si crees que puedo ser un buen candidato, ¡hablemos!',
     rolesTitle: 'Roles Buscados',
-    roles: ['Frontend Developer', 'Full Stack Developer', 'Backend Developer', 'QA Automation'],
+    roles: [
+      'Frontend Developer',
+      'Full Stack Developer',
+      'Backend Developer',
+      'QA Automation',
+    ],
     preferredRole: 'Preferido',
     availabilityTitle: 'Disponibilidad y Ubicación',
     availability: [
@@ -35,15 +37,26 @@ export default {
     subtitle: 'Reflexiones sobre desarrollo web y más',
     featured: 'Destacado',
     allPosts: 'Todos los Artículos',
-    filterByTag: 'Filtrar por Etiqueta',
     noPostsYet: '¡No hay artículos todavía. Vuelve pronto!',
     readArticle: 'Leer Artículo',
     minRead: 'min de lectura',
-    backToBlog: 'Volver al Blog',
     shareArticle: 'Compartir este artículo',
     shareOn: 'Compartir en',
     comments: 'Comentarios',
     updated: 'Actualizado',
+    readMore: 'Leer más',
+    liveDemo: 'Demo en vivo',
+    viewCode: 'Ver código',
+    filterByTag: 'Filtrar por etiqueta',
+    sortBy: 'Ordenar por:',
+    sortDate: 'Fecha',
+    sortReadingTime: 'Tiempo de lectura',
+    sortAscending: 'ascendente',
+    sortDescending: 'descendente',
+    resultsAll: '{count} artículos',
+    resultsTag: '{count} artículos con la etiqueta #{tag}',
+    resultsOne: '1 artículo',
+    resultsOneTag: '1 artículo con la etiqueta #{tag}',
   },
 
   // Hero Section
@@ -54,9 +67,9 @@ export default {
     subtitle: 'Ingeniero de Software',
     description:
       'Creo experiencias digitales excepcionales con tecnologías web modernas.',
-    cta: 'Contactar',
     downloadResume: 'Currículum',
-    downloadResumeTitle: 'Descarga mi currículum, tienes dos opciones para elegir',
+    downloadResumeTitle:
+      'Descarga mi currículum, tienes dos opciones para elegir',
     onePageResume: 'CV de Una Página',
     fullResumeCV: 'CV Completo',
   },
@@ -71,106 +84,12 @@ export default {
       'Cada negocio es único, y también lo son mis soluciones. Entrego experiencias digitales personalizadas utilizando tecnologías modernas, con un fuerte énfasis en Core Web Vitals y métricas de negocio, traduciendo tus objetivos en resultados medibles.',
     ],
     githubStreak: 'Racha de GitHub',
-    siteMetrics: 'Sobre Este Sitio',
-    siteMetricsDescription:
-      'Construido con rendimiento y mejores prácticas en mente.',
-    performance: 'Rendimiento',
-    accessibility: 'Accesibilidad',
-    bestPractices: 'Mejores Prácticas',
-    seo: 'SEO',
-  },
-
-  // This Site Section
-  thisSite: {
-    title: 'Este Sitio',
-    description:
-      'Un portafolio de alto rendimiento construido con tecnologías web modernas.',
-    webVitals: 'Métricas Web',
-    featuresTitle: 'Características',
-    techStack: 'Tecnologías',
-    techStackItems: [
-      'Astro',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'UnoCSS',
-      'Vercel',
-    ],
-    features: {
-      performance: 'Alto Rendimiento',
-      design: 'Diseño Distintivo',
-      accessibility: 'Accesible WCAG',
-      seo: 'SEO Optimizado',
-      i18n: 'i18n (EN/ES)',
-      responsive: 'Totalmente Adaptable',
-      blog: 'Blog con MDX',
-      ai: {
-        chat: 'Asistente IA',
-        resume: 'Constructor CV IA',
-        jobSearch: 'Buscador de Empleo IA',
-      },
-    },
-    featureDescriptions: {
-      performance: [
-        'Cero JS por defecto con Astro',
-        'Puntuaciones perfectas en Lighthouse',
-        'Carga optimizada de recursos',
-      ],
-      design: [
-        'Estética única no genérica',
-        'Esquema de colores personalizado',
-        'Animaciones suaves',
-      ],
-      accessibility: [
-        'Cumple con WCAG 2.1 AA',
-        'Navegación por teclado',
-        'Soporte para lectores de pantalla',
-      ],
-      seo: [
-        'Renderizado del lado del servidor',
-        'Estructura HTML semántica',
-        'Etiquetas meta Open Graph',
-      ],
-      i18n: [
-        'Soporte para inglés y español',
-        'Detección automática de idioma',
-        'Localización basada en URL',
-      ],
-      responsive: [
-        'Enfoque mobile-first',
-        'Tipografía fluida',
-        'Diseños adaptativos',
-      ],
-      blog: [
-        'Soporte para contenido MDX',
-        'Resaltado de sintaxis de código',
-        'Generación de feed RSS',
-      ],
-    },
-    aiFeatures: {
-      chat: [
-        'IA conversacional impulsada por LLMs',
-        'Embedding de contexto del currículum',
-        'Resaltado de código en fragmentos',
-      ],
-      resume: [
-        'Generación de CV personalizado usando JD',
-        'Formato optimizado para ATS',
-        'Exportación a PDF',
-      ],
-      jobSearch: [
-        'Descubrimiento automático de empleo',
-        'Filtrado inteligente por stack tecnológico',
-        'Integración con un clic para Easy Apply',
-      ],
-    },
   },
 
   // Experience Section
   experience: {
     title: 'Experiencia Seleccionada',
     present: 'Presente',
-    backToHighlights: 'Volver a experiencia',
     highlights: [
       'Construí en solitario un ERP para toda la empresa (Nuxt + Supabase) en una distribuidora de bebidas de tres provincias, ahorrando un estimado de 30+ horas semanales de trabajo manual y reduciendo ~70% las discrepancias de inventario. @El Asadito SRL',
       'Tráfico orgánico incrementado en 38% gracias a arreglos implementados de SEO y mejoras a Core Web Vitals (LCP 3.2s → 1.4s, CLS 0.15 → 0.08). @Delfín Motor Labs SL',
@@ -352,9 +271,6 @@ export default {
 
   // Projects Section
   projects: {
-    title: 'Proyectos Destacados',
-    viewAll: 'Ver Todos los Proyectos',
-    talkAbout: 'Hablemos',
     status: {
       deployed: 'Desplegado',
       'in-progress': 'En Progreso',
@@ -452,8 +368,27 @@ export default {
     chatNow: 'Chatear ahora',
     maybeLater: 'Quizás después',
     closeChat: 'Cerrar chat',
-    toastMessage: "¡Hola! Puedo responder preguntas sobre la experiencia, habilidades y disponibilidad de Rayko.",
-    welcomeMessage: "¡Hola! Soy el asistente de IA de Rayko. ¡No dudes en preguntarme sobre su experiencia, habilidades o disponibilidad!",
+    toastMessage:
+      '¡Hola! Puedo responder preguntas sobre la experiencia, habilidades y disponibilidad de Rayko.',
+    welcomeMessage:
+      '¡Hola! Soy el asistente de IA de Rayko. ¡No dudes en preguntarme sobre su experiencia, habilidades o disponibilidad!',
+    errorMessage: 'Lo siento, algo salió mal. Inténtalo de nuevo.',
+    rateLimitedMessage:
+      'Has enviado muchos mensajes en poco tiempo. Espera unos minutos e inténtalo de nuevo, o usa el formulario de contacto.',
+  },
+
+  // Etiquetas para lectores de pantalla (controles sin texto visible)
+  a11y: {
+    skipToContent: 'Saltar al contenido principal',
+    github: 'Perfil de GitHub (se abre en una pestaña nueva)',
+    openChat: 'Chatear con el asistente de IA de Rayko',
+    downloadResume: 'Descargar currículum',
+    dismiss: 'Cerrar',
+    switchToLight: 'Cambiar a modo claro',
+    switchToDark: 'Cambiar a modo oscuro',
+    toggleTheme: 'Cambiar el tema de color',
+    chatInput: 'Tu mensaje',
+    sendMessage: 'Enviar mensaje',
   },
 
   // Footer
@@ -465,9 +400,7 @@ export default {
   seo: {
     title: 'Rayko Azcue - Desarrollador Front End',
     description:
-      'Portfolio de Rayko Azcue - Desarrollador Front End especializado en Vue, Nuxt, React, Astro, Tailwind, UnoCSS y TypeScript. Experiencia en desarrollo web moderno y responsive.',
-    keywords:
-      'Rayko Azcue, desarrollador front end, Vue, Nuxt, React, Astro, TypeScript, JavaScript, Tailwind, UnoCSS, Node.js, Laravel, PHP, desarrollo web',
+      'Rayko Azcue, ingeniero Front End y Full Stack con más de 8 años en Vue, Nuxt, React y TypeScript. Apps web rápidas y accesibles. Abierto a remoto y reubicación.',
     ogImageAlt: 'Rayko Azcue - Desarrollador Front End',
     siteName: 'Rayko Azcue Portfolio',
     jobTitle: 'Desarrollador Front End',

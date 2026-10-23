@@ -1,12 +1,13 @@
 ---
 title: 'Por Qué Astro Lo Cambia Todo en el Desarrollo Web'
-description: 'Explora cómo Astro está revolucionando el desarrollo web con hidratación parcial, cero JS por defecto, y métricas con rendimiento increíble que realmente importan.'
-pubDate: 2024-01-15
+description: 'Cómo Astro está cambiando el desarrollo web con hidratación parcial, cero JS por defecto y métricas de rendimiento que de verdad importan.'
+pubDate: 2025-12-02
+updatedDate: 2026-10-23
 heroImage: '/blog-images/astro-changes-everything-hero.webp'
 tags: ['astro', 'performance', 'web-vitals', 'frameworks']
 draft: false
 featured: true
-readingTime: 10
+readingTime: 7
 locale: 'es'
 ---
 
@@ -24,7 +25,7 @@ Astro cambia el juego con una idea simple pero poderosa: **envía cero JavaScrip
 
 ### La Arquitectura de Islas
 
-Astro fue pionero en el concepto de "Arquitectura de Islas" - componentes interactivos independientes integrados en HTML estático. Piénsalo así:
+Astro ayudó a popularizar la "Arquitectura de Islas": componentes interactivos independientes integrados en HTML estático. El término lo acuñó Katie Sylor-Miller, de Etsy, en 2019, y lo amplió Jason Miller, creador de Preact, pero Astro fue el primer framework popular en integrar la hidratación selectiva. Piénsalo así:
 
 ```jsx
 // ¡Esto es solo HTML estático - no se envía JS!
@@ -41,24 +42,26 @@ Solo el `CommentSection` requiere JavaScript, así que solo ese componente se hi
 
 ### Números Reales de Rendimiento
 
-Esta página logra puntuaciones excepcionales en Web Vitals gracias a la arquitectura de Astro:
+Esto es lo que reporta Lighthouse para esta página (Lighthouse 12.8, emulación móvil, mediana de tres ejecuciones, medido el 23 de octubre de 2026):
 
 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 my-8 p-6 bg-surface rounded-lg">
   <CircularScore score={100} label="Performance" client:visible />
-  <CircularScore score={94} label="Accessibility" client:visible />
+  <CircularScore score={83} label="Accessibility" client:visible />
   <CircularScore score={100} label="Best Practices" client:visible />
-  <CircularScore score={92} label="SEO" client:visible />
+  <CircularScore score={100} label="SEO" client:visible />
 </div>
 
 **Core Web Vitals:**
 
-- **First Contentful Paint (FCP)**: < 0.5s
-- **Largest Contentful Paint (LCP)**: < 0.5s
+- **First Contentful Paint (FCP)**: 1.0s en móvil, 0.3s en escritorio
+- **Largest Contentful Paint (LCP)**: 1.2s en móvil, 0.3s en escritorio
 - **Total Blocking Time (TBT)**: 0ms
-- **Cumulative Layout Shift (CLS)**: < 0.01
-- **JavaScript Bundle**: ~45KB (vs 280KB+ en aplicaciones típicas de React)
+- **Cumulative Layout Shift (CLS)**: 0.007
+- **JavaScript**: ~78KB comprimido, de los cuales 59KB son el propio React, que solo se carga para las islas interactivas (la barra lateral y estos indicadores). El texto del artículo es HTML puro.
 
-Estas no son solo métricas coloquiales - se traducen en mejoras reales en la experiencia del usuario, mejor posicionamiento SEO, y mayores tasas de conversión.
+La accesibilidad es la puntuación que este sitio todavía tiene que ganarse: Lighthouse señala texto con poco contraste y algunos controles con solo icono y sin etiqueta. Astro te da una base rápida, pero no puede arreglar tus decisiones de diseño por ti.
+
+Estas no son métricas de vanidad: se traducen en mejoras reales en la experiencia del usuario, mejor posicionamiento SEO, y mayores tasas de conversión.
 
 ## Framework Agnóstico: Usa Lo Que Amas
 
@@ -80,19 +83,25 @@ Cada componente de framework solo envía su JavaScript necesario cuando se neces
 
 ## Colecciones de Contenido: Contenido Type-Safe
 
-Las Colecciones de Contenido de Astro ofrecen gestión de contenido potenciada por TypeScript desde el principio:
+Las Colecciones de Contenido de Astro ofrecen gestión de contenido potenciada por TypeScript desde el principio. Un loader le dice a Astro dónde está el contenido y un esquema lo valida:
 
 ```typescript
-import { z, defineCollection } from 'astro:content';
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
-const blogCollection = defineCollection({
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
-    pubDate: z.date(),
+    pubDate: z.coerce.date(),
     tags: z.array(z.string()),
     // ¡Seguridad de tipos completa para tu contenido!
   }),
 });
+
+export const collections = { blog };
 ```
 
 Ahora tu IDE autocompleta campos de metadata, detecta errores tipográficos, y asegura consistencia en todo tu contenido.
@@ -126,15 +135,15 @@ Transiciones integradas en tus páginas con una sola línea:
 
 ```astro
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 ---
 
 <head>
-  <ViewTransitions />
+  <ClientRouter />
 </head>
 ```
 
-Obtén navegación fluida tipo app sin sobrecarga de JavaScript.
+`<ClientRouter />` añade un pequeño enrutador del lado del cliente para una navegación fluida, tipo app, entre páginas. En los navegadores que admiten transiciones de vista entre documentos, puedes incluso animar los cambios de página solo con CSS.
 
 ### Astro Actions: Funciones Type-Safe del lado del Servidor
 
@@ -143,11 +152,11 @@ Define funciones serverless con seguridad de tipos completa:
 ```typescript
 // src/actions/index.ts
 import { defineAction } from 'astro:actions';
-import { z } from 'zod';
+import { z } from 'astro/zod';
 
 export const server = {
   subscribe: defineAction({
-    input: z.object({ email: z.string().email() }),
+    input: z.object({ email: z.email() }),
     handler: async ({ email }) => {
       // Lógica del servidor completamente type-safe
       await addToNewsletter(email);
@@ -157,7 +166,7 @@ export const server = {
 };
 ```
 
-Llámalas desde el cliente con inferencia automática de tipos y validación.
+Llámalas desde el cliente con `actions.subscribe({ email })`. La entrada se valida en el servidor y el resultado está completamente tipado.
 
 ### Enrutamiento Basado en Archivos
 
@@ -182,11 +191,13 @@ Agrega autenticación, logging, o cualquier preocupación transversal:
 
 ```typescript
 // src/middleware.ts
-export function onRequest({ request, locals }, next) {
+import { defineMiddleware } from 'astro:middleware';
+
+export const onRequest = defineMiddleware(({ request, locals }, next) => {
   // Agrega auth, logging, headers, etc.
   console.log(`Solicitud: ${request.url}`);
   return next();
-}
+});
 ```
 
 ### Adaptadores para Despliegue
@@ -200,26 +211,26 @@ npx astro add vercel
 # Netlify
 npx astro add netlify
 
-# AWS (via SST)
-npx astro add node
+# Cloudflare
+npx astro add cloudflare
 
-# Y muchos más: Cloudflare, Deno, Node.js...
+# Node.js (cualquier VPS o contenedor)
+npx astro add node
 ```
 
 Cambia de proveedor de hosting sin reescribir tu código.
 
 ### Servidor MCP Oficial para Desarrollo con IA
 
-Astro proporciona un servidor oficial de Model Context Protocol (MCP), permitiendo que herramientas de desarrollo potenciadas por IA entiendan y trabajen con tus proyectos Astro de forma nativa. Esto significa mejor autocompletado de código, refactorización inteligente, y asistencia de IA que verdaderamente entiende la arquitectura de Astro.
+Astro mantiene un servidor oficial de Model Context Protocol (MCP), Astro Docs (`https://mcp.docs.astro.build/mcp`), que da a las herramientas de IA acceso en tiempo real a la documentación actual. Tu asistente deja de sugerir APIs que se eliminaron hace dos versiones mayores, algo que, como muestra la propia actualización de este artículo, es un riesgo real con un framework que avanza tan rápido.
 
 ### Barra de Herramientas de Desarrollo
 
 Herramientas de desarrollo integradas directamente en tu navegador:
 
-- Audita problemas de accesibilidad en tiempo real
-- Inspecciona islas y sus estrategias de hidratación
-- Depura transiciones de vista
-- Monitorea el rendimiento
+- Audita problemas de accesibilidad y rendimiento en la página que estás viendo
+- Inspecciona islas: sus props y directivas de hidratación
+- Ejecuta apps de la barra que añaden las integraciones
 
 Todo sin salir de tu entorno de desarrollo.
 
@@ -276,6 +287,9 @@ Si aún no has probado Astro, ahora es el momento. Tus usuarios (y tus puntuacio
 
 - [Documentación de Astro](https://docs.astro.build/es/)
 - [Arquitectura de Islas Explicada](https://docs.astro.build/es/concepts/islands/)
+- [Transiciones de vista y el ClientRouter](https://docs.astro.build/es/guides/view-transitions/)
+- [Colecciones de contenido](https://docs.astro.build/es/guides/content-collections/)
+- [Construir con IA (servidor MCP de Astro Docs)](https://docs.astro.build/es/guides/build-with-ai/)
 - [Código fuente de este sitio](https://github.com/razcue/razcue.github.io)
 
 ---

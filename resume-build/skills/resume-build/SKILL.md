@@ -21,25 +21,25 @@ Builds ATS-friendly PDF resumes from a JSON config, rendered through `templates/
 
 The same experience appears in several places. When a job, date, title, metric or "years of experience" changes, update **all** of them in one go, after the user approves:
 
-| Copy | Used for |
-|---|---|
-| `resume-build/KNOWLEDGE_BASE.md` / `.es.md` | Source of truth for tailoring |
-| `resume-build/configs/default.json` | Public resume and CV PDFs (rebuild both afterwards) |
-| `src/i18n/en.ts` / `es.ts` (`experience` items and highlights) | Experience section on the site |
-| `api/api/chat.ts` (`knowledgeBase`) | AI chat assistant on the site |
-| `api/api/alexa.ts` (`knowledgeBase`, intents) | Alexa skill |
+| Copy                                                           | Used for                                            |
+| -------------------------------------------------------------- | --------------------------------------------------- |
+| `resume-build/KNOWLEDGE_BASE.md` / `.es.md`                    | Source of truth for tailoring                       |
+| `resume-build/configs/default.json`                            | Public resume and CV PDFs (rebuild both afterwards) |
+| `src/i18n/en.ts` / `es.ts` (`experience` items and highlights) | Experience section on the site                      |
+| `api/api/chat.ts` (`knowledgeBase`)                            | AI chat assistant on the site                       |
+| `api/api/alexa.ts` (`knowledgeBase`, intents)                  | Alexa skill                                         |
 
 Then run `npm run build` and compare dates and titles across the copies.
 
 ## Files
 
-| File | Role |
-|---|---|
-| `resume-build/KNOWLEDGE_BASE.md` / `.es.md` | Profile: experience, skills, achievements (EN / ES) |
-| `resume-build/configs/default.json` | Base config: the public resume on the site |
+| File                                           | Role                                                  |
+| ---------------------------------------------- | ----------------------------------------------------- |
+| `resume-build/KNOWLEDGE_BASE.md` / `.es.md`    | Profile: experience, skills, achievements (EN / ES)   |
+| `resume-build/configs/default.json`            | Base config: the public resume on the site            |
 | `resume-build/templates/harvard-template.html` | Layout (section titles switch on `metadata.language`) |
-| `resume-build/build-resume.cjs` | Builder |
-| `job-hunt/applications/<id>/<id>.json` | Tailored config (private) |
+| `resume-build/build-resume.cjs`                | Builder                                               |
+| `job-hunt/applications/<id>/<id>.json`         | Tailored config (private)                             |
 
 ## Config shape
 
@@ -64,7 +64,7 @@ Same as `default.json`. Anything missing in a tailored config (contact info, edu
 
 1. Copy `configs/default.json` to `job-hunt/applications/<id>/<id>.json`. Set `metadata.id` to `<id>` (it must match the filename).
 2. **Language:** use the posting's language. For Spanish, set `metadata.language: "es"`, `contactInfo.location: "La Habana, Cuba"`, and write the summary, skills, highlights and bullets in Spanish from `KNOWLEDGE_BASE.es.md`.
-3. **Availability line:** for relocation roles, set `contactInfo.availability`, e.g. *"Open to relocation with family · Visa sponsorship required"* / *"Disponible para reubicación con familia · Requiere patrocinio de visa"*. For remote roles, e.g. *"Remote · Available for US/EU/LATAM time zones"*. Leave it out if it adds nothing.
+3. **Availability line:** for relocation roles, set `contactInfo.availability`, e.g. _"Open to relocation with family · Visa sponsorship required"_ / _"Disponible para reubicación con familia · Requiere patrocinio de visa"_. For remote roles, e.g. _"Remote · Available for US/EU/LATAM time zones"_. Leave it out if it adds nothing.
 4. **Summary:** 2–3 sentences, built around the role's top requirements, with one measurable result.
 5. **Skills:** trim `skills.technical` to what's relevant to the posting (about 15–25 items), with the posting's must-haves first and named the way the posting names them (e.g. "Vue.js" vs "Vue"). Remove items unrelated to the role.
 6. **Experience:** keep every job so the timeline has no gaps. For relevant jobs, put the matching bullets first and reword them to echo the posting's language, without changing the facts. For less relevant jobs, cut to 1–2 bullets.

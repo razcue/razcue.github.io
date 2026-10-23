@@ -1,4 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import profile from '../lib/profile.json';
+import { clientIp, rateLimit } from '../lib/rateLimit';
 
 interface AlexaRequest {
   version: string;
@@ -27,58 +29,42 @@ interface AlexaRequest {
   };
 }
 
+// Built from the shared profile (scripts/sync-api-profile.mjs), so voice
+// answers match the site, the chat widget and the resume
+const [currentJob, ...previousJobs] = profile.experience;
+const technicalSkills = profile.skills.technical.split(', ');
+
 const knowledgeBase = {
   person: {
-    name: 'Rayko Azcue',
-    title: 'Senior Software Engineer',
-    tagline:
-      'Front End & Full Stack Engineer with 8+ years building scalable, performant web applications. Expert in Vue, Nuxt, React and TypeScript.',
-    location: 'Madrid, Spain',
-    openTo:
-      'Remote globally in English or Spanish, with hours compatible with the Cuba time zone. Relocation with family (visa sponsorship required, relocation package preferred) to Spain, Portugal, Latin America, Australia or other Mediterranean countries. Two-week notice period.',
-    targetRoles: ['Front End Developer', 'Full Stack Developer'],
-    availability: 'Currently employed, open to relocation and new opportunities',
-    languages: 'English (C1 - Advanced), Spanish (Native)',
-    yearsOfExperience: 8,
+    name: profile.name,
+    title: profile.headline,
+    tagline: profile.summary,
+    location: profile.location,
+    availability: profile.openTo.status,
+    languages: profile.languages,
+    yearsOfExperience: profile.yearsOfExperience,
   },
   contact: {
-    email: 'razcue@yandex.com',
-    github: 'github.com/razcue',
-    website: 'razcue.github.io',
+    email: profile.contact.email,
+    github: profile.contact.github.replace(/^https:\/\//, ''),
+    website: profile.contact.website.replace(/^https:\/\//, ''),
   },
   currentRole: {
-    company: 'El Asadito SRL',
-    role: 'Software Engineer',
-    period: 'Jun 2026 - Present',
-    location: 'Remote, Havana, Cuba',
-    industry: 'Wholesale Beverage Distribution',
+    company: currentJob.company,
+    role: currentJob.role,
+    location: currentJob.location,
+    highlights: currentJob.highlights,
   },
-  skills: {
-    primary: ['Vue', 'Nuxt', 'React', 'Astro', 'TypeScript', 'JavaScript'],
-    frameworks: ['Tailwind', 'UnoCSS', 'Vuetify', 'PrimeReact', 'NgZorro'],
-    backend: ['Laravel', 'PHP', 'Node.js', 'Express.js', '.NET', 'C#'],
-    databases: ['PostgreSQL', 'MySQL', 'SQL Server', 'Elasticsearch', 'Redis'],
-  },
-  education: [
-    {
-      institution: 'University of Informatics Sciences',
-      degree: "Bachelor's degree",
-      location: 'Havana, Cuba',
-      date: '2013 - 2018',
-    },
-    {
-      institution: 'freeCodeCamp',
-      degree: 'Responsive Web Design Certificate',
-      location: 'Online',
-      date: '2021',
-    },
-  ],
-  projects: [
-    { title: 'My Wedding Website', status: 'Deployed' },
-    { title: 'Aqua Bar & Grill', status: 'In Progress' },
-    { title: 'EasyFolio Hub', status: 'Deprecated' },
-  ],
+  previousCompanies: previousJobs.slice(0, 5).map((job) => job.company),
+  // Voice answers read a short list; the AI fallback gets the full one
+  skills: { spoken: technicalSkills.slice(0, 12), all: technicalSkills },
+  education: profile.education,
+  projects: profile.projects,
 };
+
+// The Groq fallback is the only path that costs money
+const AI_REQUESTS_PER_HOUR = 30;
+const MAX_QUERY_LENGTH = 500;
 
 function getStaticResponse(intentName: string, locale: string): string | null {
   const isSpanish = locale.startsWith('es');
@@ -97,16 +83,16 @@ function getStaticResponse(intentName: string, locale: string): string | null {
       es: `Soy ${knowledgeBase.person.name}, ${knowledgeBase.person.tagline} Especializado en Vue, Nuxt, React y TypeScript, con experiencia en comercio electrónico, SaaS y plataformas empresariales.`,
     },
     GetExperienceIntent: {
-      en: `I have ${knowledgeBase.person.yearsOfExperience}+ years of experience. Currently working as ${knowledgeBase.currentRole.role} at ${knowledgeBase.currentRole.company}. Previously at Blue Creator Agency, BSE America, EncodeBiz, First Due (Inc 5000), Tecnomática, and more.`,
-      es: `Tengo ${knowledgeBase.person.yearsOfExperience}+ años de experiencia. Actualmente trabajo como ${knowledgeBase.currentRole.role} en ${knowledgeBase.currentRole.company}. Anteriormente en Blue Creator Agency, BSE America, EncodeBiz, First Due (Inc 5000), Tecnomática, y más.`,
+      en: `I have ${knowledgeBase.person.yearsOfExperience}+ years of experience. Currently working as ${knowledgeBase.currentRole.role} at ${knowledgeBase.currentRole.company}. Previously at ${knowledgeBase.previousCompanies.join(', ')}, and more.`,
+      es: `Tengo ${knowledgeBase.person.yearsOfExperience}+ años de experiencia. Actualmente trabajo como ${knowledgeBase.currentRole.role} en ${knowledgeBase.currentRole.company}. Anteriormente en ${knowledgeBase.previousCompanies.join(', ')}, y más.`,
     },
     GetCurrentRoleIntent: {
-      en: `I am currently working as ${knowledgeBase.currentRole.role} at ${knowledgeBase.currentRole.company} in ${knowledgeBase.currentRole.location}, working with Nuxt, Vuetify, Tailwind, Laravel, and TypeScript.`,
-      es: `Actualmente trabajo como ${knowledgeBase.currentRole.role} en ${knowledgeBase.currentRole.company} en ${knowledgeBase.currentRole.location}, trabajando con Nuxt, Vuetify, Tailwind, Laravel y TypeScript.`,
+      en: `I am currently working as ${knowledgeBase.currentRole.role} at ${knowledgeBase.currentRole.company} (${knowledgeBase.currentRole.location}).`,
+      es: `Actualmente trabajo como ${knowledgeBase.currentRole.role} en ${knowledgeBase.currentRole.company} (${knowledgeBase.currentRole.location}).`,
     },
     GetSkillsIntent: {
-      en: `My technical skills include: ${knowledgeBase.skills.primary.join(', ')}, ${knowledgeBase.skills.frameworks.join(', ')}, ${knowledgeBase.skills.backend.join(', ')}, and ${knowledgeBase.skills.databases.join(', ')}.`,
-      es: `Mis habilidades técnicas incluyen: ${knowledgeBase.skills.primary.join(', ')}, ${knowledgeBase.skills.frameworks.join(', ')}, ${knowledgeBase.skills.backend.join(', ')}, y ${knowledgeBase.skills.databases.join(', ')}.`,
+      en: `My technical skills include: ${knowledgeBase.skills.spoken.join(', ')}, and more.`,
+      es: `Mis habilidades técnicas incluyen: ${knowledgeBase.skills.spoken.join(', ')}, y más.`,
     },
     GetAvailabilityIntent: {
       en: knowledgeBase.person.availability,
@@ -188,14 +174,16 @@ Location: ${knowledgeBase.person.location}
 Years of Experience: ${knowledgeBase.person.yearsOfExperience}+ years
 Languages: ${knowledgeBase.person.languages}
 
+## AVAILABILITY
+${knowledgeBase.person.availability}
+${profile.openTo.availability.join('\n')}
+
 ## CURRENT ROLE
 ${knowledgeBase.currentRole.role} at ${knowledgeBase.currentRole.company}
-Technologies: Nuxt, Vuetify, Tailwind, Laravel, TypeScript
+${knowledgeBase.currentRole.highlights.join('\n')}
 
 ## SKILLS
-Primary: ${knowledgeBase.skills.primary.join(', ')}
-Frameworks: ${knowledgeBase.skills.frameworks.join(', ')}
-Backend: ${knowledgeBase.skills.backend.join(', ')}
+${knowledgeBase.skills.all.join(', ')}
 
 ## CONTACT
 Email: ${knowledgeBase.contact.email}
@@ -294,8 +282,35 @@ export default async function handler(
       return response.status(400).json({ error: 'Invalid Alexa request' });
     }
 
+    // Only answer requests for this skill. Set ALEXA_SKILL_ID in Vercel to the
+    // skill's ID (amzn1.ask.skill....) to turn the check on.
+    const skillId = process.env.ALEXA_SKILL_ID;
+    const requestSkillId =
+      alexaRequest.session?.application?.applicationId ||
+      alexaRequest.context?.System?.application?.applicationId;
+    if (skillId && requestSkillId !== skillId) {
+      return response.status(403).json({ error: 'Forbidden' });
+    }
+
     const locale = alexaRequest.request.locale || 'en-US';
     const requestType = alexaRequest.request.type;
+
+    // Returns a spoken "try later" message when this caller is over the limit
+    const aiLimitMessage = () => {
+      const userId =
+        alexaRequest.session?.user?.userId ||
+        alexaRequest.context?.System?.user?.userId ||
+        clientIp(request);
+      const { allowed } = rateLimit(
+        `alexa:${userId}`,
+        AI_REQUESTS_PER_HOUR,
+        3_600_000
+      );
+      if (allowed) return null;
+      return locale.startsWith('es')
+        ? 'Has hecho muchas preguntas seguidas. Inténtalo de nuevo más tarde, o visita razcue.github.io.'
+        : "You've asked a lot of questions in a row. Please try again later, or visit razcue.github.io.";
+    };
 
     if (requestType === 'LaunchRequest') {
       const welcomeMsg = locale.startsWith('es')
@@ -320,6 +335,14 @@ export default async function handler(
         return response.json(buildAlexaResponse(staticResponse, shouldEnd));
       }
 
+      if (
+        intentName === 'AMAZON.FallbackIntent' ||
+        intentName === 'FallbackIntent'
+      ) {
+        const limited = aiLimitMessage();
+        if (limited) return response.json(buildAlexaResponse(limited, false));
+      }
+
       if (intentName === 'AMAZON.FallbackIntent') {
         const userMessage = 'Tell me about Rayko Azcue';
         const aiResponse = await getAIResponse(userMessage, locale);
@@ -328,9 +351,10 @@ export default async function handler(
 
       if (intentName === 'FallbackIntent') {
         const querySlot = alexaRequest.request.intent?.slots?.Query as
-          | { value?: string }
-          | undefined;
-        const userMessage = querySlot?.value || 'Tell me about Rayko Azcue';
+          { value?: string } | undefined;
+        const userMessage =
+          querySlot?.value?.slice(0, MAX_QUERY_LENGTH) ||
+          'Tell me about Rayko Azcue';
         const aiResponse = await getAIResponse(userMessage, locale);
         return response.json(buildAlexaResponse(aiResponse, false));
       }

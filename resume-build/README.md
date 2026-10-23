@@ -28,6 +28,7 @@ node resume-build/build-resume.cjs <application-id>
 ```
 
 Example:
+
 ```bash
 node resume-build/build-resume.cjs 2026-04-18-nango-frontend-engineer
 ```
@@ -37,6 +38,7 @@ Output: `public/resume-<application-id>.pdf`
 ### Config File Format
 
 Each config contains:
+
 - `metadata`: Application ID, target position, keywords
 - `contactInfo`: Name, email, phone, location, links
 - `summary`: Professional summary
@@ -48,6 +50,7 @@ Each config contains:
 ## Agent Skill
 
 The `resume-build` skill provides instructions for:
+
 - Reading and validating config files
 - Generating PDF resumes with proper formatting
 - ATS optimization (fonts, layout, keywords)
@@ -56,6 +59,7 @@ The `resume-build` skill provides instructions for:
 ## Integration
 
 This feature was extracted from the job-ai workflow to be used as a standalone tool for:
+
 - Direct resume generation without running full job search
 - Quick resume updates for new applications
 - Reusable component across different agents

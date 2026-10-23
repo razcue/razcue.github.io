@@ -5,7 +5,9 @@
   --surface: #f8fafc;
   --text: #1e293b;
   --text-secondary: #64748b;
-  --accent: #0ea5e9;
+  /* 5.9:1 on white, 5.7:1 under white text: passes WCAG AA for body text */
+  --accent: #0369a1;
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
@@ -14,6 +16,7 @@
   --text: #e6f1ff;
   --text-secondary: #8892b0;
   --accent: #64ffda;
+  color-scheme: dark;
 }
 
 /* Global base styles */

@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import FeaturedPost from '../../../components/blog/FeaturedPost';
-import BlogCard from '../../../components/blog/BlogCard';
-import TagFilter from '../../../components/blog/TagFilter';
-import SortControl from '../../../components/blog/SortControl';
+import BlogIndex from '../../../components/blog/BlogIndex';
+import { toPostSummary } from '../../../components/blog/types';
 import { getTranslation } from '../../../utils/i18n';
 
 const t = getTranslation('es');
@@ -14,59 +12,29 @@ const allPosts = await getCollection('blog', ({ data }) => {
   return data.locale === 'es' && !data.draft;
 });
 
-// Get the selected tag, sort type, and sort direction from URL params
-const url = new URL(Astro.request.url);
-const selectedTag = url.searchParams.get('tag');
-const sortBy = url.searchParams.get('sort') || 'date';
-const sortDirection =
-  url.searchParams.get('dir') || (sortBy === 'readingTime' ? 'asc' : 'desc');
+// Newest first. Filtering and sorting by tag or reading time happen in the
+// browser (BlogIndex), because this page is prerendered without a query string.
+const posts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map(toPostSummary);
 
-// Sort posts based on selected criteria and direction
-let sortedPosts = [...allPosts];
-
-if (sortBy === 'readingTime') {
-  sortedPosts.sort((a, b) => {
-    return sortDirection === 'asc'
-      ? a.data.readingTime - b.data.readingTime
-      : b.data.readingTime - a.data.readingTime;
-  });
-} else {
-  // Default: sort by date
-  sortedPosts.sort((a, b) => {
-    return sortDirection === 'asc'
-      ? a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
-      : b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
-  });
-}
-
-// Filter posts by tag if a tag is selected
-const filteredPosts = selectedTag
-  ? sortedPosts.filter((post) => post.data.tags.includes(selectedTag))
-  : sortedPosts;
-
-// Get featured post (only from filtered posts if tag is selected)
-const featuredPost = selectedTag
-  ? null
-  : sortedPosts.find((post) => post.data.featured);
-
-// Get all posts for the grid (including featured if no tag selected)
-const regularPosts = filteredPosts;
-
-// Get all unique tags
 const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
 
 const seo = {
-  title: 'Blog - Rayko Azcue',
+  title: 'Blog: desarrollo web y análisis tecnológico - Rayko Azcue',
   description:
-    'Artículos técnicos sobre desarrollo web, rendimiento y frameworks modernos',
-  keywords: 'desarrollo web, astro, react, rendimiento, blog',
+    'Artículos de Rayko Azcue sobre desarrollo web, rendimiento, frameworks modernos y la industria de la IA, en inglés y español.',
   locale: 'es' as const,
 };
 ---
 
 <BaseLayout {...seo}>
   <!-- Main Content -->
-  <main class="flex-1 overflow-y-auto">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="flex-1 overflow-y-auto focus:outline-none"
+  >
     <div class="container mx-auto pl-4 lg:pl-6 py-12 max-w-6xl">
       <!-- Header -->
       <div class="mb-12">
@@ -91,46 +59,7 @@ const seo = {
           </a>
         </div>
       </div>
-      <!-- Featured Post -->
-      {
-        featuredPost && (
-          <div class="mb-16">
-            <FeaturedPost post={featuredPost} client:load />
-          </div>
-        )
-      }
-
-      <!-- Tags Filter -->
-      <TagFilter
-        tags={allTags}
-        locale="es"
-        currentTag={selectedTag}
-        currentSort={sortBy}
-        currentDir={sortDirection}
-        client:load
-      />
-
-      <!-- Sort Control -->
-      <SortControl locale="es" client:load />
-
-      <!-- Blog Posts Grid -->
-      <div class="grid md:grid-cols-2 gap-6">
-        {
-          regularPosts.map((post) => (
-            <BlogCard post={post} view="grid" client:load />
-          ))
-        }
-      </div>
-
-      {
-        regularPosts.length === 0 && !featuredPost && (
-          <div class="text-center py-16">
-            <p class="text-text-secondary text-lg">
-              No hay artículos todavía. ¡Vuelve pronto!
-            </p>
-          </div>
-        )
-      }
+      <BlogIndex posts={posts} tags={allTags} locale="es" client:load />
     </div>
   </main>
 </BaseLayout>

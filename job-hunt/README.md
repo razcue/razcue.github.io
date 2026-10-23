@@ -11,12 +11,11 @@ job-hunt/
 ├── data/
 │   └── sources.json          # Job boards, talent platforms and careers pages to check
 ├── applications/             # Private output (git-ignored)
-│   ├── YYYY-MM-DD-company-role/
-│   │   ├── brief.md          # Posting, company research, requirement → evidence map
-│   │   ├── email.md          # Tailored email (or cover-letter.md for forms)
-│   │   ├── <id>.json         # Tailored resume config
-│   │   └── resume-<id>.pdf   # Tailored resume
-│   └── _archive/             # Old autopilot data and configs (reference only)
+│   └── YYYY-MM-DD-company-role/
+│       ├── brief.md          # Posting, company research, requirement → evidence map
+│       ├── email.md          # Tailored email (or cover-letter.md for forms)
+│       ├── <id>.json         # Tailored resume config
+│       └── resume-<id>.pdf   # Tailored resume
 ├── preferences.md            # Private preferences: family, relocation, destinations (git-ignored)
 ├── preferences.example.md    # Public template for preferences.md
 ├── skills/job-hunt/SKILL.md  # Workflow

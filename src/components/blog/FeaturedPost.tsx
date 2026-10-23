@@ -1,25 +1,16 @@
-import type { CollectionEntry } from 'astro:content';
-import { getTranslation } from '../../utils/i18n';
+import { getTranslation, type Locale } from '../../utils/i18n';
+import { blogPath, formatPostDate, postPath, type PostSummary } from './types';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: PostSummary;
+  locale: Locale;
 }
 
-export default function FeaturedPost({ post }: Props) {
-  const { title, description, pubDate, heroImage, tags, readingTime, locale } =
-    post.data;
+export default function FeaturedPost({ post, locale }: Props) {
+  const { slug, title, description, pubDate, heroImage, tags, readingTime } =
+    post;
   const t = getTranslation(locale);
-  // Remove locale prefix from slug (en/post-name -> post-name)
-  const cleanSlug = post.slug.replace(/^(en|es)\//, '');
-  const postUrl =
-    locale === 'es' ? `/es/blog/${cleanSlug}` : `/blog/${cleanSlug}`;
-  const blogBasePath = locale === 'es' ? '/es/blog' : '/blog';
-
-  const formattedDate = new Intl.DateTimeFormat(post.data.locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(pubDate);
+  const postUrl = postPath(locale, slug);
 
   return (
     <article className="relative overflow-hidden rounded-lg bg-surface border border-surface">
@@ -38,14 +29,11 @@ export default function FeaturedPost({ post }: Props) {
         {/* Content Section - Matches image height on desktop */}
         <div className="p-6 lg:p-8 flex flex-col justify-center lg:w-1/2">
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-3 py-1 bg-accent/20 text-accent text-xs font-medium rounded-full">
+            <span className="px-3 py-1 bg-accent/10 text-accent text-xs font-medium rounded-full">
               {t.blog.featured}
             </span>
-            <time
-              className="text-sm text-text-secondary"
-              dateTime={pubDate.toISOString()}
-            >
-              {formattedDate}
+            <time className="text-sm text-text-secondary" dateTime={pubDate}>
+              {formatPostDate(locale, pubDate, 'long')}
             </time>
           </div>
 
@@ -61,7 +49,7 @@ export default function FeaturedPost({ post }: Props) {
             {tags.map((tag) => (
               <a
                 key={tag}
-                href={`${blogBasePath}?tag=${tag}`}
+                href={`${blogPath(locale)}?tag=${tag}`}
                 className="text-sm px-3 py-1 bg-accent/10 text-accent rounded-lg hover:bg-accent/20 transition-colors"
               >
                 #{tag}
@@ -72,7 +60,7 @@ export default function FeaturedPost({ post }: Props) {
           <div className="flex items-center gap-4">
             <a
               href={postUrl}
-              className="px-6 py-3 bg-accent text-dark font-medium rounded-lg hover:bg-accent/90 transition-colors"
+              className="px-6 py-3 bg-accent text-surface font-medium rounded-lg hover:bg-accent/90 transition-colors"
             >
               {t.blog.readArticle}
             </a>

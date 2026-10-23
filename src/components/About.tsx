@@ -44,13 +44,13 @@ function getStreakStatsUrl(locale: Locale, theme: 'dark' | 'light'): string {
     params.set('excludeDaysLabel', '0a192f');
   } else {
     params.set('border', 'E2E8F0');
-    params.set('stroke', '0EA5E9');
-    params.set('ring', '0EA5E9');
-    params.set('fire', '0EA5E9');
-    params.set('currStreakNum', '0EA5E9');
-    params.set('currStreakLabel', '0EA5E9');
-    params.set('sideNums', '0EA5E9');
-    params.set('sideLabels', '0EA5E9');
+    params.set('stroke', '0369A1');
+    params.set('ring', '0369A1');
+    params.set('fire', '0369A1');
+    params.set('currStreakNum', '0369A1');
+    params.set('currStreakLabel', '0369A1');
+    params.set('sideNums', '0369A1');
+    params.set('sideLabels', '0369A1');
     params.set('dates', '64748B');
     params.set('excludeDaysLabel', 'FFFFFF');
   }

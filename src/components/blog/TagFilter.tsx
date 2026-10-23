@@ -1,95 +1,73 @@
-import { useEffect, useState } from 'react';
+import { getTranslation, type Locale } from '../../utils/i18n';
+import { blogPath, type SortBy, type SortDirection } from './types';
 
 interface Props {
   tags: string[];
-  locale: 'en' | 'es';
-  currentTag?: string | null;
-  currentSort?: string | null;
-  currentDir?: string | null;
+  locale: Locale;
+  selectedTag: string | null;
+  sortBy: SortBy;
+  sortDirection: SortDirection;
 }
 
+// Tag links are real URLs (so they can be shared or opened in a new tab);
+// BlogIndex intercepts plain clicks and filters without reloading.
 export default function TagFilter({
   tags,
   locale,
-  currentTag = null,
-  currentSort = null,
-  currentDir = null,
+  selectedTag,
+  sortBy,
+  sortDirection,
 }: Props) {
-  const [selectedTag, setSelectedTag] = useState<string | null>(currentTag);
-  const blogBasePath = locale === 'es' ? '/es/blog' : '/blog';
-  const allPostsText = locale === 'es' ? 'Todos los Artículos' : 'All Posts';
-
-  useEffect(() => {
-    // Update selected tag from prop (for client-side hydration)
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      setSelectedTag(params.get('tag'));
-    }
-  }, []);
+  const t = getTranslation(locale);
 
   const buildTagUrl = (tag: string | null) => {
     const params = new URLSearchParams();
-
-    // Add tag if provided
-    if (tag) {
-      params.set('tag', tag);
+    if (tag) params.set('tag', tag);
+    if (sortBy !== 'date' || sortDirection !== 'desc') {
+      params.set('sort', sortBy);
+      params.set('dir', sortDirection);
     }
-
-    // Preserve sort parameters
-    if (currentSort) {
-      params.set('sort', currentSort);
-    }
-    if (currentDir) {
-      params.set('dir', currentDir);
-    }
-
-    const queryString = params.toString();
-    return queryString ? `${blogBasePath}?${queryString}` : blogBasePath;
+    const query = params.toString();
+    return query ? `${blogPath(locale)}?${query}` : blogPath(locale);
   };
 
-  const handleTagClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    tag: string | null
-  ) => {
-    // Prevent navigation if clicking the already selected tag
-    if (selectedTag === tag) {
-      e.preventDefault();
-      return;
-    }
-  };
+  const linkClass = (active: boolean) =>
+    `px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+      active
+        ? 'bg-accent text-surface'
+        : 'bg-surface text-text-secondary hover:bg-accent/20 hover:text-accent'
+    }`;
 
   return (
     <div className="mb-8">
-      <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-4">
-        {locale === 'es' ? 'Filtrar por Etiqueta' : 'Filter by Tag'}
+      <h2
+        id="tag-filter-heading"
+        className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-4"
+      >
+        {t.blog.filterByTag}
       </h2>
-      <div className="flex flex-wrap gap-2">
-        <a
-          href={buildTagUrl(null)}
-          onClick={(e) => handleTagClick(e, null)}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            !selectedTag
-              ? 'bg-accent text-dark'
-              : 'bg-surface text-text-secondary hover:bg-accent/20 hover:text-accent'
-          }`}
-        >
-          {allPostsText}
-        </a>
-        {tags.map((tag) => (
+      <ul aria-labelledby="tag-filter-heading" className="flex flex-wrap gap-2">
+        <li>
           <a
-            key={tag}
-            href={buildTagUrl(tag)}
-            onClick={(e) => handleTagClick(e, tag)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              selectedTag === tag
-                ? 'bg-accent text-dark'
-                : 'bg-surface text-text-secondary hover:bg-accent/20 hover:text-accent'
-            }`}
+            href={buildTagUrl(null)}
+            aria-current={!selectedTag ? 'true' : undefined}
+            className={`block ${linkClass(!selectedTag)}`}
           >
-            #{tag}
+            {t.blog.allPosts}
           </a>
+        </li>
+        {tags.map((tag) => (
+          <li key={tag}>
+            <a
+              href={buildTagUrl(tag)}
+              aria-current={selectedTag === tag ? 'true' : undefined}
+              className={`block ${linkClass(selectedTag === tag)}`}
+            >
+              #{tag}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

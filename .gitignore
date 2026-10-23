@@ -38,3 +38,6 @@ public/resume-*.pdf
 # job-hunt private workspace (job briefs, emails, tailored resumes; never commit)
 job-hunt/applications/
 job-hunt/preferences.md
+
+# Lighthouse CI output
+.lighthouseci/

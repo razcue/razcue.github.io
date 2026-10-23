@@ -15,8 +15,6 @@ interface SideBarProps {
 const backNavigationMap: Record<string, string> = {
   '/blog': '/',
   '/es/blog': '/es/',
-  // '/lab': '/',
-  // '/es/lab': '/es/',
 };
 
 export default function Sidebar({
@@ -45,7 +43,7 @@ export default function Sidebar({
       currentPath !== '/blog/' &&
       !currentPath.startsWith('/blog/tag/')
     ) {
-      return '/blog';
+      return '/blog/';
     }
     if (
       (currentPath.startsWith('/es/blog/') ||
@@ -54,7 +52,7 @@ export default function Sidebar({
       currentPath !== '/es/blog/' &&
       !currentPath.startsWith('/es/blog/tag/')
     ) {
-      return '/es/blog';
+      return '/es/blog/';
     }
 
     // Default: go back in history
@@ -179,12 +177,12 @@ export default function Sidebar({
         </>
       )}
 
-      {/* Blog and Lab Links */}
+      {/* Blog Link */}
       <div className="block lg:hidden border-t border-surface mb-0 md:mb-6">
         <ul className="space-y-1 md:space-y-2">
           <li>
             <a
-              href={locale === 'es' ? '/es/blog' : '/blog'}
+              href={locale === 'es' ? '/es/blog/' : '/blog/'}
               className="text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
               style={{ writingMode: 'vertical-rl' }}
             >
@@ -194,15 +192,6 @@ export default function Sidebar({
           <li>
             <div className="w-px h-2 md:h-4 ml-2 flex-1 bg-text-secondary opacity-30 hidden md:block mb-0 md:mb-4"></div>
           </li>
-          {/* <li>
-            <a
-              href={locale === 'es' ? '/es/lab' : '/lab'}
-              className="text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
-              style={{ writingMode: 'vertical-rl' }}
-            >
-              <span className="font-medium">{t.nav.lab}</span>
-            </a>
-          </li> */}
         </ul>
       </div>
 
@@ -216,6 +205,7 @@ export default function Sidebar({
           href="https://github.com/razcue"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={t.a11y.github}
         />
       </div>
 
@@ -224,7 +214,7 @@ export default function Sidebar({
 
       {/* Theme Toggle */}
       <div className="mb-0 md:mb-1">
-        <ThemeToggle />
+        <ThemeToggle locale={locale} />
       </div>
 
       {/* Chat with Toast */}

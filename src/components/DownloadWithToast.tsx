@@ -48,14 +48,20 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => showDownloadToast()}
-        className="text-text-secondary hover:text-accent transition-colors block"
+        className="text-text-secondary hover:text-accent transition-colors block cursor-pointer"
+        aria-label={currentTranslations.a11y.downloadResume}
+        aria-expanded={isOpen}
       >
-        <i className="i-tabler-file-download w-6 h-6" />
+        <i className="i-tabler-file-download w-6 h-6" aria-hidden="true" />
       </button>
 
       {isOpen && (
-        <div ref={toastRef} className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 animate-fade-in">
+        <div
+          ref={toastRef}
+          className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 animate-fade-in"
+        >
           <div className="relative bg-surface border border-surface p-4 rounded-xl shadow-xl w-60 max-w-74dvw">
             <div
               className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-px bg-accent"
@@ -98,10 +104,12 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={handleDismiss}
-                className="text-text-secondary hover:text-text transition-colors"
+                className="text-text-secondary hover:text-text transition-colors cursor-pointer"
+                aria-label={currentTranslations.a11y.dismiss}
               >
-                <i className="i-tabler-x text-lg" />
+                <i className="i-tabler-x text-lg" aria-hidden="true" />
               </button>
             </div>
           </div>

@@ -8,6 +8,16 @@ export interface Props {
   description?: string;
   locale?: Locale;
   showNavigation?: boolean;
+  // Social preview image, a path under public/ (PNG/JPG: most platforms don't render SVG)
+  image?: string;
+  imageAlt?: string;
+  // Article metadata for blog posts
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  // Keep the page out of search results (e.g. placeholder pages)
+  noindex?: boolean;
 }
 
 const {
@@ -15,24 +25,53 @@ const {
   description,
   locale = 'en',
   showNavigation = false,
+  image = '/og-image.png',
+  imageAlt,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  noindex = false,
 } = Astro.props;
 const t = getTranslation(locale);
 
 // Use i18n SEO content
 const finalTitle = title || t.seo.title;
 const finalDescription = description || t.seo.description;
+const finalImageAlt = imageAlt || t.seo.ogImageAlt;
 
-// Canonical URL with proper locale
+// Canonical URL for the current page. Every page exists in both locales at the
+// same path, with ES under /es, so the alternates only toggle that prefix.
 const baseUrl = 'https://razcue.github.io';
-const canonicalPath = locale === 'es' ? '/es/' : '/';
-const canonicalUrl = `${baseUrl}${canonicalPath}`;
+const pathname = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const localeFreePath = pathname.replace(/^\/es(\/|$)/, '/');
+const enUrl = `${baseUrl}${localeFreePath}`;
+const esUrl = `${baseUrl}/es${localeFreePath}`;
+const canonicalUrl = locale === 'es' ? esUrl : enUrl;
 
-// Alternate language URLs
-const enUrl = baseUrl + '/';
-const esUrl = baseUrl + '/es/';
+const ogImage = `${baseUrl}${image}`;
+const robots = noindex ? 'noindex, follow' : 'index, follow';
+const inLanguage = locale === 'es' ? 'es-ES' : 'en-US';
 
-// Try og-image.jpg first, fallback to svg (create a proper JPG for production)
-const ogImage = `${baseUrl}/og-image.svg`;
+const blogPosting =
+  type === 'article'
+    ? {
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
+        headline: title?.replace(/ - Rayko Azcue$/, ''),
+        description: finalDescription,
+        image: ogImage,
+        datePublished: publishedTime?.toISOString(),
+        dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+        inLanguage,
+        keywords: tags.join(', '),
+        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+        author: { '@id': `${baseUrl}/#person` },
+        publisher: { '@id': `${baseUrl}/#person` },
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -40,16 +79,32 @@ const ogImage = `${baseUrl}/og-image.svg`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Apply the theme before first paint, so light-mode visitors don't see
+         a flash of the dark default: stored choice first, then the system
+         preference. Must stay inline and render-blocking. -->
+    <script is:inline>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
 
     <!-- Primary Meta Tags -->
     <title>{finalTitle}</title>
-    <meta name="title" content={finalTitle} />
     <meta name="description" content={finalDescription} />
     <meta name="author" content="Rayko Azcue" />
-    <meta name="keywords" content={t.seo.keywords} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0a192f" />
-    <meta name="googlebot" content="index, follow" />
     <meta
       name="google-site-verification"
       content="TVVS4E_zJ3cyJDwUq1adRtCOZySQUpV-PqN4swPjP7s"
@@ -62,14 +117,37 @@ const ogImage = `${baseUrl}/og-image.svg`;
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={finalTitle} />
     <meta property="og:description" content={finalDescription} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.seo.ogImageAlt} />
+    <meta property="og:image:alt" content={finalImageAlt} />
+    {
+      type === 'article' && (
+        <>
+          {publishedTime && (
+            <meta
+              property="article:published_time"
+              content={publishedTime.toISOString()}
+            />
+          )}
+          {modifiedTime && (
+            <meta
+              property="article:modified_time"
+              content={modifiedTime.toISOString()}
+            />
+          )}
+          <meta property="article:author" content="Rayko Azcue" />
+          {tags.map((tag) => (
+            <meta property="article:tag" content={tag} />
+          ))}
+        </>
+      )
+    }
     <meta property="og:site_name" content={t.seo.siteName} />
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
     <meta
@@ -83,9 +161,16 @@ const ogImage = `${baseUrl}/og-image.svg`;
     <meta name="twitter:title" content={finalTitle} />
     <meta name="twitter:description" content={finalDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Rayko Azcue - Frontend Developer" />
+    <meta name="twitter:image:alt" content={finalImageAlt} />
 
     <!-- Favicon -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={locale === 'es' ? 'Blog de Rayko Azcue' : 'Rayko Azcue - Blog'}
+      href={locale === 'es' ? `${baseUrl}/es/rss.xml` : `${baseUrl}/rss.xml`}
+    />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
@@ -109,12 +194,10 @@ const ogImage = `${baseUrl}/og-image.svg`;
             '@id': `${baseUrl}/#person`,
             name: 'Rayko Azcue',
             url: baseUrl,
-            image: ogImage,
+            image: `${baseUrl}/profile-pic.png`,
             jobTitle: t.seo.jobTitle,
             description: finalDescription,
-            sameAs: [
-              'https://github.com/razcue',
-            ],
+            sameAs: ['https://github.com/razcue'],
             knowsAbout: [
               'Vue.js',
               'Nuxt',
@@ -161,34 +244,37 @@ const ogImage = `${baseUrl}/og-image.svg`;
               '@id': `${baseUrl}/#person`,
             },
           },
+          ...(blogPosting ? [blogPosting] : []),
         ],
       })}
     />
   </head>
-    <body class="bg-bg text-text font-sans antialiased">
-      <!-- Skip to main content link for accessibility -->
-      <a
-        href="#main-content"
-        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-surface px-4 py-2 rounded-lg z-50"
-      >
-        Skip to main content
-      </a>
+  <body class="bg-bg text-text font-sans antialiased">
+    <!-- Skip to main content link for accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-surface px-4 py-2 rounded-lg z-50"
+    >
+      {t.a11y.skipToContent}
+    </a>
 
-      <div class="flex min-h-[100dvh]">
-        <!-- Main Content Area - Add right padding to prevent overlap with fixed sidebar -->
-        <div class="flex-1 min-w-0 pr-12 lg:pr-20">
-          <slot />
-        </div>
-
-        <!-- Sidebar - Fixed position -->
-        <div class="fixed right-0 top-0 h-screen bg-bg px-1 lg:px-4 flex flex-col items-center w-12 lg:w-20 z-50">
-          <Sidebar
-            locale={locale}
-            showNavigation={showNavigation}
-            currentPath={Astro.url.pathname}
-            client:load
-          />
-        </div>
+    <div class="flex min-h-[100dvh]">
+      <!-- Main Content Area - Add right padding to prevent overlap with fixed sidebar -->
+      <div class="flex-1 min-w-0 pr-12 lg:pr-20">
+        <slot />
       </div>
-    </body>
+
+      <!-- Sidebar - Fixed position -->
+      <div
+        class="fixed right-0 top-0 h-screen bg-bg px-1 lg:px-4 flex flex-col items-center w-12 lg:w-20 z-50"
+      >
+        <Sidebar
+          locale={locale}
+          showNavigation={showNavigation}
+          currentPath={Astro.url.pathname}
+          client:load
+        />
+      </div>
+    </div>
+  </body>
 </html>

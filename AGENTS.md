@@ -20,9 +20,11 @@ For resume building tasks, see `resume-build/` for standalone resume generation.
 **Trigger:** When user mentions resume, CV, PDF generation
 
 **Skills:**
+
 - `resume-build` skill: Builds tailored and hybrid PDF resumes
 
 **Key Files:**
+
 - `resume-build/configs/` - Resume configurations
 - `resume-build/KNOWLEDGE_BASE.md` - Profile knowledge base
 
@@ -38,18 +40,21 @@ Deep job search and application prep, see `job-hunt/AGENTS.md` and the `job-hunt
 All output (briefs, emails, tailored resumes) goes to `job-hunt/applications/`, which is git-ignored.
 
 **Key Files:**
+
 - `job-hunt/data/sources.json` - Job boards and careers pages to search
 
 ---
 
 ## Blog Article Workflow
 
-When asked to create, rewrite or review a blog article, use the project skill `bilingual-blog-post`
-(`.claude/skills/bilingual-blog-post/SKILL.md`). It holds the full conventions. Summary of the process:
+For a new article, use the project skill `blog-article` (`.claude/skills/blog-article/SKILL.md`): a
+click-option brainstorming session (ideas, angle, title, outline) that locks a brief before any writing.
+To rewrite or review an article, use `bilingual-blog-post` (`.claude/skills/bilingual-blog-post/SKILL.md`),
+which holds the full file conventions. Summary of the process:
 
 ### 1. Brainstorm & Research
 
-- Use the `brainstorming` skill first to explore the topic, user intent, and requirements
+- Run the brainstorming rounds in `blog-article` (click options; the agent proposes ideas, titles and outlines)
 - Research the topic to gather data, sources, and both sides of any debate
 - Identify key angles and unique perspectives
 
@@ -78,10 +83,9 @@ When asked to create, rewrite or review a blog article, use the project skill `b
   "
   ```
 
-### 4. Update Sitemap
+### 4. Sitemap and llms.txt
 
-- Edit `public/sitemap.xml`
-- Add both EN and ES article URLs with proper hreflang
+- Generated at build time from the blog collection (`src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`); nothing to edit by hand
 
 ### 5. Preview & Iterate
 
@@ -94,7 +98,6 @@ When asked to create, rewrite or review a blog article, use the project skill `b
 - Location: `src/content/blog/es/`
 - **Same English filename/slug as the EN article** (e.g. `es/ai-bubble-debate-2026.mdx`), so switching language only toggles `/es`
 - Translate content maintaining structure and tone
-- Update sitemap with ES URL
 
 ### Article Structure Reference
 
@@ -161,15 +164,15 @@ _Call to action_
 
 ## Global Skills
 
-| Skill                         | Use Case                                        |
-| ----------------------------- | ----------------------------------------------- |
-| `seo-audit`                   | Audit portfolio for SEO issues                  |
-| `frontend-design`             | Build UI components, landing pages              |
-| `web-design-guidelines`       | Review UI for accessibility/best practices      |
-| `analytics-tracking`          | Set up or audit analytics                       |
-| `brainstorming`               | Explore ideas before building                   |
+| Skill                   | Use Case                                   |
+| ----------------------- | ------------------------------------------ |
+| `seo-audit`             | Audit portfolio for SEO issues             |
+| `frontend-design`       | Build UI components, landing pages         |
+| `web-design-guidelines` | Review UI for accessibility/best practices |
+| `analytics-tracking`    | Set up or audit analytics                  |
+| `brainstorming`         | Explore ideas before building              |
 
-Project skills (`.claude/skills/`): `bilingual-blog-post`, `job-hunt`, `resume-build`.
+Project skills (`.claude/skills/`): `blog-article`, `bilingual-blog-post`, `job-hunt`, `resume-build`.
 
 Styling is UnoCSS, not Tailwind: don't use Tailwind/shadcn-specific skills here.
 
@@ -208,6 +211,13 @@ npm run format:check # Prettier check
 npm run build:resume       # Build CV from default.json (add `short` via node for the one-page resume)
 npm run build:linkedin     # Generate LinkedIn banners
 ```
+
+### CI
+
+Every pull request to `master` runs `.github/workflows/ci.yml`: `npm run check`, the API profile sync check,
+`npm run build`, an API type-check, and Lighthouse CI. Lighthouse budgets live in `.lighthouserc.json`:
+blog posts must score 100 on Performance (median of 3 runs) and 100 on SEO and Best Practices, with
+size limits on scripts (100KB), total transfer (250KB) and third-party code (50KB).
 
 ### Commit Style: Conventional Commits
 

@@ -20,7 +20,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/es/blog/${post.slug.replace(/^es\//, '')}/`,
+      link: `/es/blog/${post.id.replace(/^es\//, '')}/`,
       categories: post.data.tags,
       author: 'Rayko Azcue',
     })),
