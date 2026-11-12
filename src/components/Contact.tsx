@@ -1,13 +1,16 @@
-import { useState, useEffect } from 'react';
-import { getTranslation, type Locale } from '../utils/i18n';
+import {
+  useState,
+  useEffect,
+  type ChangeEvent,
+  type FormEvent,
+} from 'preact/compat';
+import type { Messages } from '../utils/i18n';
 
 interface ContactProps {
-  locale: Locale;
+  t: Messages<'contact'>;
 }
 
-export default function Contact({ locale }: ContactProps) {
-  const t = getTranslation(locale);
-
+export default function Contact({ t }: ContactProps) {
   // Initialize state with message from URL if present
   const [formData, setFormData] = useState(() => {
     // Check URL hash for prefilled message
@@ -64,7 +67,7 @@ export default function Contact({ locale }: ContactProps) {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
 
@@ -104,12 +107,11 @@ export default function Contact({ locale }: ContactProps) {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+    // Read the field now: currentTarget is cleared once the event finishes
+    const { name, value } = e.currentTarget;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   return (

@@ -36,6 +36,9 @@ jobs:
       - name: Check
         run: npm run check
 
+      - name: Check version and changelog
+        run: npm run version:check
+
       - name: Check API profile is in sync
         run: node scripts/sync-api-profile.mjs --check
 

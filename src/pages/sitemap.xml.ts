@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 const baseUrl = 'https://razcue.github.io';
 
 // Indexable pages that exist in both locales, as locale-free paths.
-// Lab is left out while it's a "Coming Soon" page (it's noindex).
 const staticPaths = ['/', '/blog/'];
 
 const formatDate = (date: Date) => date.toISOString().split('T')[0];

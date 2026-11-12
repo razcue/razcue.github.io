@@ -1,13 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'preact/compat';
 import { setStoredTheme, applyTheme, type Theme } from '../utils/theme';
-import { getTranslation, type Locale } from '../utils/i18n';
+import type { Messages } from '../utils/i18n';
 
 interface ThemeToggleProps {
-  locale: Locale;
+  t: Messages<'a11y'>;
 }
 
-export default function ThemeToggle({ locale }: ThemeToggleProps) {
-  const t = getTranslation(locale);
+export default function ThemeToggle({ t }: ThemeToggleProps) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {

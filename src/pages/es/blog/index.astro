@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BlogIndex from '../../../components/blog/BlogIndex';
 import { toPostSummary } from '../../../components/blog/types';
-import { getTranslation } from '../../../utils/i18n';
+import { getTranslation, pickMessages } from '../../../utils/i18n';
 
 const t = getTranslation('es');
 
@@ -59,7 +59,13 @@ const seo = {
           </a>
         </div>
       </div>
-      <BlogIndex posts={posts} tags={allTags} locale="es" client:load />
+      <BlogIndex
+        posts={posts}
+        tags={allTags}
+        locale="es"
+        t={pickMessages('es', ['blog'])}
+        client:load
+      />
     </div>
   </main>
 </BaseLayout>

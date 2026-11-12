@@ -132,9 +132,9 @@ const labels = {
 };
 
 const moodStyles: Record<Mood, { dot: string; text: string }> = {
-  bull: { dot: 'bg-green-500', text: 'text-green-400' },
-  bear: { dot: 'bg-red-500', text: 'text-red-400' },
-  mixed: { dot: 'bg-yellow-500', text: 'text-yellow-400' },
+  bull: { dot: 'bg-green-500', text: 'text-[var(--mood-bull)]' },
+  bear: { dot: 'bg-red-500', text: 'text-[var(--mood-bear)]' },
+  mixed: { dot: 'bg-yellow-500', text: 'text-[var(--mood-mixed)]' },
 };
 
 export default function BubbleTimeline({ locale = 'en' }: BubbleTimelineProps) {
@@ -142,11 +142,18 @@ export default function BubbleTimeline({ locale = 'en' }: BubbleTimelineProps) {
 
   return (
     <div className="my-8 p-6 bg-surface rounded-lg border border-border">
-      <h3 className="text-xl font-bold text-text-primary mb-6 text-center">
+      {/* Not a heading: the chart sits before the article's first h2 */}
+      <p
+        id={`bubble-timeline-${locale}`}
+        className="text-xl font-bold text-text-primary mb-6 text-center"
+      >
         {t.title}
-      </h3>
+      </p>
 
-      <ol className="relative border-l border-border ml-3 space-y-6">
+      <ol
+        aria-labelledby={`bubble-timeline-${locale}`}
+        className="relative border-l border-border ml-3 space-y-6"
+      >
         {entries[locale].map((entry) => {
           const style = moodStyles[entry.mood];
           return (

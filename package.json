@@ -1,7 +1,7 @@
 {
   "name": "razcue-portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.1.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -16,24 +16,23 @@
     "fix": "npm run format && npm run lint:fix && npm run type-check",
     "build:resume": "node resume-build/build-resume.cjs",
     "build:linkedin": "node linkedin-guidelines/generate-banners.cjs",
+    "prebuild": "node scripts/responsive-images.mjs",
+    "version:bump": "node scripts/version.mjs",
+    "version:check": "node scripts/version.mjs --check",
     "sync:api-profile": "node scripts/sync-api-profile.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-satteri": "^0.3.0",
     "@astrojs/mdx": "^6.0.3",
-    "@astrojs/react": "^5.0.7",
+    "@astrojs/preact": "^6.1.5",
     "@astrojs/rss": "^4.0.19",
     "@iconify-json/tabler": "^1.2.23",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
     "astro": "^6.4.8",
     "handlebars": "^4.7.8",
+    "preact": "^11.2.0",
     "puppeteer": "^24.31.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "typescript": "^5.9.3",
-    "zustand": "^5.0.12"
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

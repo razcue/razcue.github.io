@@ -92,3 +92,15 @@ Subscribe to the newsletter.
   "success": true
 }
 ```
+
+### GET /api/streak
+
+The GitHub streak card shown on the homepage, proxied from
+github-readme-streak-stats with CDN caching (`s-maxage=3600`,
+`stale-while-revalidate` and `stale-if-error` for a week), so visitors get the
+cached SVG from Vercel's edge while it refreshes in the background.
+
+**Query:** `theme=dark|light`, `locale=en|es` (anything else falls back to
+`dark` / `en`; the upstream URL is built server-side, so it is not an open proxy).
+
+**Response:** `image/svg+xml`, or `502` (not cached) if the upstream fails.

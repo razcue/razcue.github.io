@@ -375,6 +375,7 @@ export default {
     errorMessage: 'Lo siento, algo salió mal. Inténtalo de nuevo.',
     rateLimitedMessage:
       'Has enviado muchos mensajes en poco tiempo. Espera unos minutos e inténtalo de nuevo, o usa el formulario de contacto.',
+    typing: 'El asistente está escribiendo…',
   },
 
   // Etiquetas para lectores de pantalla (controles sin texto visible)
@@ -389,6 +390,8 @@ export default {
     toggleTheme: 'Cambiar el tema de color',
     chatInput: 'Tu mensaje',
     sendMessage: 'Enviar mensaje',
+    switchLanguage: 'EN, leer esta página en inglés',
+    downloadOptions: 'Opciones para descargar el currículum',
   },
 
   // Footer

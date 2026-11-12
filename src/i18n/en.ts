@@ -353,6 +353,7 @@ export default {
     errorMessage: 'Sorry, something went wrong. Please try again.',
     rateLimitedMessage:
       "You've sent a lot of messages in a short time. Please wait a few minutes and try again, or use the contact form.",
+    typing: 'The assistant is typing…',
   },
 
   // Labels for screen readers (controls without visible text)
@@ -367,6 +368,8 @@ export default {
     toggleTheme: 'Toggle color theme',
     chatInput: 'Your message',
     sendMessage: 'Send message',
+    switchLanguage: 'ES, read this page in Spanish',
+    downloadOptions: 'Resume download options',
   },
 
   // Footer

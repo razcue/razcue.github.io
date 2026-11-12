@@ -1,9 +1,11 @@
-import { getTranslation, type Locale } from '../../utils/i18n';
+import type { Messages } from '../../utils/i18n';
+import type { Locale } from '../../utils/locale';
 import { blogPath, type SortBy, type SortDirection } from './types';
 
 interface Props {
   tags: string[];
   locale: Locale;
+  t: Messages<'blog'>;
   selectedTag: string | null;
   sortBy: SortBy;
   sortDirection: SortDirection;
@@ -14,12 +16,11 @@ interface Props {
 export default function TagFilter({
   tags,
   locale,
+  t,
   selectedTag,
   sortBy,
   sortDirection,
 }: Props) {
-  const t = getTranslation(locale);
-
   const buildTagUrl = (tag: string | null) => {
     const params = new URLSearchParams();
     if (tag) params.set('tag', tag);

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
-import { getTranslation, type Locale } from '../../utils/i18n';
+import { useEffect, useMemo, useState, type MouseEvent } from 'preact/compat';
+import type { Messages } from '../../utils/i18n';
+import type { Locale } from '../../utils/locale';
 import BlogCard from './BlogCard';
 import FeaturedPost from './FeaturedPost';
 import SortControl from './SortControl';
@@ -15,6 +16,7 @@ interface Props {
   posts: PostSummary[];
   tags: string[];
   locale: Locale;
+  t: Messages<'blog'>;
 }
 
 interface ViewState {
@@ -60,8 +62,7 @@ function searchFromView({ tag, sortBy, sortDirection }: ViewState): string {
 // The blog index is a static page, so tag filtering and sorting happen here,
 // in the browser. The view is kept in the URL (?tag=, ?sort=, ?dir=) so it can
 // be shared, and Back/Forward move between views.
-export default function BlogIndex({ posts, tags, locale }: Props) {
-  const t = getTranslation(locale);
+export default function BlogIndex({ posts, tags, locale, t }: Props) {
   // The server renders the default view; the URL is applied after hydration
   const [view, setView] = useState<ViewState>(DEFAULT_VIEW);
 
@@ -139,20 +140,21 @@ export default function BlogIndex({ posts, tags, locale }: Props) {
     <div onClick={handleClick}>
       {featured && (
         <div className="mb-16">
-          <FeaturedPost post={featured} locale={locale} />
+          <FeaturedPost post={featured} locale={locale} t={t} />
         </div>
       )}
 
       <TagFilter
         tags={tags}
         locale={locale}
+        t={t}
         selectedTag={view.tag}
         sortBy={view.sortBy}
         sortDirection={view.sortDirection}
       />
 
       <SortControl
-        locale={locale}
+        t={t}
         sortBy={view.sortBy}
         sortDirection={view.sortDirection}
         onSortChange={handleSortChange}
@@ -165,7 +167,7 @@ export default function BlogIndex({ posts, tags, locale }: Props) {
       {gridPosts.length > 0 && (
         <div className="grid md:grid-cols-2 gap-6">
           {gridPosts.map((post) => (
-            <BlogCard key={post.slug} post={post} locale={locale} />
+            <BlogCard key={post.slug} post={post} locale={locale} t={t} />
           ))}
         </div>
       )}

@@ -1,12 +1,14 @@
 import LanguageToggle from './LanguageToggle';
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'preact/compat';
 import ThemeToggle from './ThemeToggle';
-import { getTranslation, type Locale } from '../utils/i18n';
+import type { Messages } from '../utils/i18n';
+import type { Locale } from '../utils/locale';
 import ChatWithToast from './ChatWithToast';
 import DownloadWithToast from './DownloadWithToast';
 
 interface SideBarProps {
   locale: Locale;
+  t: Messages<'a11y' | 'nav' | 'chat' | 'hero'>;
   showNavigation?: boolean;
   currentPath?: string;
 }
@@ -19,11 +21,10 @@ const backNavigationMap: Record<string, string> = {
 
 export default function Sidebar({
   locale,
+  t,
   showNavigation = false,
   currentPath = '/',
 }: SideBarProps) {
-  const t = getTranslation(locale);
-
   // Determine back navigation URL
   const getBackUrl = () => {
     // Normalize path (remove trailing slash for comparison)
@@ -214,22 +215,22 @@ export default function Sidebar({
 
       {/* Theme Toggle */}
       <div className="mb-0 md:mb-1">
-        <ThemeToggle locale={locale} />
+        <ThemeToggle t={t} />
       </div>
 
       {/* Chat with Toast */}
       <div className="mb-1.5 md:mb-2.5">
-        <ChatWithToast locale={locale} />
+        <ChatWithToast t={t} />
       </div>
 
       {/* Download with Toast */}
       <div className="block lg:hidden mb-1.5 md:mb-2.5">
-        <DownloadWithToast locale={locale} />
+        <DownloadWithToast t={t} />
       </div>
 
       {/* Language Toggle - Horizontal */}
       <div className="mb-2 md:mb-6">
-        <LanguageToggle currentPath={currentPath} />
+        <LanguageToggle currentPath={currentPath} locale={locale} t={t} />
       </div>
 
       {/* Vertical Line above email */}

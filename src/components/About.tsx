@@ -20,6 +20,17 @@ function getYearsOfExperience(startDate: Date = new Date(2018, 8, 1)): number {
   return years;
 }
 
+// Served by api/streak (Vercel CDN, stale-while-revalidate): fast and still
+// up when the Heroku service is slow or asleep
+const API_BASE =
+  import.meta.env.PUBLIC_API_URL || 'https://razcue-github-io.vercel.app/api/';
+
+function getCachedStreakUrl(locale: Locale, theme: 'dark' | 'light'): string {
+  return `${API_BASE}streak?${new URLSearchParams({ theme, locale })}`;
+}
+
+// Direct Heroku URL, used only if the API is unreachable (data-fallback,
+// handled in BaseLayout). Keep the params in sync with api/api/streak.ts.
 function getStreakStatsUrl(locale: Locale, theme: 'dark' | 'light'): string {
   const base = 'https://github-readme-streak-stats.herokuapp.com';
   const params = new URLSearchParams({
@@ -28,7 +39,7 @@ function getStreakStatsUrl(locale: Locale, theme: 'dark' | 'light'): string {
     hide_border: 'true',
     exclude_days: 'Sun,Sat',
     card_width: '370',
-    card_height: '147',
+    card_height: '170',
   });
 
   if (theme === 'dark') {
@@ -73,7 +84,7 @@ export default function About({ locale }: AboutProps) {
       <div className="w-full">
         {/* Mobile Profile Header - Only visible on mobile */}
         <div className="lg:hidden mb-4">
-          <ProfileHeader locale={locale} />
+          <ProfileHeader t={t} />
         </div>
 
         {/* About Me */}
@@ -86,7 +97,11 @@ export default function About({ locale }: AboutProps) {
             {/* Desktop Profile Photo - Only visible on lg screens */}
             <div className="hidden lg:block w-14 h-14 rotate-45 overflow-hidden border-2 border-accent/80 shadow-lg shrink-0 -mt-1">
               <img
-                src="/profile-pic.png"
+                src="/profile-pic-192.webp"
+                srcSet="/profile-pic-96.webp 96w, /profile-pic-192.webp 192w"
+                sizes="80px"
+                width={192}
+                height={223}
                 alt="Rayko Azcue"
                 className="aspect-1 w-20 h-auto max-w-100 -rotate-45 object-cover -translate-x-2.5 -translate-y-3.5"
               />
@@ -125,14 +140,20 @@ export default function About({ locale }: AboutProps) {
           >
             {/* Dark theme - shown by default, hidden when light */}
             <img
-              src={getStreakStatsUrl(locale, 'dark')}
+              src={getCachedStreakUrl(locale, 'dark')}
+              data-fallback={getStreakStatsUrl(locale, 'dark')}
               alt="GitHub Streak"
+              width={370}
+              height={170}
               className="w-full h-auto streak-dark"
             />
             {/* Light theme - hidden by default, shown when light */}
             <img
-              src={getStreakStatsUrl(locale, 'light')}
+              src={getCachedStreakUrl(locale, 'light')}
+              data-fallback={getStreakStatsUrl(locale, 'light')}
               alt="GitHub Streak"
+              width={370}
+              height={170}
               className="w-full h-auto hidden streak-light"
             />
           </a>

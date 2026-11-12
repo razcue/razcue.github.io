@@ -1,12 +1,10 @@
-import { getTranslation, type Locale } from '../utils/i18n';
+import type { Messages } from '../utils/i18n';
 
 interface ProfileHeaderProps {
-  locale: Locale;
+  t: Messages<'a11y' | 'hero'>;
 }
 
-export default function ProfileHeader({ locale }: ProfileHeaderProps) {
-  const t = getTranslation(locale);
-
+export default function ProfileHeader({ t }: ProfileHeaderProps) {
   return (
     <div className="flex items-center justify-between gap-8 lg:space-y-4">
       <div className="space-y-1 lg:space-y-4 flex-0 w-fit lg:flex-1">
@@ -37,7 +35,11 @@ export default function ProfileHeader({ locale }: ProfileHeaderProps) {
       <div className="lg:hidden flex-1">
         <div className="w-14 h-14 rotate-45 overflow-hidden border-2 border-accent/80 shadow-lg shrink-0">
           <img
-            src="/profile-pic.png"
+            src="/profile-pic-192.webp"
+            srcSet="/profile-pic-96.webp 96w, /profile-pic-192.webp 192w"
+            sizes="80px"
+            width={192}
+            height={223}
             alt="Rayko Azcue"
             className="aspect-1 w-20 h-auto max-w-100 -rotate-45 object-cover -translate-x-2.5 -translate-y-3.5"
           />

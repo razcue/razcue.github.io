@@ -1,45 +1,39 @@
-import { useState, useEffect } from 'react';
+import type { Messages } from '../utils/i18n';
 import {
-  getLocaleFromUrl,
   getLocalizedPath,
   setStoredLocale,
   type Locale,
-} from '../utils/i18n';
+} from '../utils/locale';
 
 interface LanguageToggleProps {
   currentPath: string;
+  locale: Locale;
+  t: Messages<'a11y'>;
 }
 
-export default function LanguageToggle({ currentPath }: LanguageToggleProps) {
-  const [currentLocale, setCurrentLocale] = useState<Locale>('en');
-
-  useEffect(() => {
-    // Get current locale from URL
-    const url = new URL(window.location.href);
-    setCurrentLocale(getLocaleFromUrl(url));
-  }, []);
+export default function LanguageToggle({
+  currentPath,
+  locale,
+  t,
+}: LanguageToggleProps) {
+  const targetLocale: Locale = locale === 'en' ? 'es' : 'en';
 
   const toggleLanguage = () => {
-    const newLocale: Locale = currentLocale === 'en' ? 'es' : 'en';
-
-    // Save locale preference to localStorage
-    setStoredLocale(newLocale);
-
-    // Get current hash (section) to preserve it
-    const currentHash = window.location.hash;
-
-    // Navigate to the new locale path with preserved hash
-    const newPath = getLocalizedPath(currentPath, newLocale);
-    window.location.href = newPath + currentHash;
+    setStoredLocale(targetLocale);
+    // Keep the current section (hash) when switching
+    window.location.href =
+      getLocalizedPath(currentPath, targetLocale) + window.location.hash;
   };
 
   return (
     <button
+      type="button"
       onClick={toggleLanguage}
       className="text-sm md:text-base font-medium text-primary hover:text-accent transition-colors cursor-pointer"
-      aria-label={`Switch to ${currentLocale === 'en' ? 'Spanish' : 'English'}`}
+      // The accessible name starts with the visible text (WCAG 2.5.3)
+      aria-label={t.a11y.switchLanguage}
     >
-      {currentLocale === 'en' ? 'ES' : 'EN'}
+      {targetLocale.toUpperCase()}
     </button>
   );
 }

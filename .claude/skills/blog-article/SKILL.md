@@ -81,7 +81,7 @@ Follow `bilingual-blog-post` for files, frontmatter, images and sitemap. On top 
   Use `green-500` / `red-500` instead of `accent` for pro/con pairs.
 - **Table**: one comparison or criteria table near the end that sums up the post.
 - **Ending**: the author's take, then a question to the reader (comments are Giscus, so ask something answerable).
-- **Components**: React + TypeScript in `src/components/`, `locale` prop with both languages' strings inside, UnoCSS tokens, static by default (add `client:visible` only when it needs interactivity). Follow `BubbleTimeline.tsx` as the pattern.
+- **Components**: Preact (React API via `preact/compat`) + TypeScript in `src/components/`, `locale` prop with both languages' strings inside, UnoCSS tokens, static by default (add `client:visible` only when it needs interactivity). Follow `BubbleTimeline.tsx` as the pattern.
 - **readingTime**: compute it, don't guess: `wc -w` on the MDX body ÷ 220, rounded up.
 - **OG image**: SVG at 1200×630 in the site's dark palette, title + 2–3 key points + "Rayko Azcue". Render the hero WebP and the `-og.png` social preview as described in `bilingual-blog-post`.
 

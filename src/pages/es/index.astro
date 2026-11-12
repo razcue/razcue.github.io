@@ -7,7 +7,7 @@ import JobStatus from '../../components/JobStatus.tsx';
 import Experience from '../../components/Experience.tsx';
 import Contact from '../../components/Contact.tsx';
 import Footer from '../../components/Footer.tsx';
-import { type Locale } from '../../utils/i18n';
+import { pickMessages, type Locale } from '../../utils/i18n';
 
 const currentLocale: Locale = 'es';
 ---
@@ -32,10 +32,14 @@ const currentLocale: Locale = 'es';
     >
       <div class="p-6 lg:p-8 space-y-6 md:space-y-8">
         <!-- Hero Section with Social Links -->
-        <Hero locale={currentLocale} client:idle />
+        <Hero t={pickMessages(currentLocale, ['a11y', 'hero'])} client:idle />
 
         <!-- Navigation -->
-        <Navigation locale={currentLocale} client:idle />
+        <Navigation
+          locale={currentLocale}
+          t={pickMessages(currentLocale, ['nav'])}
+          client:idle
+        />
       </div>
 
       <!-- Footer -->
@@ -57,7 +61,10 @@ const currentLocale: Locale = 'es';
           <About locale={currentLocale} />
           <Experience locale={currentLocale} />
           <JobStatus locale={currentLocale} />
-          <Contact locale={currentLocale} client:visible />
+          <Contact
+            t={pickMessages(currentLocale, ['contact'])}
+            client:visible
+          />
         </div>
       </div>
     </div>

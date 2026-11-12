@@ -7,6 +7,10 @@
   --text-secondary: #64748b;
   /* 5.9:1 on white, 5.7:1 under white text: passes WCAG AA for body text */
   --accent: #0369a1;
+  /* Market-mood labels (BubbleTimeline): 4.5:1+ on --surface */
+  --mood-bull: #15803d;
+  --mood-bear: #b91c1c;
+  --mood-mixed: #a16207;
   color-scheme: light;
 }
 
@@ -16,6 +20,9 @@
   --text: #e6f1ff;
   --text-secondary: #8892b0;
   --accent: #64ffda;
+  --mood-bull: #4ade80;
+  --mood-bear: #f87171;
+  --mood-mixed: #facc15;
   color-scheme: dark;
 }
 
@@ -130,4 +137,25 @@ body {
 
 [data-theme='light'] .streak-light {
   display: block;
+}
+
+/* Chat dialog and toast entrance: short, and off for reduced motion
+   (UnoCSS's animate-fade-in is a 1s linear fade) */
+@keyframes popover-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.popover-in {
+  animation: popover-in 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popover-in {
+    animation: none;
+  }
 }

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getTranslation, type Locale } from '../utils/i18n';
+import { getTranslation, pickMessages, type Locale } from '../utils/i18n';
 import Sidebar from '../components/Sidebar';
 
 export interface Props {
@@ -99,6 +99,23 @@ const blogPosting =
       })();
     </script>
 
+    <!-- Images with data-fallback switch to that URL if their source fails
+         (e.g. the cached GitHub streak card when the API is unreachable).
+         Registered before the body parses, so no error is missed. -->
+    <script is:inline>
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          var fallback = img && img.dataset && img.dataset.fallback;
+          if (img.tagName === 'IMG' && fallback && img.src !== fallback) {
+            img.src = fallback;
+          }
+        },
+        true
+      );
+    </script>
+
     <!-- Primary Meta Tags -->
     <title>{finalTitle}</title>
     <meta name="description" content={finalDescription} />
@@ -173,12 +190,6 @@ const blogPosting =
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Resource Hints for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 
     <meta name="generator" content={Astro.generator} />
 
@@ -270,6 +281,7 @@ const blogPosting =
       >
         <Sidebar
           locale={locale}
+          t={pickMessages(locale, ['a11y', 'nav', 'chat', 'hero'])}
           showNavigation={showNavigation}
           currentPath={Astro.url.pathname}
           client:load

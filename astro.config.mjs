@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
+import preact from '@astrojs/preact';
 import UnoCSS from '@unocss/astro';
 import mdx from '@astrojs/mdx';
 
@@ -8,7 +8,10 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://razcue.github.io',
   integrations: [
-    react(),
+    // Preact with React compat: components import hooks and types from
+    // preact/compat, which keeps React semantics (onChange, className) for
+    // ~10KB of runtime instead of React's ~60KB
+    preact({ compat: true }),
     mdx(),
     UnoCSS({
       presets: [
@@ -24,8 +27,14 @@ export default defineConfig({
     },
   },
   build: {
+    // Keep the ~8KB (gzip) stylesheet external: inlining it was measured slower
+    // (blog FCP 0.75s -> 1.1s), since it bloats every HTML response
     inlineStylesheets: 'auto',
     assets: '_astro',
+  },
+  markdown: {
+    // github-dark renders comments at 3:1 contrast; this variant passes WCAG AA
+    shikiConfig: { theme: 'github-dark-default' },
   },
   compressHTML: true,
   output: 'static',
@@ -47,20 +56,9 @@ export default defineConfig({
       rollupOptions: {
         output: {
           manualChunks: (id) => {
-            // Separate React into its own chunk
-            if (
-              id.includes('node_modules/react') ||
-              id.includes('node_modules/react-dom')
-            ) {
-              return 'vendor-react';
-            }
-            // Separate scheduler (often bundled with React)
-            if (id.includes('node_modules/scheduler')) {
-              return 'vendor-react';
-            }
-            // i18n in separate chunk
-            if (id.includes('/i18n/')) {
-              return 'i18n';
+            // Keep the UI runtime in its own long-cached chunk
+            if (id.includes('node_modules/preact')) {
+              return 'vendor-preact';
             }
           },
           // Optimize chunk file names for better caching

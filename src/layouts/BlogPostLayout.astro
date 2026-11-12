@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import { getTranslation } from '../utils/i18n';
+import { heroSizes, heroSrcSet } from '../components/blog/types';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
@@ -88,8 +89,13 @@ const shareUrls = {
         heroImage && (
           <img
             src={heroImage}
+            srcset={heroSrcSet(heroImage)}
+            sizes={heroSizes.post}
+            width="1200"
+            height="630"
+            fetchpriority="high"
             alt={title}
-            class="w-full aspect-[1200/630] object-cover rounded-lg mb-8"
+            class="w-full h-auto aspect-[1200/630] object-cover rounded-lg mb-8"
           />
         )
       }
@@ -111,7 +117,11 @@ const shareUrls = {
             )
           }
           <span>•</span>
-          <span>⏱️ {readingTime} {t.blog.minRead}</span>
+          <span class="inline-flex items-center gap-1">
+            <span class="i-tabler-clock w-4 h-4" aria-hidden="true"></span>
+            {readingTime}
+            {t.blog.minRead}
+          </span>
         </div>
 
         <h1 class="text-4xl md:text-5xl font-bold text-text mb-4">{title}</h1>
@@ -142,7 +152,8 @@ const shareUrls = {
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-4 py-2 bg-accent text-surface rounded-lg hover:bg-accent/90 transition-colors text-sm font-medium"
                 >
-                  🔗 {t.blog.liveDemo}
+                  <span class="i-tabler-link w-4 h-4" aria-hidden="true" />
+                  {t.blog.liveDemo}
                 </a>
               )}
               {githubUrl && (
@@ -152,7 +163,8 @@ const shareUrls = {
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-4 py-2 bg-surface text-text rounded-lg hover:bg-accent/20 transition-colors text-sm font-medium"
                 >
-                  💻 {t.blog.viewCode}
+                  <span class="i-tabler-code w-4 h-4" aria-hidden="true" />
+                  {t.blog.viewCode}
                 </a>
               )}
             </div>
@@ -191,7 +203,7 @@ const shareUrls = {
             href={shareUrls.reddit}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-4 py-2 bg-[#FF4500] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
+            class="px-4 py-2 bg-[#C83500] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
           >
             {t.blog.shareOn} Reddit
           </a>
@@ -201,9 +213,11 @@ const shareUrls = {
       <!-- Giscus Comments: one thread per slug, shared by the EN and ES versions -->
       <div class="border-t border-surface pt-8">
         <h3 class="text-lg font-semibold text-text mb-4">{t.blog.comments}</h3>
-        <script
-          is:inline
-          src="https://giscus.app/client.js"
+        <!-- Loaded only when the reader nears the comments, so the giscus
+             script and iframe stay off the critical path -->
+        <div
+          id="giscus-comments"
+          class="min-h-48"
           data-repo="razcue/razcue.github.io"
           data-repo-id="R_kgDOP-jCog"
           data-category="Blog Comments"
@@ -214,11 +228,53 @@ const shareUrls = {
           data-reactions-enabled="1"
           data-emit-metadata="0"
           data-input-position="bottom"
-          data-theme="noborder_dark"
           data-lang={locale}
           data-loading="lazy"
-          crossorigin="anonymous"
-          async></script>
+        >
+        </div>
+        <script is:inline>
+          (function () {
+            var box = document.getElementById('giscus-comments');
+            if (!box) return;
+            var giscusTheme = function () {
+              return document.documentElement.getAttribute('data-theme') ===
+                'light'
+                ? 'noborder_light'
+                : 'noborder_dark';
+            };
+            var load = function () {
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.async = true;
+              s.crossOrigin = 'anonymous';
+              for (var key in box.dataset) s.dataset[key] = box.dataset[key];
+              s.dataset.theme = giscusTheme();
+              box.appendChild(s);
+            };
+            if (!('IntersectionObserver' in window)) return load();
+            var io = new IntersectionObserver(
+              function (entries) {
+                if (!entries[0].isIntersecting) return;
+                io.disconnect();
+                load();
+              },
+              { rootMargin: '600px 0px' }
+            );
+            io.observe(box);
+            // Follow the site's theme toggle
+            new MutationObserver(function () {
+              var frame = box.querySelector('iframe.giscus-frame');
+              if (!frame || !frame.contentWindow) return;
+              frame.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: giscusTheme() } } },
+                'https://giscus.app'
+              );
+            }).observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ['data-theme'],
+            });
+          })();
+        </script>
       </div>
     </article>
   </main>

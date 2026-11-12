@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { useSyncExternalStore } from 'preact/compat';
 
 type ToastType = 'download' | 'chat' | null;
 
@@ -14,7 +14,29 @@ interface ToastState {
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
-export const useToastStore = create<ToastState>((set, get) => {
+// A minimal shared store (the API zustand's `create` gave us): one state
+// object, partial updates, and a hook that re-renders its subscribers.
+type SetState = (partial: Partial<ToastState>) => void;
+
+function createStore(
+  init: (set: SetState, get: () => ToastState) => ToastState
+) {
+  const listeners = new Set<() => void>();
+  let state: ToastState;
+  const get = () => state;
+  const set: SetState = (partial) => {
+    state = { ...state, ...partial };
+    listeners.forEach((listener) => listener());
+  };
+  const subscribe = (listener: () => void) => {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  };
+  state = init(set, get);
+  return () => useSyncExternalStore(subscribe, get, get);
+}
+
+export const useToastStore = createStore((set, get) => {
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
   const checkAndShowToast = () => {

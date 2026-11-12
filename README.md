@@ -1,10 +1,10 @@
 # Rayko Azcue - Portfolio Website
 
-Modern, performant portfolio website built with Astro, React, and UnoCSS. Features internationalization (EN/ES), dark/light themes, a blog with MDX support, and a contact form with email integration.
+Modern, performant portfolio website built with Astro, Preact, and UnoCSS. Features internationalization (EN/ES), dark/light themes, a blog with MDX support, and a contact form with email integration.
 
 ## 🚀 Tech Stack
 
-- **Framework**: Astro 6.4 with React integration
+- **Framework**: Astro 6.4 with Preact (`preact/compat`) islands
 - **Styling**: UnoCSS with Tailwind preset and Tabler icons
 - **Language**: TypeScript
 - **Content**: Astro Content Collections with MDX

@@ -1,18 +1,12 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'preact/compat';
 import { useToastStore } from '../stores/toast';
-import en from '../i18n/en';
-import es from '../i18n/es';
-import type { Locale } from '../utils/i18n';
+import type { Messages } from '../utils/i18n';
 
 interface DownloadWithToastProps {
-  locale: Locale;
+  t: Messages<'a11y' | 'hero'>;
 }
 
-export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
-  const enTranslations = en;
-  const esTranslations = es;
-  const currentTranslations = locale === 'es' ? esTranslations : enTranslations;
-
+export default function DownloadWithToast({ t }: DownloadWithToastProps) {
   const { activeToast, dismissToast, showDownloadToast } = useToastStore();
   const isOpen = activeToast === 'download';
   const [mounted, setMounted] = useState(false);
@@ -51,7 +45,7 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
         type="button"
         onClick={() => showDownloadToast()}
         className="text-text-secondary hover:text-accent transition-colors block cursor-pointer"
-        aria-label={currentTranslations.a11y.downloadResume}
+        aria-label={t.a11y.downloadResume}
         aria-expanded={isOpen}
       >
         <i className="i-tabler-file-download w-6 h-6" aria-hidden="true" />
@@ -81,7 +75,7 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
                     <i className="i-tabler-file-download text-accent text-sm" />
                   </div>
                   <p className="text-text text-sm">
-                    {currentTranslations.hero.downloadResumeTitle}
+                    {t.hero.downloadResumeTitle}
                   </p>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -91,7 +85,7 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
                     onClick={handleDownload}
                     className="px-3 py-1.5 bg-accent text-surface text-xs font-medium rounded-lg hover:bg-accent/90 transition-colors"
                   >
-                    {currentTranslations.hero.onePageResume}
+                    {t.hero.onePageResume}
                   </a>
                   <a
                     href="/Rayko_Azcue_CV.pdf"
@@ -99,7 +93,7 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
                     onClick={handleDownload}
                     className="px-3 py-1.5 bg-accent/10 text-accent text-xs font-medium rounded-lg hover:bg-accent/20 transition-colors"
                   >
-                    {currentTranslations.hero.fullResumeCV}
+                    {t.hero.fullResumeCV}
                   </a>
                 </div>
               </div>
@@ -107,7 +101,7 @@ export default function DownloadWithToast({ locale }: DownloadWithToastProps) {
                 type="button"
                 onClick={handleDismiss}
                 className="text-text-secondary hover:text-text transition-colors cursor-pointer"
-                aria-label={currentTranslations.a11y.dismiss}
+                aria-label={t.a11y.dismiss}
               >
                 <i className="i-tabler-x text-lg" aria-hidden="true" />
               </button>

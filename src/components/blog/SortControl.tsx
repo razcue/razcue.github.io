@@ -1,20 +1,19 @@
-import { getTranslation, type Locale } from '../../utils/i18n';
+import type { Messages } from '../../utils/i18n';
 import type { SortBy, SortDirection } from './types';
 
 interface Props {
-  locale: Locale;
+  t: Messages<'blog'>;
   sortBy: SortBy;
   sortDirection: SortDirection;
   onSortChange: (sortBy: SortBy) => void;
 }
 
 export default function SortControl({
-  locale,
+  t,
   sortBy,
   sortDirection,
   onSortChange,
 }: Props) {
-  const t = getTranslation(locale);
   const options: { value: SortBy; label: string }[] = [
     { value: 'date', label: t.blog.sortDate },
     { value: 'readingTime', label: t.blog.sortReadingTime },

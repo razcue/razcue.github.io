@@ -1,16 +1,24 @@
-import { getTranslation, type Locale } from '../../utils/i18n';
-import { blogPath, formatPostDate, postPath, type PostSummary } from './types';
+import type { Messages } from '../../utils/i18n';
+import type { Locale } from '../../utils/locale';
+import {
+  blogPath,
+  formatPostDate,
+  heroSizes,
+  heroSrcSet,
+  postPath,
+  type PostSummary,
+} from './types';
 
 interface Props {
   post: PostSummary;
   locale: Locale;
+  t: Messages<'blog'>;
 }
 
-export default function BlogCard({ post, locale }: Props) {
+export default function BlogCard({ post, locale, t }: Props) {
   const { slug, title, description, pubDate, heroImage, tags, readingTime } =
     post;
   const { liveUrl, githubUrl } = post;
-  const t = getTranslation(locale);
   const postUrl = postPath(locale, slug);
 
   return (
@@ -19,6 +27,12 @@ export default function BlogCard({ post, locale }: Props) {
         <a href={postUrl} className="block">
           <img
             src={heroImage}
+            srcSet={heroSrcSet(heroImage)}
+            sizes={heroSizes.card}
+            width={1200}
+            height={630}
+            loading="lazy"
+            decoding="async"
             alt={title}
             className="w-full h-auto aspect-[1200/630] object-cover"
           />
@@ -44,10 +58,12 @@ export default function BlogCard({ post, locale }: Props) {
         </div>
         <div className="flex items-center justify-between text-sm text-text-secondary pt-4 border-t border-surface">
           <time dateTime={pubDate}>
-            📅 {formatPostDate(locale, pubDate, 'short')}
+            <span className="i-tabler-calendar w-4 h-4" aria-hidden="true" />{' '}
+            {formatPostDate(locale, pubDate, 'short')}
           </time>
           <span>
-            ⏱️ {readingTime} {t.blog.minRead}
+            <span className="i-tabler-clock w-4 h-4" aria-hidden="true" />{' '}
+            {readingTime} {t.blog.minRead}
           </span>
         </div>
         {(liveUrl || githubUrl) && (
@@ -59,7 +75,8 @@ export default function BlogCard({ post, locale }: Props) {
                 rel="noopener noreferrer"
                 className="flex-1 text-xs text-center px-3 py-2 bg-accent/10 text-accent rounded hover:bg-accent/20 transition-colors"
               >
-                🌐 {t.blog.liveDemo}
+                <span className="i-tabler-world w-4 h-4" aria-hidden="true" />{' '}
+                {t.blog.liveDemo}
               </a>
             )}
             {githubUrl && (
@@ -69,7 +86,8 @@ export default function BlogCard({ post, locale }: Props) {
                 rel="noopener noreferrer"
                 className="flex-1 text-xs text-center px-3 py-2 bg-surface border border-accent/20 text-accent rounded hover:bg-accent/10 transition-colors"
               >
-                💻 {t.blog.viewCode}
+                <span className="i-tabler-code w-4 h-4" aria-hidden="true" />{' '}
+                {t.blog.viewCode}
               </a>
             )}
           </div>

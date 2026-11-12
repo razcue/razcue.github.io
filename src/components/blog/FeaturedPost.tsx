@@ -1,15 +1,23 @@
-import { getTranslation, type Locale } from '../../utils/i18n';
-import { blogPath, formatPostDate, postPath, type PostSummary } from './types';
+import type { Messages } from '../../utils/i18n';
+import type { Locale } from '../../utils/locale';
+import {
+  blogPath,
+  formatPostDate,
+  heroSizes,
+  heroSrcSet,
+  postPath,
+  type PostSummary,
+} from './types';
 
 interface Props {
   post: PostSummary;
   locale: Locale;
+  t: Messages<'blog'>;
 }
 
-export default function FeaturedPost({ post, locale }: Props) {
+export default function FeaturedPost({ post, locale, t }: Props) {
   const { slug, title, description, pubDate, heroImage, tags, readingTime } =
     post;
-  const t = getTranslation(locale);
   const postUrl = postPath(locale, slug);
 
   return (
@@ -20,6 +28,11 @@ export default function FeaturedPost({ post, locale }: Props) {
           <a href={postUrl} className="block lg:w-1/2 flex-shrink-0 lg:ml-4">
             <img
               src={heroImage}
+              srcSet={heroSrcSet(heroImage)}
+              sizes={heroSizes.featured}
+              width={1200}
+              height={630}
+              fetchPriority="high"
               alt={title}
               className="w-full h-auto aspect-[1200/630] object-cover"
             />
@@ -65,7 +78,8 @@ export default function FeaturedPost({ post, locale }: Props) {
               {t.blog.readArticle}
             </a>
             <span className="text-sm text-text-secondary">
-              ⏱️ {readingTime} {t.blog.minRead}
+              <span className="i-tabler-clock w-4 h-4" aria-hidden="true" />{' '}
+              {readingTime} {t.blog.minRead}
             </span>
           </div>
         </div>

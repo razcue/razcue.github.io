@@ -1,13 +1,17 @@
-import { useState, useEffect, useRef } from 'react';
-import { getTranslation, type Locale } from '../utils/i18n';
+import {
+  useState,
+  useEffect,
+  useRef,
+  type MouseEvent as TargetedMouseEvent,
+} from 'preact/compat';
+import type { Messages } from '../utils/i18n';
 import ProfileHeader from './ProfileHeader';
 
 interface HeroProps {
-  locale: Locale;
+  t: Messages<'a11y' | 'hero'>;
 }
 
-export default function Hero({ locale }: HeroProps) {
-  const t = getTranslation(locale);
+export default function Hero({ t }: HeroProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,16 +54,17 @@ export default function Hero({ locale }: HeroProps) {
     };
   }, [isHovering]);
 
-  const handleToggleClick = (e: React.MouseEvent) => {
+  const handleToggleClick = (e: TargetedMouseEvent<HTMLElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsOpen(!isOpen);
+    // On desktop hover has already opened the menu: a click must not close it
+    setIsOpen(window.innerWidth >= 1024 ? true : !isOpen);
   };
 
   return (
     <div className="space-y-12">
       {/* Greeting and Name with Social Links */}
-      <ProfileHeader locale={locale} />
+      <ProfileHeader t={t} />
 
       {/* Download Resume Dropdown */}
       <div
@@ -78,36 +83,32 @@ export default function Hero({ locale }: HeroProps) {
           {/* Toggle Button - Rotated Square */}
           <button
             onClick={handleToggleClick}
-            className="relative flex items-center justify-center p-1 -translate-y-px"
-            aria-label="Toggle download options"
+            // 24px hit area (WCAG 2.5.8); the negative margin keeps the layout
+            className="relative flex items-center justify-center p-1.5 -m-0.5 -translate-y-px"
+            aria-label={t.a11y.downloadOptions}
+            aria-expanded={isOpen}
           >
             <div
-              className={`border-2 border-2 rotate-45 transition-all duration-500 ${
+              // Shrinks with `scale`, not width/height: size transitions
+              // re-run layout every frame and delayed clicks by >1s (INP)
+              className={`w-3 h-3 border-2 rotate-45 transition-transform duration-500 ${
                 isOpen
-                  ? 'w-2 h-2 border-accent rotate-65 text-accent bg-accent'
-                  : 'w-3 h-3 group-hover:opacity-100 border-text-secondary/50'
+                  ? 'scale-[0.67] border-accent bg-accent'
+                  : 'group-hover:opacity-100 border-text-secondary/50'
               }`}
+              style={{
+                transitionProperty: 'scale, background-color, border-color',
+              }}
             />
           </button>
           <span className="uppercase">{t.hero.downloadResume}</span>
 
-          {/* Animated borders */}
-          <span
-            className="absolute top-0 right-0 w-2 h-px bg-accent transition-all duration-500 ease-out group-hover:w-full"
-            style={{ transformOrigin: 'right' }}
-          ></span>
-          <span
-            className="absolute top-0 right-0 w-px h-2 bg-accent transition-all duration-500 ease-out delay-100 group-hover:h-full"
-            style={{ transformOrigin: 'top' }}
-          ></span>
-          <span
-            className="absolute bottom-0 left-0 w-2 h-px bg-accent transition-all duration-500 ease-out delay-100 group-hover:w-full"
-            style={{ transformOrigin: 'left' }}
-          ></span>
-          <span
-            className="absolute bottom-0 left-0 w-px h-2 bg-accent transition-all duration-500 ease-out delay-200 group-hover:h-full"
-            style={{ transformOrigin: 'bottom' }}
-          ></span>
+          {/* Animated borders: full-size lines scaled down to short corner
+              ticks, so the hover animation runs on the compositor */}
+          <span className="absolute top-0 right-0 w-full h-px bg-accent origin-right scale-x-[0.04] group-hover:scale-x-100 transition-transform duration-500 ease-out"></span>
+          <span className="absolute top-0 right-0 w-px h-full bg-accent origin-top scale-y-[0.17] group-hover:scale-y-100 transition-transform duration-500 ease-out delay-100"></span>
+          <span className="absolute bottom-0 left-0 w-full h-px bg-accent origin-left scale-x-[0.04] group-hover:scale-x-100 transition-transform duration-500 ease-out delay-100"></span>
+          <span className="absolute bottom-0 left-0 w-px h-full bg-accent origin-bottom scale-y-[0.17] group-hover:scale-y-100 transition-transform duration-500 ease-out delay-200"></span>
         </a>
 
         {/* Dropdown Menu - matches anchor width (w-44) */}

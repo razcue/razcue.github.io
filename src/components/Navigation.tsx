@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
-import { getTranslation, type Locale } from '../utils/i18n';
+import { useState, useEffect } from 'preact/compat';
+import type { Messages } from '../utils/i18n';
+import type { Locale } from '../utils/locale';
 
 interface NavigationProps {
   locale: Locale;
+  t: Messages<'nav'>;
 }
 
-export default function Navigation({ locale }: NavigationProps) {
-  const t = getTranslation(locale);
+export default function Navigation({ locale, t }: NavigationProps) {
   const [activeSection, setActiveSection] = useState('about');
 
   useEffect(() => {

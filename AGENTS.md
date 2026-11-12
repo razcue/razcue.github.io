@@ -7,7 +7,7 @@ Project-specific configuration and guidelines for AI agent interactions.
 ## Project Overview
 
 - **Type:** Personal portfolio website
-- **Framework:** Astro + React + TypeScript
+- **Framework:** Astro + Preact (React-compatible API via `preact/compat`) + TypeScript
 - **Styling:** UnoCSS (Tailwind-compatible utilities, preset-wind4)
 - **Deployment:** GitHub Pages + Vercel (serverless)
 
@@ -73,7 +73,8 @@ which holds the full file conventions. Summary of the process:
 - **OG Image**: `public/blog-images/{slug}-og.svg`
   - 1200x630 viewBox, include title, key points, author credit
   - Use gradients matching site theme
-- **Hero Image**: Convert OG to WebP using sharp
+- **Hero Image**: Convert OG to WebP using sharp (the 640px `{slug}-hero-640.webp` variant used in
+  `srcset` is generated automatically by `scripts/responsive-images.mjs` before every build)
   ```bash
   node -e "
   const sharp = require('sharp');
@@ -210,6 +211,10 @@ npm run format:check # Prettier check
 # Resume / LinkedIn
 npm run build:resume       # Build CV from default.json (add `short` via node for the one-page resume)
 npm run build:linkedin     # Generate LinkedIn banners
+
+# Versioning (see "Versioning & Releases")
+npm run version:bump -- minor  # bump site + API versions (patch|minor|major|X.Y.Z)
+npm run version:check          # versions agree and CHANGELOG.md has the entry
 ```
 
 ### CI
@@ -230,6 +235,40 @@ style: format code
 test: add tests for component
 chore: update dependencies
 ```
+
+---
+
+## Versioning & Releases
+
+One [SemVer](https://semver.org/) version for the whole repository (site and `api/`), kept in
+`package.json`, `api/package.json` and both lockfiles. Work happens on `master` only, and **every
+commit is a release**: it bumps the version, adds a `CHANGELOG.md` entry and gets a `vX.Y.Z` tag.
+
+**Trigger:** "commit", "give me a commit message", "release", "version".
+
+**Steps (the agent does 1–4, the user commits and pushes):**
+
+1. Review everything that will be committed (`git status`, `git diff`): one commit holds all of it.
+2. Pick the bump from the changes, using the highest that applies:
+   - **major**: a breaking change for visitors or API clients (removed or renamed API endpoint or
+     request field, changed URL structure without redirects). Mark the commit `type!:` and add a
+     `BREAKING CHANGE:` footer.
+   - **minor**: any `feat` (new page, section, component, endpoint, article).
+   - **patch**: everything else (`fix`, `perf`, `refactor`, `style`, `docs`, `chore`, `ci`, `build`).
+3. Bump: `npm run version:bump -- <patch|minor|major>` (updates all four files, prints the version).
+4. Add a `## [X.Y.Z] - YYYY-MM-DD` entry at the top of `CHANGELOG.md` with Added / Changed / Fixed /
+   Removed / Security subsections (only those that apply), written for a reader of the site, plus
+   the compare link at the bottom. Then `npm run version:check` must pass.
+5. Hand over one Conventional Commit message (type from step 2, summary line ≤ 72 chars, body as
+   bullets) and the commands:
+
+   ```bash
+   git add -A && git commit -F <message-file>
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin master --follow-tags
+   ```
+
+Never push, and never move or delete an existing tag. CI runs `npm run version:check`.
 
 ---
 
@@ -257,9 +296,14 @@ chore: update dependencies
 
 ### Component Patterns
 
-- React + TypeScript
+- Preact + TypeScript, written against the React API: import hooks and event types from
+  `preact/compat` (not `react`, which isn't installed). Use `e.currentTarget` in handlers.
 - Functional components with hooks
 - Props interface for type safety
+- Translations in hydrated components (`client:*`): take a `t: Messages<'section' | ...>` prop,
+  passed from the Astro page as `pickMessages(locale, ['section'])`. Never import values from
+  `src/utils/i18n.ts` in them (that ships both dictionaries); use `src/utils/locale.ts` for path
+  helpers. Server-only components may call `getTranslation(locale)`.
 - Accessibility: semantic HTML, ARIA labels, keyboard navigation
 
 ### Agent Skills to Follow
@@ -269,6 +313,6 @@ When building UI, respect these skills:
 - `web-design-guidelines` - Accessibility & best practices
 - `frontend-design` - Distinctive, production-grade UI
 
-Don't use Tailwind/shadcn or Next.js-specific skills here: styling is UnoCSS and the site is Astro with React islands.
+Don't use Tailwind/shadcn or Next.js-specific skills here: styling is UnoCSS and the site is Astro with Preact islands.
 
 ---
