@@ -21,7 +21,7 @@ export async function GET() {
 
   const body = `# Rayko Azcue
 
-> Front End & Full Stack Engineer with 8+ years building scalable, performant web applications across SaaS, e-commerce and enterprise platforms. Expert in Vue, Nuxt, React and TypeScript, with backend experience in Laravel and Node.js. Focus areas: Core Web Vitals optimization, accessible UI and pragmatic component design.
+> Software engineer with 8+ years of experience. Builds reliable software that businesses can trust with their money, designed to boost conversions and meet specific business objectives, from idea to production. Works across SaaS, e-commerce and enterprise platforms with Vue, Nuxt, React and TypeScript, plus Laravel, Node.js and Supabase on the back end. Creator of agent-kit, an open source kit for Claude Code.
 
 This is the personal portfolio and blog of Rayko Azcue Pérez (razcue). The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
 

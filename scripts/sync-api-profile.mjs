@@ -23,7 +23,8 @@ const { default: en } = await import(join(root, 'src/i18n/en.ts'));
 
 const profile = {
   name: 'Rayko Azcue',
-  headline: 'Front End & Full Stack Engineer',
+  headline:
+    'Software Engineer: reliable software designed to boost conversions and meet business objectives',
   yearsOfExperience: 8,
   summary: resume.summary,
   location: resume.contactInfo.location,

@@ -52,6 +52,19 @@ const esUrl = `${baseUrl}/es${localeFreePath}`;
 const canonicalUrl = locale === 'es' ? esUrl : enUrl;
 
 const ogImage = `${baseUrl}${image}`;
+// Cookieless analytics (Umami). Off unless the build sets the website ID.
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const trackEvents = `
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !window.umami) return;
+  if (a.hasAttribute('download')) umami.track('resume-download', { file: a.getAttribute('download') });
+  else if (a.closest('#projects')) umami.track('project-click', { url: a.href });
+});
+document.addEventListener('submit', function (e) {
+  if (window.umami && e.target.closest('[data-chat-container]')) umami.track('chat-message');
+}, true);
+`;
 const robots = noindex ? 'noindex, follow' : 'index, follow';
 const inLanguage = locale === 'es' ? 'es-ES' : 'en-US';
 
@@ -114,6 +127,24 @@ const blogPosting =
         true
       );
     </script>
+
+    <!-- Page views, plus four events that show interest: resume downloads,
+         project links, chat messages (never their text) and, from Contact.tsx,
+         sent forms. data-domains keeps local previews out of the numbers. -->
+    {
+      umamiId && (
+        <>
+          <script
+            is:inline
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id={umamiId}
+            data-domains="razcue.github.io"
+          />
+          <script is:inline set:html={trackEvents} />
+        </>
+      )
+    }
 
     <!-- Primary Meta Tags -->
     <title>{finalTitle}</title>
@@ -213,6 +244,8 @@ const blogPosting =
               'https://www.npmjs.com/~razcue',
             ],
             knowsAbout: [
+              'Software Engineering',
+              'Conversion Optimization',
               'Vue.js',
               'Nuxt',
               'React',

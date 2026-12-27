@@ -44,6 +44,8 @@ jobs:
           NODE_ENV: production
           # PUBLIC_ variables are safe to expose (they're in the client bundle)
           PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL || 'https://razcue-github-io.vercel.app/api/' }}
+          # Umami website ID (public); analytics stay off while it's empty
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

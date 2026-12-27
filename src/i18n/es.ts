@@ -67,7 +67,7 @@ export default {
     title: 'Ingeniero de Software',
     subtitle: 'Ingeniero de Software',
     description:
-      'Creo experiencias digitales excepcionales con tecnologías web modernas.',
+      'Creo software confiable al que puedes encomendar tu dinero, diseñado para impulsar conversiones y alcanzar tus objetivos comerciales específicos.',
     downloadResume: 'Currículum',
     downloadResumeTitle:
       'Descarga mi currículum, tienes dos opciones para elegir',
@@ -438,11 +438,11 @@ export default {
 
   // SEO Meta
   seo: {
-    title: 'Rayko Azcue - Desarrollador Front End',
+    title: 'Rayko Azcue Pérez - Ingeniero de Software',
     description:
-      'Rayko Azcue, ingeniero Front End y Full Stack con más de 8 años en Vue, Nuxt, React y TypeScript. Apps web rápidas y accesibles. Abierto a remoto y reubicación.',
-    ogImageAlt: 'Rayko Azcue - Desarrollador Front End',
+      'Ingeniero de software con más de 8 años. Creo software confiable para impulsar conversiones y alcanzar tus objetivos comerciales. Abierto a clientes y a remoto.',
+    ogImageAlt: 'Rayko Azcue - Ingeniero de Software',
     siteName: 'Rayko Azcue Portfolio',
-    jobTitle: 'Desarrollador Front End',
+    jobTitle: 'Ingeniero de Software',
   },
 };

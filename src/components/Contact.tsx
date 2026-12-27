@@ -6,6 +6,10 @@ import {
 } from 'preact/compat';
 import type { Messages } from '../utils/i18n';
 
+// 16px text at every size: iOS zooms the page into smaller fields
+const FIELD_CLASS =
+  'w-full px-3 py-2 sm:px-4 sm:py-3 bg-surface border border-text-secondary rounded-lg text-text text-base placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent';
+
 interface ContactProps {
   t: Messages<'contact'>;
 }
@@ -93,16 +97,15 @@ export default function Contact({ t }: ContactProps) {
       }
 
       setStatus('success');
+      window.umami?.track('contact-sent');
       setFormData({ name: '', email: '', subject: '', message: '' });
 
       // Reset success message after 5 seconds
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       console.error('Form submission error:', error);
+      // Stays until the visitor edits the form or sends it again
       setStatus('error');
-
-      // Reset error message after 5 seconds
-      setTimeout(() => setStatus('idle'), 5000);
     }
   };
 
@@ -112,6 +115,7 @@ export default function Contact({ t }: ContactProps) {
     // Read the field now: currentTarget is cleared once the event finishes
     const { name, value } = e.currentTarget;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status === 'error') setStatus('idle');
   };
 
   return (
@@ -119,42 +123,41 @@ export default function Contact({ t }: ContactProps) {
       id="contact"
       className="min-h-[100dvh] flex items-center px-2 lg:px-6 lg:px-8 py-12 lg:py-20 relative"
     >
-      {/* Floating Feedback Message */}
-      {status !== 'idle' && (
-        <div
-          id="form-status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-md px-4 animate-slide-down"
-        >
-          {status === 'success' && (
-            <div className="p-4 bg-accent/10 border border-accent/30 rounded-lg shadow-lg backdrop-blur-sm">
-              <div className="flex items-start gap-3">
-                <i className="i-tabler-circle-check w-5 h-5 sm:w-6 sm:h-6 text-accent flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-accent font-medium text-xs sm:text-sm lg:text-base">
-                    {t.contact.success}
-                  </p>
-                  <p className="text-text-secondary text-xs sm:text-sm mt-1">
-                    {t.contact.successDetails}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {status === 'error' && (
-            <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg shadow-lg backdrop-blur-sm">
-              <div className="flex items-start gap-3">
-                <i className="i-tabler-alert-circle w-5 h-5 sm:w-6 sm:h-6 text-red-400 flex-shrink-0 mt-0.5" />
-                <p className="text-red-400 text-xs sm:text-sm lg:text-base">
-                  {t.contact.error}
+      {/* Always in the page, so screen readers announce what appears in it */}
+      <div
+        id="form-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-md px-4"
+      >
+        {status === 'success' && (
+          <div className="animate-slide-down p-4 bg-surface border border-accent rounded-lg shadow-lg backdrop-blur-sm">
+            <div className="flex items-start gap-3">
+              <i className="i-tabler-circle-check w-5 h-5 sm:w-6 sm:h-6 text-accent flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-accent font-medium text-xs sm:text-sm lg:text-base">
+                  {t.contact.success}
+                </p>
+                <p className="text-text-secondary text-xs sm:text-sm mt-1">
+                  {t.contact.successDetails}
                 </p>
               </div>
             </div>
-          )}
-        </div>
-      )}
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="animate-slide-down p-4 bg-surface border border-[var(--mood-bear)] rounded-lg shadow-lg backdrop-blur-sm">
+            <div className="flex items-start gap-3">
+              <i className="i-tabler-alert-circle w-5 h-5 sm:w-6 sm:h-6 text-[var(--mood-bear)] flex-shrink-0 mt-0.5" />
+              <p className="text-[var(--mood-bear)] text-xs sm:text-sm lg:text-base">
+                {t.contact.error}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="w-full">
         <h2 className="text-lg sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
@@ -181,10 +184,11 @@ export default function Contact({ t }: ContactProps) {
                 type="text"
                 id="name"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 bg-surface border border-surface rounded-lg text-text text-xs sm:text-sm lg:text-base placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+                className={FIELD_CLASS}
                 placeholder={t.contact.placeholders.name}
               />
             </div>
@@ -200,10 +204,11 @@ export default function Contact({ t }: ContactProps) {
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 bg-surface border border-surface rounded-lg text-text text-xs sm:text-sm lg:text-base placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+                className={FIELD_CLASS}
                 placeholder={t.contact.placeholders.email}
               />
             </div>
@@ -220,10 +225,11 @@ export default function Contact({ t }: ContactProps) {
               type="text"
               id="subject"
               name="subject"
+              autoComplete="off"
               value={formData.subject}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 sm:px-4 sm:py-3 bg-surface border border-surface rounded-lg text-text text-xs sm:text-sm lg:text-base placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+              className={FIELD_CLASS}
               placeholder={t.contact.placeholders.subject}
             />
           </div>
@@ -242,7 +248,7 @@ export default function Contact({ t }: ContactProps) {
               onChange={handleChange}
               required
               rows={6}
-              className="w-full px-3 py-2 sm:px-4 sm:py-3 bg-surface border border-surface rounded-lg text-text text-xs sm:text-sm lg:text-base placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+              className={`${FIELD_CLASS} resize-none`}
               placeholder={t.contact.placeholders.message}
             />
           </div>

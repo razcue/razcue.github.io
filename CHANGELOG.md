@@ -6,6 +6,27 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.3.0] - 2026-12-27
+
+### Added
+
+- Privacy-friendly analytics with Umami, without cookies: page views, resume
+  downloads, project clicks, chat messages (never their text) and sent contact
+  forms. Off unless `PUBLIC_UMAMI_WEBSITE_ID` is set.
+
+### Changed
+
+- The site presents Rayko as a software engineer focused on reliability,
+  conversions and business objectives: page titles, descriptions, link preview
+  image, structured data, `llms.txt` and the chat's profile.
+- Contact form: visible field borders, autocomplete for name and email, and
+  errors that stay until the form is edited.
+
+### Fixed
+
+- iOS no longer zooms in when a contact field is focused.
+- Screen readers announce the result of sending the contact form.
+
 ## [1.2.1] - 2026-12-27
 
 No visible changes to the site: this release is about how it is developed.
@@ -108,6 +129,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.3.0]: https://github.com/razcue/razcue.github.io/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/razcue/razcue.github.io/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/razcue/razcue.github.io/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/razcue/razcue.github.io/compare/v1.0.0...v1.1.0

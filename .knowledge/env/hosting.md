@@ -17,3 +17,5 @@ summary: Site on GitHub Pages, api/ on Vercel, both deployed by a push to master
   and confirm with a real message after deploying.
 - `GET /api/streak` parses GitHub's public contributions page. If GitHub changes that markup it answers
   502 and the homepage hides the card.
+- Analytics: Umami Cloud, on only when the `PUBLIC_UMAMI_WEBSITE_ID` repository variable is set. Events are
+  resume-download, project-click, chat-message (never the text) and contact-sent.

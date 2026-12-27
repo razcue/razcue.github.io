@@ -45,7 +45,7 @@ export default {
     title: 'Software Engineer',
     subtitle: 'Software Engineer',
     description:
-      'I build exceptional digital experiences with modern web technologies.',
+      'I build reliable software you can trust with your money, designed to boost conversions and meet your specific business objectives.',
     downloadResume: 'Resume',
     downloadResumeTitle:
       'Download my resume, you have two options to choose from',
@@ -415,12 +415,12 @@ export default {
 
   // SEO Meta
   seo: {
-    title: 'Rayko Azcue - Front End Developer',
+    title: 'Rayko Azcue Pérez - Software Engineer',
     description:
-      'Rayko Azcue, Front End & Full Stack Engineer with 8+ years in Vue, Nuxt, React and TypeScript, building fast, accessible web apps. Open to remote and relocation.',
-    ogImageAlt: 'Rayko Azcue - Front End Developer',
+      'Software engineer with 8+ years. I build reliable software to boost conversions and meet your business objectives. Open to clients, remote and relocation.',
+    ogImageAlt: 'Rayko Azcue - Software Engineer',
     siteName: 'Rayko Azcue Portfolio',
-    jobTitle: 'Front End Developer',
+    jobTitle: 'Software Engineer',
   },
 
   // Job status / availability
