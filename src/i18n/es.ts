@@ -3,6 +3,7 @@ export default {
   nav: {
     home: 'Inicio',
     about: 'Sobre Mí',
+    projects: 'Proyectos',
     openTo: 'Abierto A',
     experience: 'Experiencia',
     contact: 'Contacto',
@@ -271,13 +272,49 @@ export default {
 
   // Projects Section
   projects: {
+    title: 'Proyectos',
+    intro:
+      'Lo que estoy construyendo ahora. Pruébalos y cuéntame qué te parecen.',
+    sourceCode: 'Código fuente',
+    screenshotAlt: 'Captura de pantalla de {title}',
+    newTab: '(se abre en una pestaña nueva)',
     status: {
       deployed: 'Desplegado',
+      alpha: 'Alfa',
       'in-progress': 'En Progreso',
       deprecated: 'Descontinuado',
       idea: 'Idea',
     },
     items: [
+      {
+        title: 'agent-kit',
+        shortDescription:
+          'Prepara un proyecto para Claude Code: reglas con hooks, contexto pequeño y specs conectadas a tests.',
+        description:
+          'Un kit de código abierto que prepara un proyecto para Claude Code. Respondes unas preguntas y obtienes reglas aplicadas con hooks, un contexto de sesión pequeño, trabajo que se retoma donde quedó y especificaciones conectadas a los tests.',
+        technologies: ['TypeScript', 'Node.js', 'Nuxt', 'Claude Code', 'MCP'],
+        githubUrl: 'https://github.com/razcue/agent-kit',
+        liveUrl: 'https://razcue.github.io/agent-kit/es',
+        liveLabel: 'Documentación',
+        license: 'MIT',
+        status: 'deployed',
+        featured: true,
+        screenshots: '/projects/agent-kit',
+      },
+      {
+        title: 'T3Super',
+        shortDescription:
+          'Tres en raya 1 contra 1 con reglas al azar, equipo y habilidades. En línea o contra un bot.',
+        description:
+          'El tres en raya, a otro nivel: un juego 1 contra 1 en el navegador donde cada tablero sortea reglas al azar, los jugadores llevan equipo con habilidades y ganar un tablero significa golpear al rival hasta dejarlo sin vida. Juega en línea, contra un bot o en la misma pantalla.',
+        technologies: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Cloudflare'],
+        liveUrl: 'https://t3super.razcue-dev.workers.dev/',
+        liveLabel: 'Jugar a T3Super',
+        license: 'Privado',
+        status: 'alpha',
+        featured: true,
+        screenshots: '/projects/t3super',
+      },
       {
         title: 'Sitio Web de Mi Boda',
         description:
@@ -396,7 +433,7 @@ export default {
 
   // Footer
   footer: {
-    copyright: '© {year} Rayko Azcue. Todos los derechos reservados.',
+    copyright: '© {year} Rayko Azcue Pérez',
   },
 
   // SEO Meta

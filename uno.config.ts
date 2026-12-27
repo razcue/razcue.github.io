@@ -15,6 +15,17 @@ export default defineConfig({
       },
     }),
   ],
+  variants: [
+    // `short:` = phones and tablets with little height (small phones, or a
+    // browser with its toolbars showing), so each home section fits one screen
+    (matcher) =>
+      matcher.startsWith('short:')
+        ? {
+            matcher: matcher.slice('short:'.length),
+            parent: '@media (max-width: 1023.9px) and (max-height: 760px)',
+          }
+        : matcher,
+  ],
   theme: {
     colors: {
       // Theme semantic colors using CSS variables

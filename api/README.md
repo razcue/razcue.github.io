@@ -95,8 +95,8 @@ Subscribe to the newsletter.
 
 ### GET /api/streak
 
-The GitHub streak card shown on the homepage, proxied from
-github-readme-streak-stats with CDN caching (`s-maxage=3600`,
+The GitHub streak card shown on the homepage, drawn from
+GitHub's public contributions page with CDN caching (`s-maxage=3600`,
 `stale-while-revalidate` and `stale-if-error` for a week), so visitors get the
 cached SVG from Vercel's edge while it refreshes in the background.
 

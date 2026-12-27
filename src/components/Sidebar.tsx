@@ -76,10 +76,9 @@ export default function Sidebar({
     const handleScroll = () => {
       const sections = [
         'about',
+        'projects',
         'experience',
         'open-to',
-        // 'projects',
-        // 'this-site',
         'contact',
       ];
       const mainContent = document.querySelector(
@@ -122,10 +121,9 @@ export default function Sidebar({
 
   const navItems = [
     { id: 'about' },
+    { id: 'projects' },
     { id: 'experience' },
     { id: 'open-to' },
-    // { id: 'projects' },
-    // { id: 'this-site' },
     { id: 'contact' },
   ];
 

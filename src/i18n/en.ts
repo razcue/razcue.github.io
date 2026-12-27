@@ -3,6 +3,7 @@ export default {
   nav: {
     home: 'Home',
     about: 'About',
+    projects: 'Projects',
     openTo: 'Open To',
     experience: 'Experience',
     contact: 'Contact',
@@ -249,13 +250,48 @@ export default {
 
   // Projects Section
   projects: {
+    title: 'Projects',
+    intro: 'What I am building now. Try them, and tell me what you think.',
+    sourceCode: 'Source code',
+    screenshotAlt: 'Screenshot of {title}',
+    newTab: '(opens in a new tab)',
     status: {
       deployed: 'Deployed',
+      alpha: 'Alpha',
       'in-progress': 'In Progress',
       deprecated: 'Deprecated',
       idea: 'Idea',
     },
     items: [
+      {
+        title: 'agent-kit',
+        shortDescription:
+          'Sets up a project for Claude Code: rules enforced by hooks, small context, specs traced to tests.',
+        description:
+          'An open source kit that sets up a project for Claude Code. Answer a few questions and get rules enforced by hooks, a small session context, work that resumes where it stopped, and specs traced to tests.',
+        technologies: ['TypeScript', 'Node.js', 'Nuxt', 'Claude Code', 'MCP'],
+        githubUrl: 'https://github.com/razcue/agent-kit',
+        liveUrl: 'https://razcue.github.io/agent-kit/en',
+        liveLabel: 'Read the docs',
+        license: 'MIT',
+        status: 'deployed',
+        featured: true,
+        screenshots: '/projects/agent-kit',
+      },
+      {
+        title: 'T3Super',
+        shortDescription:
+          '1v1 tic-tac-toe with random board rules, gear and abilities. Play online or against a bot.',
+        description:
+          'Tic-tac-toe, leveled up: a 1v1 browser game where every board draws random rules, players wear gear with abilities, and winning a board means hitting your rival until their HP runs out. Play online, against a bot or on one screen.',
+        technologies: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Cloudflare'],
+        liveUrl: 'https://t3super.razcue-dev.workers.dev/',
+        liveLabel: 'Play T3Super',
+        license: 'Private',
+        status: 'alpha',
+        featured: true,
+        screenshots: '/projects/t3super',
+      },
       {
         title: 'My Wedding Website',
         description:
@@ -374,7 +410,7 @@ export default {
 
   // Footer
   footer: {
-    copyright: '© {year} Rayko Azcue. All rights reserved.',
+    copyright: '© {year} Rayko Azcue Pérez',
   },
 
   // SEO Meta

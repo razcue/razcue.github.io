@@ -5,8 +5,6 @@ interface AboutProps {
   locale: Locale;
 }
 
-const GITHUB_USER = 'razcue';
-
 function getYearsOfExperience(startDate: Date = new Date(2018, 8, 1)): number {
   const now = new Date();
   let years = now.getFullYear() - startDate.getFullYear();
@@ -20,55 +18,13 @@ function getYearsOfExperience(startDate: Date = new Date(2018, 8, 1)): number {
   return years;
 }
 
-// Served by api/streak (Vercel CDN, stale-while-revalidate): fast and still
-// up when the Heroku service is slow or asleep
+// Drawn by api/streak and cached by Vercel's CDN. If it fails, BaseLayout hides
+// the enclosing data-hide-on-error block.
 const API_BASE =
   import.meta.env.PUBLIC_API_URL || 'https://razcue-github-io.vercel.app/api/';
 
 function getCachedStreakUrl(locale: Locale, theme: 'dark' | 'light'): string {
   return `${API_BASE}streak?${new URLSearchParams({ theme, locale })}`;
-}
-
-// Direct Heroku URL, used only if the API is unreachable (data-fallback,
-// handled in BaseLayout). Keep the params in sync with api/api/streak.ts.
-function getStreakStatsUrl(locale: Locale, theme: 'dark' | 'light'): string {
-  const base = 'https://github-readme-streak-stats.herokuapp.com';
-  const params = new URLSearchParams({
-    user: GITHUB_USER,
-    theme: 'transparent',
-    hide_border: 'true',
-    exclude_days: 'Sun,Sat',
-    card_width: '370',
-    card_height: '170',
-  });
-
-  if (theme === 'dark') {
-    params.set('border', '1E293B');
-    params.set('stroke', '64ffda');
-    params.set('ring', '64ffda');
-    params.set('fire', '64ffda');
-    params.set('currStreakNum', '64ffda');
-    params.set('currStreakLabel', '64ffda');
-    params.set('sideNums', '64ffda');
-    params.set('sideLabels', '64ffda');
-    params.set('dates', '8892b0');
-    params.set('excludeDaysLabel', '0a192f');
-  } else {
-    params.set('border', 'E2E8F0');
-    params.set('stroke', '0369A1');
-    params.set('ring', '0369A1');
-    params.set('fire', '0369A1');
-    params.set('currStreakNum', '0369A1');
-    params.set('currStreakLabel', '0369A1');
-    params.set('sideNums', '0369A1');
-    params.set('sideLabels', '0369A1');
-    params.set('dates', '64748B');
-    params.set('excludeDaysLabel', 'FFFFFF');
-  }
-
-  params.set('locale', locale);
-
-  return `${base}?${params.toString()}`;
 }
 
 export default function About({ locale }: AboutProps) {
@@ -128,7 +84,7 @@ export default function About({ locale }: AboutProps) {
         </div>
 
         {/* GitHub Streak Stats */}
-        <div className="mt-4 lg:mt-6">
+        <div className="mt-4 lg:mt-6" data-hide-on-error>
           <h3 className="text-sm sm:text-base font-semibold text-text mb-2">
             {t.about.githubStreak}
           </h3>
@@ -141,7 +97,6 @@ export default function About({ locale }: AboutProps) {
             {/* Dark theme - shown by default, hidden when light */}
             <img
               src={getCachedStreakUrl(locale, 'dark')}
-              data-fallback={getStreakStatsUrl(locale, 'dark')}
               alt="GitHub Streak"
               width={370}
               height={170}
@@ -150,7 +105,6 @@ export default function About({ locale }: AboutProps) {
             {/* Light theme - hidden by default, shown when light */}
             <img
               src={getCachedStreakUrl(locale, 'light')}
-              data-fallback={getStreakStatsUrl(locale, 'light')}
               alt="GitHub Streak"
               width={370}
               height={170}

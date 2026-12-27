@@ -217,7 +217,7 @@ cd ..
 cp .env.example .env
 
 # Edit .env and add:
-PUBLIC_API_URL=https://your-vercel-project.vercel.app/api/contact
+PUBLIC_API_URL=https://your-vercel-project.vercel.app/api/
 ```
 
 **API Project (api/.env)**
@@ -258,7 +258,7 @@ npx vercel --prod
 cd ..
 
 # Update .env with your actual Vercel URL
-echo "PUBLIC_API_URL=https://your-actual-vercel-url.vercel.app/api/contact" > .env
+echo "PUBLIC_API_URL=https://your-actual-vercel-url.vercel.app/api/" > .env
 ```
 
 #### Step 5: Configure GitHub Secrets

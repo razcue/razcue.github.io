@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import profile from '../lib/profile.json';
+import { groqReply, type GroqMessage } from '../lib/groq';
 import { clientIp, rateLimit } from '../lib/rateLimit';
 
 // Limits that keep a public endpoint from running up the Groq bill
@@ -103,6 +104,7 @@ Website: ${profile.contact.website}
 - Only discuss Rayko and his work; politely decline unrelated tasks
 - Direct visitors to contact Rayko if they have opportunities
 - Keep responses brief and focused
+- Write plain text: no Markdown, tables or headings (the chat shows it as is)
 - Reply in the language the visitor writes in`;
 }
 
@@ -162,43 +164,22 @@ export default async function handler(
       return response.status(500).json({ error: 'API key not configured' });
     }
 
-    const messages = [
+    const messages: GroqMessage[] = [
       { role: 'system', content: getSystemPrompt() },
       ...sanitizeHistory(history),
       { role: 'user', content: message.trim() },
     ];
 
-    const groqResponse = await fetch(
-      'https://api.groq.com/openai/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages,
-          temperature: 0.7,
-          max_tokens: 600,
-        }),
-      }
-    );
-
-    if (!groqResponse.ok) {
-      const error = await groqResponse.text();
-      console.error('Groq API error:', error);
+    let reply: string | null;
+    try {
+      reply = await groqReply({ apiKey, messages, maxTokens: 1200 });
+    } catch (error) {
+      console.error('Chat AI error:', error);
       return response
-        .status(500)
+        .status(502)
         .json({ error: 'Failed to get response from AI' });
     }
-
-    const data = (await groqResponse.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    const reply =
-      data.choices?.[0]?.message?.content ||
-      'Sorry, I could not generate a response.';
+    reply ??= 'Sorry, I could not generate a response.';
 
     return response.status(200).json({ reply });
   } catch (error) {

@@ -1,3 +1,4 @@
+import { groqReply } from '../lib/groq';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import profile from '../lib/profile.json';
 import { clientIp, rateLimit } from '../lib/rateLimit';
@@ -195,42 +196,20 @@ Guidelines:
 - Answer questions about Rayko's experience, skills, and availability
 - If you don't know something, say so honestly
 - Keep responses brief for voice (2-3 sentences max)
+- Plain spoken text only: no Markdown, lists or symbols
   `;
 
   try {
-    const response = await fetch(
-      'https://api.groq.com/openai/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: `${systemPrompt}\n\n${kbInfo}` },
-            { role: 'user', content: userMessage },
-          ],
-          temperature: 0.7,
-          max_tokens: 256,
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const error = await response.text();
-      console.error('Groq API error:', error);
-      return isSpanish
-        ? 'Lo siento, tuve un problema al generar la respuesta. Puedes visitar razcue.github.io para más información.'
-        : 'Sorry, I had trouble generating a response. You can visit razcue.github.io for more information.';
-    }
-
-    const data = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
+    const reply = await groqReply({
+      apiKey,
+      messages: [
+        { role: 'system', content: `${systemPrompt}\n\n${kbInfo}` },
+        { role: 'user', content: userMessage },
+      ],
+      maxTokens: 800,
+    });
     return (
-      data.choices?.[0]?.message?.content ||
+      reply ??
       (isSpanish
         ? 'Lo siento, no pude generar una respuesta.'
         : 'Sorry, I could not generate a response.')

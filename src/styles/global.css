@@ -122,6 +122,12 @@ body {
   animation-delay: 300ms;
 }
 
+/* Content for one theme only, e.g. project screenshots */
+[data-theme='dark'] .light-only,
+[data-theme='light'] .dark-only {
+  display: none;
+}
+
 /* GitHub Streak Stats - Theme switching */
 [data-theme='dark'] .streak-dark {
   display: block;

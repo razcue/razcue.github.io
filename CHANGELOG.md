@@ -6,6 +6,33 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- Projects section on the homepage (EN and ES) with agent-kit and T3Super, and
+  its entry in the navigation. Screenshots contrast with the site theme and
+  have a phone version.
+- `GROQ_MODEL` (optional): the AI model the chat and the Alexa skill try first.
+- The full name, Rayko Azcue Pérez, in the footer, structured data and
+  `llms.txt`, which now also lists the projects.
+
+### Changed
+
+- The GitHub streak card is drawn by `GET /api/streak` from GitHub's public
+  contributions page instead of a third-party service. If it can't load, the
+  block is hidden.
+- Every homepage section fits on one screen on phones; Experience and Open To
+  are more compact on small ones.
+- `POST /api/chat` answers 502 instead of 500 when the AI provider fails.
+
+### Fixed
+
+- AI chat and Alexa answers: Groq retired the model they used. They now run on
+  `openai/gpt-oss-120b`, with `openai/gpt-oss-20b` as a fallback.
+- Layout shift on the blog index while the featured image loads.
+- `PUBLIC_API_URL` examples in the README, which pointed to `/api/contact`.
+
 ## [1.1.0] - 2026-11-12
 
 ### Added
@@ -62,5 +89,6 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.2.0]: https://github.com/razcue/razcue.github.io/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/razcue/razcue.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/razcue/razcue.github.io/releases/tag/v1.0.0

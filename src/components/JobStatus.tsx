@@ -13,20 +13,20 @@ export default function JobStatus({ locale }: JobStatusProps) {
       className="min-h-[100dvh] flex items-center px-2 lg:px-6 lg:px-8"
     >
       <div className="w-full">
-        <h2 className="text-lg sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
+        <h2 className="text-lg short:text-base sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
           {t.openTo.title}
         </h2>
-        <p className="text-text-secondary text-xs sm:text-base lg:text-lg mb-4 lg:mb-8">
+        <p className="text-text-secondary text-xs sm:text-base lg:text-lg mb-4 short:mb-2 lg:mb-8">
           {t.openTo.intro}
         </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 short:gap-3 lg:gap-12">
           {/* Target Roles */}
           <div>
             <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-text mb-2 lg:mb-4">
               {t.openTo.rolesTitle}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 short:space-y-1">
               {t.openTo.roles.map((role: string, i: number) => (
                 <li
                   key={i}
@@ -49,7 +49,7 @@ export default function JobStatus({ locale }: JobStatusProps) {
             <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-text mb-2 lg:mb-4">
               {t.openTo.availabilityTitle}
             </h3>
-            <ul className="space-y-2 mb-6">
+            <ul className="space-y-2 short:space-y-1 mb-6 short:mb-3">
               {t.openTo.availability.map((item: string, i: number) => (
                 <li
                   key={i}
@@ -63,7 +63,7 @@ export default function JobStatus({ locale }: JobStatusProps) {
 
             <a
               href="#contact"
-              className="inline-block px-6 py-3 bg-accent text-surface font-medium rounded-lg hover:bg-accent/90 transition-colors duration-200 text-sm sm:text-base lg:text-lg"
+              className="inline-block px-6 py-3 short:py-2 bg-accent text-surface font-medium rounded-lg hover:bg-accent/90 transition-colors duration-200 text-sm sm:text-base lg:text-lg"
             >
               {t.openTo.ctaTalk}
             </a>

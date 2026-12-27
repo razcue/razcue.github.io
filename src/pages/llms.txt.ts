@@ -23,7 +23,7 @@ export async function GET() {
 
 > Front End & Full Stack Engineer with 8+ years building scalable, performant web applications across SaaS, e-commerce and enterprise platforms. Expert in Vue, Nuxt, React and TypeScript, with backend experience in Laravel and Node.js. Focus areas: Core Web Vitals optimization, accessible UI and pragmatic component design.
 
-This is Rayko Azcue's personal portfolio and blog. The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
+This is the personal portfolio and blog of Rayko Azcue Pérez (razcue). The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
 
 - Open to global remote roles (English or Spanish, hours compatible with the Cuba time zone) and to relocation with family to Spain, Portugal, Latin America, Australia or other Mediterranean countries. Relocation requires visa sponsorship for the family.
 - Target roles: Frontend Developer (preferred), Full Stack Developer, Backend Developer, QA Automation.
@@ -35,6 +35,11 @@ This is Rayko Azcue's personal portfolio and blog. The site is available in Engl
 - [Portfolio (Spanish)](${baseUrl}/es/): the same content in Spanish
 - [Resume (PDF)](${baseUrl}/Rayko_Azcue_Resume.pdf): one-page resume
 - [CV (PDF)](${baseUrl}/Rayko_Azcue_CV.pdf): full CV
+
+## Projects
+
+- [agent-kit](${baseUrl}/agent-kit/en): open source kit that sets up a project for agent-driven development with Claude Code ([source](https://github.com/razcue/agent-kit))
+- [T3Super](https://t3super.razcue-dev.workers.dev/): 1v1 tic-tac-toe browser game with random board rules, gear and abilities
 
 ## Blog
 

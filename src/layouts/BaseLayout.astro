@@ -99,18 +99,17 @@ const blogPosting =
       })();
     </script>
 
-    <!-- Images with data-fallback switch to that URL if their source fails
-         (e.g. the cached GitHub streak card when the API is unreachable).
+    <!-- If an image inside a data-hide-on-error block fails (e.g. the GitHub
+         streak card when the API is unreachable), hide the whole block.
          Registered before the body parses, so no error is missed. -->
     <script is:inline>
       document.addEventListener(
         'error',
         function (e) {
           var img = e.target;
-          var fallback = img && img.dataset && img.dataset.fallback;
-          if (img.tagName === 'IMG' && fallback && img.src !== fallback) {
-            img.src = fallback;
-          }
+          if (img.tagName !== 'IMG') return;
+          var block = img.closest('[data-hide-on-error]');
+          if (block) block.hidden = true;
         },
         true
       );
@@ -204,11 +203,15 @@ const blogPosting =
             '@type': 'Person',
             '@id': `${baseUrl}/#person`,
             name: 'Rayko Azcue',
+            alternateName: ['Rayko Azcue Pérez', 'razcue'],
             url: baseUrl,
             image: `${baseUrl}/profile-pic.png`,
             jobTitle: t.seo.jobTitle,
             description: finalDescription,
-            sameAs: ['https://github.com/razcue'],
+            sameAs: [
+              'https://github.com/razcue',
+              'https://www.npmjs.com/~razcue',
+            ],
             knowsAbout: [
               'Vue.js',
               'Nuxt',

@@ -70,7 +70,7 @@ export default function Experience({ locale }: ExperienceProps) {
               key={index}
               className="w-full text-left group flex items-start gap-2"
             >
-              <span className="text-text-secondary text-sm sm:text-sm leading-relaxed transition-colors">
+              <span className="text-text-secondary text-sm leading-relaxed short:text-xs short:leading-normal transition-colors">
                 {highlight.text}
                 <span className="text-accent opacity-80 font-medium ml-1">
                   @{highlight.companyName}

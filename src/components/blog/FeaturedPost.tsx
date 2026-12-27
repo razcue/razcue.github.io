@@ -25,7 +25,10 @@ export default function FeaturedPost({ post, locale, t }: Props) {
       <div className="flex flex-col lg:flex-row items-center">
         {/* Image Section - Maintains 1200:630 aspect ratio */}
         {heroImage && (
-          <a href={postUrl} className="block lg:w-1/2 flex-shrink-0 lg:ml-4">
+          <a
+            href={postUrl}
+            className="block w-full lg:w-1/2 flex-shrink-0 lg:ml-4"
+          >
             <img
               src={heroImage}
               srcSet={heroSrcSet(heroImage)}

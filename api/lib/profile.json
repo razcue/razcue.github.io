@@ -171,6 +171,32 @@
   ],
   "projects": [
     {
+      "title": "agent-kit",
+      "description": "An open source kit that sets up a project for Claude Code. Answer a few questions and get rules enforced by hooks, a small session context, work that resumes where it stopped, and specs traced to tests.",
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "Nuxt",
+        "Claude Code",
+        "MCP"
+      ],
+      "status": "Deployed",
+      "url": "https://razcue.github.io/agent-kit/en"
+    },
+    {
+      "title": "T3Super",
+      "description": "Tic-tac-toe, leveled up: a 1v1 browser game where every board draws random rules, players wear gear with abilities, and winning a board means hitting your rival until their HP runs out. Play online, against a bot or on one screen.",
+      "technologies": [
+        "Nuxt",
+        "Vue",
+        "TypeScript",
+        "Supabase",
+        "Cloudflare"
+      ],
+      "status": "Alpha",
+      "url": "https://t3super.razcue-dev.workers.dev/"
+    },
+    {
       "title": "My Wedding Website",
       "description": "A simple and elegant website to showcase my wedding celebration. Features photo gallery and event details, with a beautiful interactive experience.",
       "technologies": [

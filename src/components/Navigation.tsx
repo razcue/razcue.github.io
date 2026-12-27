@@ -15,14 +15,7 @@ export default function Navigation({ locale, t }: NavigationProps) {
     const hash = window.location.hash.replace('#', '');
     if (
       hash &&
-      [
-        'about',
-        'experience',
-        'open-to',
-        // 'projects',
-        // 'this-site',
-        'contact',
-      ].includes(hash)
+      ['about', 'projects', 'experience', 'open-to', 'contact'].includes(hash)
     ) {
       setActiveSection(hash);
     }
@@ -30,10 +23,9 @@ export default function Navigation({ locale, t }: NavigationProps) {
     const handleScroll = () => {
       const sections = [
         'about',
+        'projects',
         'experience',
         'open-to',
-        // 'projects',
-        // 'this-site',
         'contact',
       ];
       const mainContent = document.querySelector(
@@ -84,6 +76,7 @@ export default function Navigation({ locale, t }: NavigationProps) {
 
   const navItems = [
     { id: 'about', label: t.nav.about },
+    { id: 'projects', label: t.nav.projects },
     { id: 'experience', label: t.nav.experience },
     { id: 'open-to', label: t.nav.openTo },
     { id: 'contact', label: t.nav.contact },

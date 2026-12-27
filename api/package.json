@@ -1,6 +1,6 @@
 {
   "name": "razcue-portfolio-api",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Serverless API for portfolio contact form",
   "main": "api/contact.ts",
   "scripts": {
