@@ -1,3 +1,6 @@
+// @summary: Print, bump or check the single version shared by the site and the API
+// @usage: node scripts/version.mjs [patch|minor|major|X.Y.Z|--check]
+//
 // One version for the whole repo: the site (package.json) and the API
 // (api/package.json), plus both lockfiles. See "Versioning & Releases" in
 // AGENTS.md for the release process.

@@ -6,6 +6,25 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.2.1] - 2026-12-27
+
+No visible changes to the site: this release is about how it is developed.
+
+### Added
+
+- [agent-kit](https://github.com/razcue/agent-kit) 0.18.1 for work with Claude
+  Code: project profile (`agent-kit.json`), plugin, `.knowledge/` and `work/`.
+  Git stays read-only for agents.
+- Commit messages are checked with commitlint through a husky hook, installed by
+  `npm install`.
+
+### Changed
+
+- `AGENTS.md` is shorter: the blog article template moved to `.knowledge/stack/`
+  and the rest of that workflow lives in the blog skills. `CLAUDE.md` is now a
+  file that imports it instead of a symlink.
+- Scripts have summary and usage headers, indexed in `scripts/README.md`.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added
@@ -89,6 +108,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.2.1]: https://github.com/razcue/razcue.github.io/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/razcue/razcue.github.io/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/razcue/razcue.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/razcue/razcue.github.io/releases/tag/v1.0.0

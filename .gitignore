@@ -41,3 +41,5 @@ job-hunt/preferences.md
 
 # Lighthouse CI output
 .lighthouseci/
+.knowledge/local/
+.agent-kit/

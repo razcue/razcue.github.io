@@ -1,3 +1,6 @@
+// @summary: Generate the smaller hero and avatar image variants used in srcset
+// @usage: node scripts/responsive-images.mjs
+//
 // Generates the smaller image variants the site serves through srcset:
 //   public/blog-images/{slug}-hero.webp -> {slug}-hero-{640,960}.webp
 //   public/profile-pic.png              -> profile-pic-{96,192}.webp

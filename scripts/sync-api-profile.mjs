@@ -1,3 +1,6 @@
+// @summary: Regenerate api/lib/profile.json for the chat and Alexa from the resume config and i18n
+// @usage: node scripts/sync-api-profile.mjs [--check]
+//
 // Generates api/lib/profile.json, the profile the chat and Alexa endpoints
 // answer from, out of the same sources as the resume and the site:
 //   - resume-build/configs/default.json  (summary, experience, skills, education, contact)

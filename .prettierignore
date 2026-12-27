@@ -36,3 +36,14 @@ api/lib/profile.json
 
 # Handlebars template for the PDF resume: reformatting can change rendered whitespace
 resume-build/templates/
+
+# Written by agent-kit in its own format
+.agent-kit/
+agent-kit.json
+.knowledge/index.md
+.knowledge/**/index.md
+.knowledge/log.md
+work/README.md
+work/qa/
+scripts/README.md
+.claude/skills/commit-conventional/

@@ -47,119 +47,13 @@ All output (briefs, emails, tailored resumes) goes to `job-hunt/applications/`, 
 
 ## Blog Article Workflow
 
-For a new article, use the project skill `blog-article` (`.claude/skills/blog-article/SKILL.md`): a
-click-option brainstorming session (ideas, angle, title, outline) that locks a brief before any writing.
-To rewrite or review an article, use `bilingual-blog-post` (`.claude/skills/bilingual-blog-post/SKILL.md`),
-which holds the full file conventions. Summary of the process:
-
-### 1. Brainstorm & Research
-
-- Run the brainstorming rounds in `blog-article` (click options; the agent proposes ideas, titles and outlines)
-- Research the topic to gather data, sources, and both sides of any debate
-- Identify key angles and unique perspectives
-
-### 2. Create English Article First
-
-- Location: `src/content/blog/en/`
-- Filename format: `{slug}.mdx` (kebab-case, e.g., `ai-bubble-debate-2026.mdx`)
-- Follow existing article structure:
-  - Frontmatter with title, description, pubDate, heroImage, tags, locale, readingTime
-  - Import React components as needed
-  - Sections: intro, body with h2/h3, personal criteria table, bottom line, resources, follow-up
-- Create React components in `src/components/` for data visualizations
-
-### 3. Generate Images
-
-- **OG Image**: `public/blog-images/{slug}-og.svg`
-  - 1200x630 viewBox, include title, key points, author credit
-  - Use gradients matching site theme
-- **Hero Image**: Convert OG to WebP using sharp (the 640px `{slug}-hero-640.webp` variant used in
-  `srcset` is generated automatically by `scripts/responsive-images.mjs` before every build)
-  ```bash
-  node -e "
-  const sharp = require('sharp');
-  const fs = require('fs');
-  const svg = fs.readFileSync('public/blog-images/{slug}-og.svg');
-  sharp(svg).resize(1200,630).webp({quality:90}).toFile('public/blog-images/{slug}-hero.webp');
-  "
-  ```
-
-### 4. Sitemap and llms.txt
-
-- Generated at build time from the blog collection (`src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`); nothing to edit by hand
-
-### 5. Preview & Iterate
-
-- Run `npm run build` to verify
-- Preview in browser to check styling
-- Wait for user feedback and fix issues
-
-### 6. Create Spanish Article (only after EN is approved)
-
-- Location: `src/content/blog/es/`
-- **Same English filename/slug as the EN article** (e.g. `es/ai-bubble-debate-2026.mdx`), so switching language only toggles `/es`
-- Translate content maintaining structure and tone
-
-### Article Structure Reference
-
-```mdx
----
-title: 'Article Title'
-description: 'Meta description'
-pubDate: YYYY-MM-DD
-heroImage: '/blog-images/{slug}-hero.webp'
-tags: ['tag1', 'tag2']
-draft: false
-featured: false
-readingTime: X
-locale: 'en'
----
-
-import ComponentName from '../../../components/ComponentName';
-
-## Section Title
-
-Content here...
-
-<div className="my-6 p-4 bg-accent/10 border-l-4 border-accent rounded-r-lg">
-  <p className="text-text-primary">
-    <strong>Key point:</strong> Details
-  </p>
-</div>
-
-### Subsection
-
-- Bullet point 1
-- Bullet point 2
-
-<ComponentName />
-
----
-
-## My Personal Criteria
-
-| Criterion | My Assessment |
-| --------- | ------------- |
-| Question? | ✅ Answer     |
-
----
-
-## Resources
-
-- [Link title](URL)
-- [Link title](URL)
-
----
-
-## Follow Up
-
-_Call to action_
-```
-
-### Image Naming Convention
-
-- OG: `{slug}-og.svg`
-- Hero: `{slug}-hero.webp`
+- New article: `blog-article` skill (`.claude/skills/blog-article/SKILL.md`), a click-option brainstorming
+  session (ideas, angle, title, outline) that locks a brief before any writing.
+- Rewrite or review: `bilingual-blog-post` skill (`.claude/skills/bilingual-blog-post/SKILL.md`), which holds
+  the file conventions, frontmatter, images and final checks.
+- Order: research → English article → images → build and preview → user approval → Spanish article with
+  the **same English slug**. The sitemap and `llms.txt` are generated at build time.
+- MDX skeleton: `.knowledge/stack/blog-article-structure.md`.
 
 ---
 
@@ -316,3 +210,20 @@ When building UI, respect these skills:
 Don't use Tailwind/shadcn or Next.js-specific skills here: styling is UnoCSS and the site is Astro with Preact islands.
 
 ---
+
+<!-- agent-kit:start -->
+
+## Agent setup (agent-kit)
+
+<!-- Managed by `npx @razcue/agent-kit init` — change agent-kit.json answers by re-running it. -->
+
+- Profile (`agent-kit.json`): technical, replies in English, method `sdd`, git flow `read-only` (enforced by a hook).
+- Lanes: **Answer** (read-only) · **Fast-track** (`feature` skill: ≤3 files, no schema/permission/money change) · **Spec** (`spec` skill: everything else, approved before code). Work files in `work/` (map: `work/README.md`).
+- Specs: living specs `work/specs/<capability>/spec.md` are the source of truth (EARS + Given/When/Then + ZOMBIES); spec-lane changes merge into them.
+- Knowledge: `.knowledge/<scope>/` (business, env, decisions, ux, stack; `local/` is private) plus global stack/meta/ux from agent-kit. Only summaries load at session start; open entries on demand. Record facts with `knowledge`, decisions with `decide`. Don't restate knowledge in this file.
+- Scripts: search before writing, document every kept one (`scripts` skill). Kept: `scripts/<area>/` (index in `scripts/README.md`); throwaway: `.agent-kit/scratch/` (gitignored).
+- Commits: Conventional Commits (`type(scope): subject`, ≤ 72 chars), checked by commitlint, in the style learned in `.knowledge/stack/commit-style.md` — write them with the `commit-conventional` skill.
+- Resume: each session starts with the last checkpoint and the active work (`work/`); scenarios are traced to tests (the scenario id starts the test name).
+- Before a merge: `preflight` skill. Now and then: `retro` skill to turn repeated corrections into rules.
+
+<!-- agent-kit:end -->
