@@ -38,6 +38,14 @@ export const URLS = {
   // Not an address: the fake network sends the test email here
   testEmail: 'test-email',
   sentEmail: 'https://api.resend.com/emails/test-1',
+  npm: 'https://registry.npmjs.org/@razcue/agent-kit/latest',
+  npmFile: 'https://registry.npmjs.org/agent-kit.tgz',
+  clone:
+    'https://github.com/razcue/agent-kit.git/info/refs?service=git-upload-pack',
+  marketplace:
+    'https://raw.githubusercontent.com/razcue/agent-kit/HEAD/.claude-plugin/marketplace.json',
+  manifest:
+    'https://raw.githubusercontent.com/razcue/agent-kit/HEAD/plugin/.claude-plugin/plugin.json',
   play: 'https://t3super-play.razcue-dev.workers.dev/',
   online: 'https://hkknprtqlhhvxozvjboa.supabase.co/functions/v1/match',
   database:
@@ -89,6 +97,13 @@ export class World {
     );
     this.on(URLS.testEmail, () => json({ id: 'test-1' }));
     this.on(URLS.sentEmail, () => json({ last_event: 'delivered' }));
+    this.on(URLS.npm, () => json({ dist: { tarball: URLS.npmFile } }));
+    this.on(URLS.npmFile, () => new Response());
+    this.on(URLS.clone, () => new Response('refs'));
+    this.on(URLS.marketplace, () =>
+      json({ plugins: [{ name: 'agent-kit', source: './plugin' }] })
+    );
+    this.on(URLS.manifest, () => json({ name: 'agent-kit' }));
     this.on(URLS.online, () => json({ error: 'Sign in to play online' }, 401));
     this.on(URLS.database, () => json({ code: '42501' }, 401));
     for (const { url } of providers) {

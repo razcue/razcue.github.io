@@ -221,3 +221,29 @@ While nothing has failed, the primary monitor shall run at most 4 of the checks 
 - Given the history was rebuilt 5 minutes ago and nothing changed
 - When the primary monitor runs
 - Then the history is not rebuilt until an hour has passed or a service goes down or recovers
+
+### status-checks.R13 — npm package
+
+When the agent-kit package is checked, the monitor shall count it as failed unless npm offers a version and its file.
+
+#### status-checks.R13.S1 — File missing @exception
+
+- Given npm lists a version whose file cannot be downloaded
+- When the package is checked
+- Then the check fails
+
+### status-checks.R14 — Claude Code plugin
+
+When the agent-kit plugin is checked, the monitor shall count it as failed unless its repository can be cloned and its marketplace leads to the plugin.
+
+#### status-checks.R14.S1 — Installable @simple
+
+- Given the repository is public and its marketplace names the plugin's folder
+- When the plugin is checked
+- Then the check passes
+
+#### status-checks.R14.S2 — Not installable @exception
+
+- Given a private repository, an invalid marketplace or a renamed folder
+- When the plugin is checked
+- Then the check fails

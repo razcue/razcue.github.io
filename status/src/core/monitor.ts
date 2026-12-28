@@ -9,6 +9,7 @@ import {
   PROVIDER_EVERY,
   TURNS_PER_RUN,
 } from './config.ts';
+import { alertName, lineState, linesOf, type Line } from './lines.ts';
 import { eventsMessage, providerNote, weeklyMessage } from './messages.ts';
 import { checkPeer } from './peer.ts';
 import { applyResult, type Change } from './rules.ts';
@@ -48,6 +49,7 @@ export interface RunOptions {
 export interface RunReport {
   memory: Memory;
   results: PublicResults;
+  lines: Line[];
   // One entry per service checked in this run, for the daily totals
   samples: { service: string; up: boolean }[];
   // Something went down or recovered
@@ -131,7 +133,7 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
       memory.services[service.id] = record(
         {
           id: service.id,
-          name: `${service.project}, ${service.name}`,
+          name: alertName(service),
           providers: service.providers,
         },
         memory.services[service.id],
@@ -278,7 +280,7 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
   } else {
     const downNow = services
       .filter(({ id }) => memory.services[id]?.status === 'down')
-      .map(({ project, name }) => `${project}, ${name}`);
+      .map(alertName);
     downNow.push(
       ...providers
         .filter(({ id }) => providerStates[id]?.status === 'down')
@@ -296,8 +298,10 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
   );
   memory.outbox = outbox;
 
+  const lines = linesOf(services);
   return {
     memory,
+    lines,
     delivered,
     changed: changes.length > 0,
     samples: [...checked].map((service) => ({
@@ -307,13 +311,9 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
     results: {
       monitor: kind,
       checkedAt: now(),
-      services: services.map(({ id, project, name }) => ({
-        id,
-        project,
-        name,
-        status: memory.services[id]?.status ?? 'unknown',
-        since: memory.services[id]?.since ?? startedAt,
-      })),
+      services: lines.map((line) =>
+        lineState(line, memory.services, startedAt)
+      ),
       providers: providers.map(({ id, name }) => ({
         name,
         status: memory.providers[id] ?? 'unknown',

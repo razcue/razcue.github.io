@@ -255,8 +255,11 @@ it('status-alerts.R8.S1 degraded service alone sends nothing', async () => {
   const world = new World();
   await world.run();
   world.on(URLS.vercel, minor('minor'));
-  await world.runAfter(HOUR);
-  const report = await world.runAfter(5 * MINUTE);
+  let report = await world.runAfter(HOUR);
+  for (let run = 0; run < 3; run += 1) {
+    assert.deepEqual(world.messages(), []);
+    report = await world.runAfter(5 * MINUTE);
+  }
   assert.deepEqual(world.messages(), []);
   const vercel = report.results.providers.find(({ name }) => name === 'Vercel');
   assert.equal(vercel?.status, 'degraded');

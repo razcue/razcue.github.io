@@ -41,7 +41,10 @@
   - evidence: `npm test`; the T3Super checks passed against the live project; a fake Resend key was rejected
 - [x] T19 (status-checks.R12) Less CPU per run: checks take turns, history rebuilt hourly, one grouped write
   - evidence: `npm test`; simulated day: 10 requests per run on average (13 before, with 5 services less)
-- [ ] T13 Release 1.4.0 (minor: new page), committed and pushed by Rayko
+- [x] T13 Release 1.4.0 (minor: new page), committed and pushed by Rayko
+  - evidence: commit b2bae24; the 4 deploys passed; the main page shows the 12 services up
+- [x] T20 (status-page.R1.S4; status-checks.R13, R14) One line per service on the page; check the npm package and the plugin
+  - evidence: `npm test`; both new checks passed against npm and GitHub
 - [ ] T14 (status-alerts.R9.S1) Search both pages, both results files and the run logs for secrets
 - [ ] T15 Force a failure and a recovery on a test address, on both monitors and both channels
 - [ ] T16 Check the CPU time in production (first runs of the first version: 15, 9 and 11 ms); update the docs and `hosting` knowledge

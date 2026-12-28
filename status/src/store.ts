@@ -46,7 +46,7 @@ export async function readResults(db: Database): Promise<PublicResults | null> {
 
 export async function saveRun(
   db: Database,
-  { memory, results, samples, changed }: RunReport,
+  { memory, results, lines, samples, changed }: RunReport,
   now: number
 ): Promise<void> {
   const last = memory.historyAt;
@@ -86,8 +86,7 @@ export async function saveRun(
   const { results: totals } = await db
     .prepare('SELECT service, day, checks, failed FROM daily')
     .all<DailyTotal>();
-  const ids = results.services.map(({ id }) => id);
   await db.batch([
-    writeDocument(db, 'history', buildHistory(totals, ids, now)),
+    writeDocument(db, 'history', buildHistory(totals, lines, now)),
   ]);
 }

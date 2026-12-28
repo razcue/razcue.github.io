@@ -4,7 +4,9 @@ import {
   contactForm,
   emailDelivery,
   formEmail,
+  npmPackage,
   page,
+  plugin,
   providerStatus,
   signedInFunction,
   supabaseDatabase,
@@ -338,8 +340,8 @@ it('status-checks.R12.S1 slow checks take turns and none is forgotten', async ()
   for (let run = 0; run < 12; run += 1) {
     await world.runAfter(5 * MINUTE);
     const checked = new Set(world.requests.map(({ url }) => url));
-    // Its two extra requests look at the test email and at the other monitor
-    assert.ok(checked.size <= everyRun + TURNS_PER_RUN + 2);
+    // At most 4 turns, some with a second or third request, and the other monitor
+    assert.ok(checked.size <= everyRun + TURNS_PER_RUN + 5);
     for (const url of checked) seen.set(url, (seen.get(url) ?? 0) + 1);
   }
   for (const { url } of providers) assert.ok((seen.get(url) ?? 0) >= 3, url);
@@ -364,3 +366,39 @@ it('status-checks.R12.S2 the history is rebuilt hourly or on a change', async ()
   assert.equal(await run(5 * MINUTE), START + HOUR);
   assert.equal(await run(5 * MINUTE), world.now);
 });
+
+it('status-checks.R13.S1 the npm package needs a version and its file', async () => {
+  const world = new World();
+  const check = npmPackage('@razcue/agent-kit');
+  assert.deepEqual(await check(world.context()), { outcome: 'ok' });
+  assert.equal(world.calls(URLS.npmFile)[0]?.method, 'HEAD');
+  world.on(URLS.npmFile, () => new Response('', { status: 404 }));
+  assert.deepEqual(await check(world.context()), {
+    outcome: 'failed',
+    reason: 'its file cannot be downloaded (HTTP 404)',
+  });
+  for (const broken of [reply({}), down]) {
+    world.on(URLS.npm, broken);
+    assert.equal((await check(world.context())).outcome, 'failed');
+  }
+});
+
+it('status-checks.R14.S1 the plugin can be installed from its repository', async () => {
+  const world = new World();
+  const check = plugin('razcue/agent-kit', 'agent-kit');
+  assert.deepEqual(await check(world.context()), { outcome: 'ok' });
+});
+
+for (const [name, url, broken] of [
+  ['a private repository', URLS.clone, reply({}, 401)],
+  ['an invalid marketplace', URLS.marketplace, () => new Response('{"plug')],
+  ['a plugin that is not listed', URLS.marketplace, reply({ plugins: [] })],
+  ['a renamed folder', URLS.manifest, () => new Response('', { status: 404 })],
+] as const) {
+  it(`status-checks.R14.S2 ${name} fails`, async () => {
+    const world = new World();
+    world.on(url, broken);
+    const check = plugin('razcue/agent-kit', 'agent-kit');
+    assert.equal((await check(world.context())).outcome, 'failed');
+  });
+}

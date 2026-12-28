@@ -3,7 +3,9 @@ import {
   contactForm,
   emailDelivery,
   formEmail,
+  npmPackage,
   page,
+  plugin,
   signedInFunction,
   supabaseDatabase,
 } from './checks.ts';
@@ -14,6 +16,7 @@ const T3SUPER_SUPABASE = 'https://hkknprtqlhhvxozvjboa.supabase.co';
 // Not a secret: the game sends this key to every visitor's browser
 const T3SUPER_PUBLIC_KEY = 'sb_publishable_IiOW8SSGKqjrD979mQKp6Q_qqG3Edwu';
 const everyRun = { primary: 0, backup: 0 };
+const everyHour = { primary: 60, backup: 60 };
 const everyQuarter = { primary: 15, backup: 0 };
 
 // To watch something new, add it here. This list is public.
@@ -22,6 +25,7 @@ export const services: Service[] = [
     id: 'portfolio-en',
     project: 'Portfolio',
     name: 'Website',
+    part: 'English',
     every: everyRun,
     providers: ['github'],
     check: page('https://razcue.github.io/', 'Rayko Azcue'),
@@ -29,7 +33,8 @@ export const services: Service[] = [
   {
     id: 'portfolio-es',
     project: 'Portfolio',
-    name: 'Website in Spanish',
+    name: 'Website',
+    part: 'Spanish',
     every: everyRun,
     providers: ['github'],
     check: page('https://razcue.github.io/es/', '<html lang="es"'),
@@ -47,6 +52,7 @@ export const services: Service[] = [
     id: 'portfolio-contact',
     project: 'Portfolio',
     name: 'Contact form',
+    part: 'API',
     every: everyRun,
     providers: ['vercel', 'resend'],
     check: contactForm(`${API}/contact`),
@@ -54,15 +60,17 @@ export const services: Service[] = [
   {
     id: 'portfolio-form-email',
     project: 'Portfolio',
-    name: 'Contact form email',
-    every: { primary: 60, backup: 60 },
+    name: 'Contact form',
+    part: 'email key',
+    every: everyHour,
     providers: ['vercel', 'resend'],
     check: formEmail(`${API}/contact`),
   },
   {
     id: 'portfolio-email-delivery',
     project: 'Portfolio',
-    name: 'Email delivery',
+    name: 'Contact form',
+    part: 'email delivery',
     // Each check uses one email of Resend's daily quota
     every: { primary: 360, backup: 360 },
     providers: ['resend'],
@@ -83,6 +91,22 @@ export const services: Service[] = [
     every: everyRun,
     providers: ['github'],
     check: page('https://razcue.github.io/agent-kit/en', 'agent-kit'),
+  },
+  {
+    id: 'agent-kit-npm',
+    project: 'agent-kit',
+    name: 'npm package',
+    every: everyHour,
+    providers: ['npm'],
+    check: npmPackage('@razcue/agent-kit'),
+  },
+  {
+    id: 'agent-kit-plugin',
+    project: 'agent-kit',
+    name: 'Claude Code plugin',
+    every: everyHour,
+    providers: ['github'],
+    check: plugin('razcue/agent-kit', 'agent-kit'),
   },
   {
     id: 't3super-site',
@@ -122,6 +146,7 @@ const feed = (host: string) => `https://${host}/api/v2/status.json`;
 
 export const providers: Provider[] = [
   { id: 'github', name: 'GitHub', url: feed('www.githubstatus.com') },
+  { id: 'npm', name: 'npm', url: feed('status.npmjs.org') },
   { id: 'vercel', name: 'Vercel', url: feed('www.vercel-status.com') },
   {
     id: 'cloudflare',

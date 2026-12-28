@@ -18,6 +18,9 @@ export interface Service {
   id: string;
   project: string;
   name: string;
+  // Services of a project with the same name share one line on the page; the
+  // part tells them apart in alerts
+  part?: string;
   // Minutes between checks; 0 means on every run
   every: Record<MonitorKind, number>;
   // Providers it depends on, named in its alerts when they report trouble

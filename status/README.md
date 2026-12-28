@@ -32,6 +32,9 @@ The local run checks the live services, including one real question to the AI ch
 Add it to `src/core/services.ts` with a check from `src/core/checks.ts`. The list is public: client
 projects don't belong here. Both monitors pick it up on their next deploy or run.
 
+Services of a project with the same `name` share one line on the page; give each a `part`, which its alerts
+mention.
+
 A check that isn't due on every run (`every` above 0) takes turns with the others, to stay within the
 Worker's 10 ms of CPU.
 
@@ -40,6 +43,8 @@ Worker's 10 ms of CPU.
 | Contact form email | `GET /api/contact` asks Resend whether the form's own key is accepted; sends nothing |
 | Email delivery     | One email to Resend's test inbox every 6 hours, from each monitor (8 a day)          |
 | T3Super database   | The refusal to read a closed table comes from Postgres, so it proves that it works   |
+| npm package        | npm offers a version and its file can be downloaded                                  |
+| Claude Code plugin | The repository can be cloned and its marketplace leads to the plugin                 |
 | Online play        | The `match` function refuses a call without a session, before doing anything         |
 
 With a Resend key that may only send, delivery counts as passed when Resend accepts the email. A key with

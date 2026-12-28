@@ -1,4 +1,5 @@
 import { HISTORY_DAYS } from './config.ts';
+import type { Line } from './lines.ts';
 import { utcDay } from './time.ts';
 import type { ServiceHistory } from './types.ts';
 
@@ -16,7 +17,7 @@ export const oldestDay = (now: number) =>
 
 export function buildHistory(
   totals: DailyTotal[],
-  serviceIds: string[],
+  lines: Line[],
   now: number
 ): Record<string, ServiceHistory> {
   const days = Array.from({ length: HISTORY_DAYS }, (_, index) =>
@@ -26,17 +27,25 @@ export function buildHistory(
     totals.map((row) => [`${row.service} ${row.day}`, row])
   );
   return Object.fromEntries(
-    serviceIds.map((id) => {
-      let checks = 0;
-      let failed = 0;
-      const letters = days.map((day) => {
-        const row = byKey.get(`${id} ${day}`);
-        if (!row || row.checks === 0) return 'n';
-        checks += row.checks;
-        failed += row.failed;
-        return row.failed > 0 ? 'd' : 'u';
+    lines.map(({ id, members }) => {
+      const parts = members.map((member) => {
+        const rows = days.map((day) => byKey.get(`${member} ${day}`));
+        const sum = (field: 'checks' | 'failed') =>
+          rows.reduce((total, row) => total + (row?.[field] ?? 0), 0);
+        const checks = sum('checks');
+        return {
+          rows,
+          uptime: checks ? (100 * (checks - sum('failed'))) / checks : null,
+        };
       });
-      const uptime = checks ? (100 * (checks - failed)) / checks : null;
+      const letters = days.map((_, index) => {
+        const today = parts.map(({ rows }) => rows[index]);
+        if (today.some((row) => row && row.failed > 0)) return 'd';
+        return today.some((row) => row && row.checks > 0) ? 'u' : 'n';
+      });
+      // Parts are checked at different paces, so the worst one speaks for all
+      const uptimes = parts.flatMap(({ uptime }) => uptime ?? []);
+      const uptime = uptimes.length > 0 ? Math.min(...uptimes) : null;
       return [id, { days: letters.join(''), uptime }];
     })
   );

@@ -6,6 +6,18 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.5.0] - 2026-12-28
+
+### Added
+
+- Status page: agent-kit's npm package and Claude Code plugin are checked, to
+  know that both can be installed. npm joins its providers.
+
+### Changed
+
+- Status page: the portfolio shows one "Website" line for both languages and one
+  "Contact form" line for the form and its email. Alerts name the part that failed.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added
@@ -142,6 +154,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.5.0]: https://github.com/razcue/razcue.github.io/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/razcue/razcue.github.io/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/razcue/razcue.github.io/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/razcue/razcue.github.io/compare/v1.2.0...v1.2.1

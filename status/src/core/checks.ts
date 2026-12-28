@@ -192,6 +192,65 @@ export const signedInFunction =
       : failed(`HTTP ${answer.status}`);
   };
 
+// What `npx` needs: the latest version, and its file
+export const npmPackage =
+  (name: string) =>
+  async (context: CheckContext): Promise<CheckResult> => {
+    const latest = await request(
+      context,
+      `https://registry.npmjs.org/${name}/latest`,
+      PAGE_TIMEOUT_MS
+    );
+    if (isResult(latest)) return latest;
+    if (latest.status !== 200) return failed(`HTTP ${latest.status}`);
+    const dist = parse(latest.text).dist as { tarball?: string } | undefined;
+    if (!dist?.tarball) return failed('no version to install');
+    const file = await request(context, dist.tarball, PAGE_TIMEOUT_MS, {
+      method: 'HEAD',
+    });
+    if (isResult(file)) return file;
+    return file.status === 200
+      ? ok
+      : failed(`its file cannot be downloaded (HTTP ${file.status})`);
+  };
+
+// What installing a Claude Code plugin needs: a repository that can be cloned,
+// a marketplace that lists the plugin, and the plugin in the folder it names
+export const plugin =
+  (repository: string, name: string) =>
+  async (context: CheckContext): Promise<CheckResult> => {
+    const clone = await request(
+      context,
+      `https://github.com/${repository}.git/info/refs?service=git-upload-pack`,
+      PAGE_TIMEOUT_MS
+    );
+    if (isResult(clone)) return clone;
+    if (clone.status !== 200) {
+      return failed(`the repository cannot be cloned (HTTP ${clone.status})`);
+    }
+    const read = (path: string) =>
+      request(
+        context,
+        `https://raw.githubusercontent.com/${repository}/HEAD/${path}`,
+        PAGE_TIMEOUT_MS
+      );
+    const marketplace = await read('.claude-plugin/marketplace.json');
+    if (isResult(marketplace)) return marketplace;
+    const { plugins } = parse(marketplace.text);
+    const entry = (Array.isArray(plugins) ? plugins : []).find(
+      (item: { name?: string }) => item.name === name
+    ) as { source?: unknown } | undefined;
+    if (typeof entry?.source !== 'string') {
+      return failed('the marketplace does not list the plugin');
+    }
+    const folder = entry.source.replace(/^\.\//, '').replace(/\/$/, '');
+    const manifest = await read(`${folder}/.claude-plugin/plugin.json`);
+    if (isResult(manifest)) return manifest;
+    return parse(manifest.text).name === name
+      ? ok
+      : failed('the plugin is not in its folder');
+  };
+
 const INDICATORS: Record<string, ProviderStatus> = {
   none: 'working',
   minor: 'degraded',

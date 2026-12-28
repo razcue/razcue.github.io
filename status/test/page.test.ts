@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import type { PublicResults } from '../src/core/types.ts';
 import { renderDocument, renderStatus } from '../src/core/view.ts';
+import { linesOf } from '../src/core/lines.ts';
 import { services } from '../src/core/services.ts';
 import { readMemory, readResults, saveRun } from '../src/store.ts';
 import worker from '../src/worker.ts';
@@ -25,7 +26,7 @@ it('status-page.R1.S1 everything works', async () => {
   const { results } = await saved(new World());
   const html = renderStatus(results, START);
   assert.match(html, /All systems operational/);
-  assert.equal(html.match(/>Up</g)?.length, services.length);
+  assert.equal(html.match(/>Up</g)?.length, linesOf(services).length);
   for (const project of ['Portfolio', 'agent-kit', 'T3Super']) {
     assert.ok(html.includes(`<h2>${project}</h2>`));
   }
@@ -58,7 +59,7 @@ it('status-page.R1.S3 each project lists the providers it uses', async () => {
       'Groq Working',
       'Resend Working',
     ],
-    'agent-kit': ['GitHub Working'],
+    'agent-kit': ['GitHub Working', 'npm Working'],
     T3Super: ['Cloudflare Working', 'Supabase Working'],
   });
 });
@@ -181,4 +182,33 @@ it('the Worker answers before the first check and rejects other requests', async
   assert.match(await (await get('/')).text(), /No results yet/);
   assert.equal((await get('/nope')).status, 404);
   assert.equal((await get('/', 'POST')).status, 405);
+});
+
+it('status-page.R1.S4 parts share one line, and the alert names the part', async () => {
+  const world = new World();
+  const db = testDatabase();
+  const first = await saved(world, db);
+  const names = first.results.services
+    .filter(({ project }) => project === 'Portfolio')
+    .map(({ name }) => name);
+  assert.deepEqual(names, [
+    'Website',
+    'AI chat',
+    'Contact form',
+    'GitHub streak',
+  ]);
+
+  world.on(`${URLS.home}es/`, down);
+  world.now += 5 * MINUTE;
+  const since = world.now;
+  await saved(world, db);
+  world.now += 5 * MINUTE;
+  const { results } = await saved(world, db);
+  const site = results.services.find(({ name }) => name === 'Website');
+  assert.equal(site?.status, 'down');
+  assert.equal(site?.since, since);
+  assert.ok(results.history?.[site?.id ?? '']?.days.endsWith('d'));
+  assert.match(world.emails()[0] ?? '', /DOWN: Portfolio, Website \(Spanish\)/);
+  // Half of the page's checks passed, but the worst part speaks for the line
+  assert.ok((results.history?.[site?.id ?? '']?.uptime ?? 100) < 70);
 });

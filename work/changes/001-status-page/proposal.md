@@ -32,18 +32,19 @@ this site (`/status/`) and reads its results from the `status-data` branch, so n
 
 ## What is checked
 
-| Project   | Check                                               | Every  |
-| --------- | --------------------------------------------------- | ------ |
-| Portfolio | Home page (EN, ES) loads with its expected text     | 5 min  |
-| Portfolio | AI chat gives a real answer                         | 60 min |
-| Portfolio | Contact form API answers, no email sent             | 5 min  |
-| Portfolio | Contact form's email key is accepted, no email sent | 60 min |
-| Portfolio | A test email is delivered (Resend's test inbox)     | 6 h    |
-| Portfolio | GitHub streak API answers with a card               | 5 min  |
-| agent-kit | Docs home page loads with its expected text         | 5 min  |
-| T3Super   | Website and game load with their expected text      | 5 min  |
-| T3Super   | Online play and database answer                     | 15 min |
-| Providers | GitHub, Vercel, Cloudflare, Groq, Resend, Supabase  | 15 min |
+| Project   | Check                                                   | Every  |
+| --------- | ------------------------------------------------------- | ------ |
+| Portfolio | Home page (EN, ES) loads with its expected text         | 5 min  |
+| Portfolio | AI chat gives a real answer                             | 60 min |
+| Portfolio | Contact form API answers, no email sent                 | 5 min  |
+| Portfolio | Contact form's email key is accepted, no email sent     | 60 min |
+| Portfolio | A test email is delivered (Resend's test inbox)         | 6 h    |
+| Portfolio | GitHub streak API answers with a card                   | 5 min  |
+| agent-kit | npm package and Claude Code plugin can be installed     | 60 min |
+| agent-kit | Docs home page loads with its expected text             | 5 min  |
+| T3Super   | Website and game load with their expected text          | 5 min  |
+| T3Super   | Online play and database answer                         | 15 min |
+| Providers | GitHub, npm, Vercel, Cloudflare, Groq, Resend, Supabase | 15 min |
 
 The backup runs the same checks on each of its runs, except the chat (every 6 hours), the form's
 email key (every hour) and the test email (every 6 hours).
@@ -59,6 +60,7 @@ email key (every hour) and the test email (every 6 hours).
 - [x] A1 The code lives in this repository, in `status/`, not in a separate one. → decided 2026-12-27
 - [x] A2 Version 1 covers the portfolio, agent-kit and T3Super. → confirmed 2026-12-27
 - [x] A3 A provider that reports an outage sends an alert; degraded service is only shown on the page and named in related alerts. → changed 2026-12-28 (before: no alert for any provider incident)
+- [x] A6 The page shows one "Website" and one "Contact form" line; alerts name the part that failed. → decided 2026-12-28
 - [x] A5 Email delivery and T3Super's Supabase are checked directly, not only through their pages. → decided 2026-12-28
 - [x] A4 While something stays down, one reminder is sent every 24 hours. → confirmed 2026-12-27
 

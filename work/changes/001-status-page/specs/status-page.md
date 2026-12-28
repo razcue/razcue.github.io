@@ -28,6 +28,12 @@ The status page shall show an overall state, the state of each project's service
 - When a visitor opens the page
 - Then each project lists only the providers it uses, and Vercel is shown as degraded under Portfolio
 
+#### status-page.R1.S4 — Parts of one service @interface
+
+- Given the Spanish website is down and the English one is up
+- When a visitor opens the page
+- Then a single "Website" line is shown as down, and the alert says that the Spanish part failed
+
 ### status-page.R2 — History
 
 The primary status page shall show each service's daily state and uptime for the last 90 days.
