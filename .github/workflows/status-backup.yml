@@ -1,0 +1,76 @@
+name: Status backup monitor
+
+# The second monitor behind the status page (status/README.md). It shares
+# nothing with the primary one on Cloudflare, and each watches the other.
+on:
+  schedule:
+    # Away from the start of the hour, when GitHub delays or drops runs
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+# Only to overwrite the status-data branch, which holds nothing but the results
+permissions:
+  contents: write
+
+concurrency:
+  group: 'status-backup'
+  cancel-in-progress: false
+
+env:
+  MEMORY_FILE: ${{ github.workspace }}/status-run/memory.json
+  RESULTS_FILE: ${{ github.workspace }}/status-run/public/status.json
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Restore the last run's memory
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.MEMORY_FILE }}
+          key: status-memory-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: status-memory-
+
+      # Plain Node, no dependencies to install
+      - name: Check everything
+        run: node status/src/backup.ts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+
+      # Also when no alert could be sent: the page must still be updated
+      - name: Save this run's memory
+        if: ${{ !cancelled() && hashFiles('status-run/memory.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.MEMORY_FILE }}
+          key: status-memory-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # One commit, always replaced, so the branch never grows
+      - name: Publish the results
+        if: ${{ !cancelled() && hashFiles('status-run/public/status.json') != '' }}
+        working-directory: status-run/public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --initial-branch=status-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add status.json
+          git commit --quiet --message 'Status results'
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
+            push --quiet --force "https://github.com/$GITHUB_REPOSITORY.git" status-data:status-data

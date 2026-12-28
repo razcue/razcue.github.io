@@ -19,3 +19,8 @@ summary: Site on GitHub Pages, api/ on Vercel, both deployed by a push to master
   502 and the homepage hides the card.
 - Analytics: Umami Cloud, on only when the `PUBLIC_UMAMI_WEBSITE_ID` repository variable is set. Events are
   resume-download, project-click, chat-message (never the text) and contact-sent.
+- Status monitors (`status/README.md`): the primary is a Cloudflare Worker with a D1 database, the backup a
+  GitHub Actions schedule that overwrites the `status-data` branch every 30 minutes. That branch holds only
+  results: never merge it or build from it.
+- A Worker can't fetch another Worker of the same account (error 1042) without the
+  `global_fetch_strictly_public` flag, and the flag has no effect locally.

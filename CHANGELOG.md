@@ -6,6 +6,19 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.4.0] - 2026-12-28
+
+### Added
+
+- Public [status page](https://status.razcue-dev.workers.dev) for the portfolio,
+  agent-kit and T3Super: current state, 90 days of history and, for each
+  project, the state of the providers it uses. A Cloudflare Worker runs the checks every 5 minutes.
+- Backup status page at `/status/`, fed by a second monitor that runs on GitHub
+  Actions every 30 minutes. Each monitor watches the other, and both send alerts
+  by email and Telegram, also when a provider reports an outage.
+- Direct checks of email delivery and of T3Super's game, online play and database.
+- `GET /api/contact` tells the status page whether the form can send email.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added
@@ -129,6 +142,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.4.0]: https://github.com/razcue/razcue.github.io/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/razcue/razcue.github.io/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/razcue/razcue.github.io/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/razcue/razcue.github.io/compare/v1.1.0...v1.2.0

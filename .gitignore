@@ -27,6 +27,10 @@ job-ai/.env
 # jetbrains setting folder
 .idea/
 .vercel
+
+# wrangler's local database and secrets
+.wrangler/
+.dev.vars
 public/resume.html
 
 # agent configs (contains API keys)

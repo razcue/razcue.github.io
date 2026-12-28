@@ -9,7 +9,8 @@ Project-specific configuration and guidelines for AI agent interactions.
 - **Type:** Personal portfolio website
 - **Framework:** Astro + Preact (React-compatible API via `preact/compat`) + TypeScript
 - **Styling:** UnoCSS (Tailwind-compatible utilities, preset-wind4)
-- **Deployment:** GitHub Pages + Vercel (serverless)
+- **Deployment:** GitHub Pages + Vercel (serverless) + Cloudflare Worker (status monitor)
+- **Status monitors:** `status/`, with its own package and tests (`cd status && npm test`); see `status/README.md`
 
 ---
 

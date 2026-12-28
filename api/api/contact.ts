@@ -3,6 +3,29 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// An empty request sends nothing: Resend rejects a bad key before it looks at
+// the missing recipient
+async function emailState(): Promise<'working' | 'failing' | 'unknown'> {
+  try {
+    const reply = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      },
+      body: '{}',
+      signal: AbortSignal.timeout(8000),
+    });
+    const { name } = (await reply.json()) as { name?: string };
+    if (reply.status === 422 || name === 'missing_required_field') {
+      return 'working';
+    }
+    return name === 'rate_limit_exceeded' ? 'unknown' : 'failing';
+  } catch {
+    return 'failing';
+  }
+}
+
 export default async function handler(
   request: VercelRequest,
   response: VercelResponse
@@ -38,6 +61,12 @@ export default async function handler(
   // Handle OPTIONS preflight request
   if (request.method === 'OPTIONS') {
     return response.status(200).end();
+  }
+
+  // For the status page: does Resend still accept this form's key?
+  if (request.method === 'GET') {
+    response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60');
+    return response.status(200).json({ email: await emailState() });
   }
 
   // Only allow POST

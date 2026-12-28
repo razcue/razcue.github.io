@@ -49,6 +49,11 @@ Set in Vercel dashboard:
 
 ## API Endpoints
 
+### GET /api/contact
+
+Tells the status page whether Resend accepts the form's key: `{ "email": "working" | "failing" | "unknown" }`.
+It sends no email.
+
 ### POST /api/contact
 
 Send a contact form message.

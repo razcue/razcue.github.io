@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "status",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Without it, checking T3Super (a Worker on the same account) fails with error 1042
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "status",
+      // Set by `npx wrangler d1 create status` (see README.md). Not a secret.
+      "database_id": "f32aa569-6645-4706-b4db-214a7cb766e8",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

@@ -1,0 +1,61 @@
+# Status
+
+Two independent monitors behind the public status page. Spec and plan:
+[`work/changes/001-status-page/`](../work/changes/001-status-page/proposal.md).
+
+|           | Primary                               | Backup                                    |
+| --------- | ------------------------------------- | ----------------------------------------- |
+| Runs on   | Cloudflare Worker, every 5 minutes    | GitHub Actions, minutes 7 and 37          |
+| Entry     | `src/worker.ts`                       | `src/backup.ts`                           |
+| Page      | https://status.razcue-dev.workers.dev | https://razcue.github.io/status/          |
+| Remembers | D1 database `status`                  | Actions cache                             |
+| Publishes | `/status.json`                        | `status.json` on the `status-data` branch |
+
+Both use the same checks (`src/core/services.ts`), rules (`src/core/rules.ts`) and messages, and each
+sends to email and Telegram by itself.
+
+## Commands
+
+```bash
+npm install
+npm run type-check && npm test
+npx wrangler d1 migrations apply status --local   # once, before the next one
+npm run dev                                       # then open /__scheduled to run the checks
+```
+
+`RESEND_API_KEY=… npm run check:email` tries a Resend key: it sends one email to Resend's test inbox.
+
+The local run checks the live services, including one real question to the AI chat.
+
+## Watch something new
+
+Add it to `src/core/services.ts` with a check from `src/core/checks.ts`. The list is public: client
+projects don't belong here. Both monitors pick it up on their next deploy or run.
+
+A check that isn't due on every run (`every` above 0) takes turns with the others, to stay within the
+Worker's 10 ms of CPU.
+
+| Checked directly   | How                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| Contact form email | `GET /api/contact` asks Resend whether the form's own key is accepted; sends nothing |
+| Email delivery     | One email to Resend's test inbox every 6 hours, from each monitor (8 a day)          |
+| T3Super database   | The refusal to read a closed table comes from Postgres, so it proves that it works   |
+| Online play        | The `match` function refuses a call without a session, before doing anything         |
+
+With a Resend key that may only send, delivery counts as passed when Resend accepts the email. A key with
+full access also confirms that it was delivered.
+
+## First setup
+
+Do this **before** the first push. The backup starts by itself once its workflow is on `master`.
+
+1. **Database.** Run `npx wrangler login` and `npx wrangler d1 create status`, then put the new
+   `database_id` in `wrangler.jsonc` (it isn't a secret).
+2. **First deploy.** `npx wrangler d1 migrations apply status --remote`, then `npm run deploy`.
+3. **Worker secrets.** `npx wrangler secret put <NAME>` for `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`,
+   `RESEND_API_KEY` and `ALERT_EMAIL`.
+4. **GitHub secrets.** `gh secret set <NAME>` for the same four, plus `CLOUDFLARE_ACCOUNT_ID` and
+   `CLOUDFLARE_API_TOKEN` (permissions: Workers Scripts edit, D1 edit).
+
+`ALERT_EMAIL` must be the address of the Resend account: without a domain of your own, Resend delivers
+nowhere else.

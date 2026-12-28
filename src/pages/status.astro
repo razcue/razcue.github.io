@@ -1,0 +1,76 @@
+---
+// Backup status page. The results come from the backup monitor, which publishes
+// them to the status-data branch, so this page works without Cloudflare and new
+// results need no deploy. English only: see work/changes/001-status-page.
+import {
+  BACKUP_RESULTS_URL,
+  BACKUP_URL,
+  PRIMARY_URL,
+} from '../../status/src/core/config.ts';
+import { styles } from '../../status/src/core/view.ts';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status (backup) - Rayko Azcue Pérez</title>
+    <meta
+      name="description"
+      content="Backup status page of Rayko Azcue Pérez's projects, from a second, independent monitor."
+    />
+    <link rel="canonical" href={BACKUP_URL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preconnect"
+      href="https://raw.githubusercontent.com"
+      crossorigin
+    />
+    <style is:inline set:html={styles}></style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Status of Rayko Azcue Pérez's projects (backup)</h1>
+      <div id="results" role="status" data-url={BACKUP_RESULTS_URL}>
+        <p class="overall quiet">Loading the latest results…</p>
+      </div>
+      <noscript>
+        <p>
+          This page needs JavaScript. The main status page works without it.
+        </p>
+      </noscript>
+      <footer>
+        <p>
+          Checked about every 30 minutes by a second monitor that runs apart
+          from the main one. For live results and 90 days of history, <a
+            href={PRIMARY_URL}>see the main status page</a
+          >.
+        </p>
+        <p><a href="/">razcue.github.io</a></p>
+      </footer>
+    </main>
+    <script>
+      import { renderStatus } from '../../status/src/core/view.ts';
+      import type { PublicResults } from '../../status/src/core/types.ts';
+
+      const target = document.getElementById('results');
+
+      async function show(element: HTMLElement) {
+        try {
+          const response = await fetch(element.dataset.url ?? '');
+          if (!response.ok) throw new Error(String(response.status));
+          const results = (await response.json()) as PublicResults;
+          // renderStatus escapes every name it prints
+          element.innerHTML = renderStatus(results, Date.now());
+        } catch {
+          element.innerHTML =
+            '<p class="overall warn">The results could not be loaded</p>' +
+            '<p class="checked">Reload to try again, or open the main status page below.</p>';
+        }
+      }
+
+      if (target) show(target);
+    </script>
+  </body>
+</html>

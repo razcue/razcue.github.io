@@ -4,7 +4,13 @@ import tsparser from '@typescript-eslint/parser';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', '.astro/**', '.vercel/**'],
+    ignores: [
+      'dist/**',
+      '**/node_modules/**',
+      '.astro/**',
+      '.vercel/**',
+      '**/.wrangler/**',
+    ],
   },
   js.configs.recommended,
   {
