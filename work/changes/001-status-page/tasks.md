@@ -51,7 +51,11 @@
   - evidence: 2026-12-28, two rounds on both monitors: Rayko received every "down" and "up again" by email and Telegram
 - [x] T21 (status-checks.R12.S3) Split the main monitor's checks between two runs
   - evidence: `npm test`; CPU time in production is part of T16
-- [ ] T16 Check the CPU time in production (first runs of the first version: 15, 9 and 11 ms; 1.5.0: 7 to 10 ms); update the docs and `hosting` knowledge
+- [x] T22 (status-checks.R12.S3) Share the checks of every 5 minutes between two runs
+  - evidence: `npm test`; CPU time in production is part of T16
+- [x] T23 (status-alerts.R5) Start the backup from cron-job.org, because GitHub skips most of its schedule
+  - evidence: 2026-12-29, started at 11:00:06 UTC by the timer and finished without errors; docs and `hosting` updated
+- [ ] T16 Check the CPU time in production (1.4.0: 6 to 15 ms; 1.5.0: 7 to 10 ms; 1.5.1: 7 to 12 ms every 5 minutes, 5 to 8 ms for turns)
 
 ## Verification
 

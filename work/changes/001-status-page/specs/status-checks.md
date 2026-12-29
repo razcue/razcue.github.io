@@ -222,11 +222,11 @@ While nothing has failed, the primary monitor shall run at most 4 of the checks 
 - When the primary monitor runs
 - Then the history is not rebuilt until an hour has passed or a service goes down or recovers
 
-#### status-checks.R12.S3 — Two halves @interface
+#### status-checks.R12.S3 — Three runs @interface
 
 - Given the free plan limits the CPU time of each run
 - When 5 minutes pass
-- Then one run does the checks of every 5 minutes, and another, 2 minutes later, does those that take turns
+- Then two runs share the checks of every 5 minutes, and a third one does those that take turns
 
 ### status-checks.R13 — npm package
 

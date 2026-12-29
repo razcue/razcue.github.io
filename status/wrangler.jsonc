@@ -8,8 +8,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "triggers": {
-    // The second one must match TURNS_CRON in src/core/config.ts
-    "crons": ["*/5 * * * *", "2-59/5 * * * *"],
+    // The same as SCHEDULES in src/core/config.ts
+    "crons": ["*/5 * * * *", "2-59/5 * * * *", "4-59/5 * * * *"],
   },
   "observability": {
     "enabled": true,

@@ -66,7 +66,7 @@ email key (every hour) and the test email (every 6 hours).
 
 ## Limits checked on 2026-12-27 (official docs)
 
-- Cloudflare Workers Free: 5 cron triggers per account (this uses 2), 50 external requests and 10 ms of
+- Cloudflare Workers Free: 5 cron triggers per account (this uses 3), 50 external requests and 10 ms of
   CPU per run. D1 Free: 100,000 rows written per day (this writes about 4,000).
 - GitHub Actions: schedules can be delayed or dropped at busy times, and stop in a public repository after
   60 days without activity. The primary's 2-hour rule catches both.

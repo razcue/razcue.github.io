@@ -1,5 +1,7 @@
 // Addresses and limits shared by both monitors. Public values only: secrets
 // come from each platform's secret storage.
+import type { Share } from './types.ts';
+
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
@@ -15,9 +17,14 @@ export const BACKUP_STALE_MS = 2 * HOUR;
 // Minutes between checks; 0 means on every run
 export const PROVIDER_EVERY = { primary: 15, backup: 0 };
 export const PEER_EVERY = { primary: 15, backup: 0 };
-// The second of the Worker's two schedules (wrangler.jsonc). The CPU limit is
-// per run, so the checks that take turns and the rest never share one.
-export const TURNS_CRON = '2-59/5 * * * *';
+// The Worker's schedules (wrangler.jsonc). The CPU limit is per run, so the
+// checks of every 5 minutes are shared by two runs, and those that take turns
+// have their own.
+export const SCHEDULES: Record<string, Share> = {
+  '*/5 * * * *': 'first',
+  '2-59/5 * * * *': 'turns',
+  '4-59/5 * * * *': 'second',
+};
 // The free plan gives the Worker 10 ms of CPU per run, and each request costs
 // some: checks that aren't due on every run take turns, the oldest first
 export const TURNS_PER_RUN = 4;

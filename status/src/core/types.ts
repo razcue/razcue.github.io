@@ -1,3 +1,7 @@
+// What one run of the primary checks: a part of the services of every run, or
+// those that take turns, the providers and the other monitor
+export type Share = 'first' | 'second' | 'turns';
+
 export type MonitorKind = 'primary' | 'backup';
 
 export type CheckResult =

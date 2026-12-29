@@ -25,6 +25,7 @@ import type {
   Service,
   ServiceEvent,
   ServiceState,
+  Share,
 } from './types.ts';
 
 // Cloudflare allows 6 open connections per run; waiting ones would time out
@@ -43,9 +44,8 @@ export interface RunOptions {
   // Only the backup confirms a failure in the same run
   sleep?: (ms: number) => Promise<void>;
   timeoutMs?: number;
-  // One half of the checks: those of every run, or those that take turns and
-  // the other monitor. Everything if it's missing.
-  half?: 'steady' | 'turns';
+  // Everything if it's missing
+  share?: Share;
   wait?: (ms: number) => Promise<void>;
 }
 
@@ -81,7 +81,7 @@ async function mapInPool<T, R>(
 }
 
 export async function runMonitor(options: RunOptions): Promise<RunReport> {
-  const { kind, services, providers, now, sleep, half } = options;
+  const { kind, services, providers, now, sleep, share } = options;
   const context: CheckContext = {
     fetch: options.fetch,
     timeoutMs: options.timeoutMs,
@@ -153,7 +153,7 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
 
   const providerStates = (memory.providerStates ??= {});
   const waiting = (
-    half === 'steady'
+    share === 'first' || share === 'second'
       ? []
       : [
           ...services
@@ -178,11 +178,17 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
     .slice(0, kind === 'primary' ? TURNS_PER_RUN : undefined);
   const chosen = new Set([...urgent, ...turns].map(({ id }) => id));
 
-  await checkServices(
-    services.filter(({ id, every }) =>
-      every[kind] === 0 ? half !== 'turns' : chosen.has(id)
-    )
-  );
+  // Alternating shares the services of every run evenly
+  const steady = services
+    .filter(({ every }) => every[kind] === 0)
+    .filter(
+      (_, index) =>
+        share === undefined || share === (index % 2 === 0 ? 'first' : 'second')
+    );
+  await checkServices([
+    ...steady,
+    ...services.filter(({ id }) => chosen.has(id)),
+  ]);
 
   // 2. The other monitor
   const peerTarget = {
@@ -206,7 +212,10 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
       kind === 'primary' ? 1 : undefined
     );
   };
-  if (half !== 'steady' && isDue(memory.peer, PEER_EVERY[kind]))
+  if (
+    (share === undefined || share === 'turns') &&
+    isDue(memory.peer, PEER_EVERY[kind])
+  )
     await watchPeer();
 
   // 3. The backup runs too seldom to wait for its next run to confirm

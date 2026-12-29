@@ -5,7 +5,7 @@ Two independent monitors behind the public status page. Spec and plan:
 
 |           | Primary                               | Backup                                    |
 | --------- | ------------------------------------- | ----------------------------------------- |
-| Runs on   | Cloudflare Worker, every 5 minutes    | GitHub Actions, minutes 7 and 37          |
+| Runs on   | Cloudflare Worker, every 5 minutes    | GitHub Actions, about every 30 minutes    |
 | Entry     | `src/worker.ts`                       | `src/backup.ts`                           |
 | Page      | https://status.razcue-dev.workers.dev | https://razcue.github.io/status/          |
 | Remembers | D1 database `status`                  | Actions cache                             |
@@ -36,8 +36,8 @@ Services of a project with the same `name` share one line on the page; give each
 mention.
 
 A check that isn't due on every run (`every` above 0) takes turns with the others, to stay within the
-Worker's 10 ms of CPU. For the same reason the Worker has two schedules: one for the checks of every 5 minutes
-and another, 2 minutes later, for those that take turns.
+Worker's 10 ms of CPU. For the same reason the Worker has three schedules (`SCHEDULES` in
+`src/core/config.ts`): two share the checks of every 5 minutes, and one does those that take turns.
 
 | Checked directly   | How                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------ |
@@ -62,6 +62,17 @@ Do this **before** the first push. The backup starts by itself once its workflow
    `RESEND_API_KEY` and `ALERT_EMAIL`.
 4. **GitHub secrets.** `gh secret set <NAME>` for the same four, plus `CLOUDFLARE_ACCOUNT_ID` and
    `CLOUDFLARE_API_TOKEN` (permissions: Workers Scripts edit, D1 edit).
+
+5. **Backup timer.** GitHub skips most scheduled runs, so [cron-job.org](https://cron-job.org) starts the
+   backup every 30 minutes, with this request:
+
+   - `POST https://api.github.com/repos/razcue/razcue.github.io/actions/workflows/status-backup.yml/dispatches`
+   - Body: `{"ref":"master"}`
+   - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` and
+     `Content-Type: application/json`
+
+   The token is a fine-grained one for this repository only, with Actions set to read and write. When it
+   expires, the primary reports that the backup stopped: create a new one and replace it in cron-job.org.
 
 `ALERT_EMAIL` must be the address of the Resend account: without a domain of your own, Resend delivers
 nowhere else.

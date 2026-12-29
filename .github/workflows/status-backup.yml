@@ -4,7 +4,8 @@ name: Status backup monitor
 # nothing with the primary one on Cloudflare, and each watches the other.
 on:
   schedule:
-    # Away from the start of the hour, when GitHub delays or drops runs
+    # A spare: GitHub skips most of these runs, so cron-job.org starts this
+    # workflow at minutes 0 and 30 (status/README.md)
     - cron: '7,37 * * * *'
   workflow_dispatch:
 

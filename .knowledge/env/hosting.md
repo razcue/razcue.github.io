@@ -20,7 +20,10 @@ summary: Site on GitHub Pages, api/ on Vercel, both deployed by a push to master
 - Analytics: Umami Cloud, on only when the `PUBLIC_UMAMI_WEBSITE_ID` repository variable is set. Events are
   resume-download, project-click, chat-message (never the text) and contact-sent.
 - Status monitors (`status/README.md`): the primary is a Cloudflare Worker with a D1 database, the backup a
-  GitHub Actions schedule that overwrites the `status-data` branch every 30 minutes. That branch holds only
+  GitHub Actions workflow that overwrites the `status-data` branch every 30 minutes. That branch holds only
   results: never merge it or build from it.
+- cron-job.org starts the backup, because GitHub skips most scheduled runs (2 in 15 hours on 2026-12-29). It
+  uses a fine-grained token that expires: a "Backup monitor" alert usually means that it has to be renewed.
+- Workers Free allows 10 ms of CPU per run and 5 schedules per account; the status monitor uses 3 of them.
 - A Worker can't fetch another Worker of the same account (error 1042) without the
   `global_fetch_strictly_public` flag, and the flag has no effect locally.

@@ -12,7 +12,7 @@ import {
   signedInFunction,
   supabaseDatabase,
 } from '../src/core/checks.ts';
-import { TURNS_CRON, TURNS_PER_RUN } from '../src/core/config.ts';
+import { SCHEDULES, TURNS_PER_RUN } from '../src/core/config.ts';
 import { providers, services } from '../src/core/services.ts';
 import { down, HOUR, MINUTE, START, statusOf, URLS, World } from './helpers.ts';
 import { testDatabase } from './helpers.ts';
@@ -404,39 +404,49 @@ for (const [name, url, broken] of [
   });
 }
 
-it('status-checks.R12.S3 the two halves never share a run and cover everything', async () => {
+it('status-checks.R12.S3 the three runs share nothing and cover everything', async () => {
   const world = new World();
-  const steady = await world.run({ half: 'steady' });
-  const steadyUrls = new Set(world.requests.map(({ url }) => url));
-  const turns = await world.runAfter(2 * MINUTE, { half: 'turns' });
-  const ids = (report: typeof steady) => report.samples.map((s) => s.service);
+  const first = await world.run({ share: 'first' });
+  const turns = await world.runAfter(2 * MINUTE, { share: 'turns' });
+  for (const { url } of providers) assert.equal(world.calls(url).length, 1);
+  const second = await world.runAfter(2 * MINUTE, { share: 'second' });
+  const ids = (report: typeof first) => report.samples.map((s) => s.service);
   assert.deepEqual(
-    [...ids(steady), ...ids(turns)].sort(),
+    [...ids(first), ...ids(turns), ...ids(second)].sort(),
     services.map(({ id }) => id).sort()
   );
-  for (const { url } of providers) {
-    assert.ok(!steadyUrls.has(url));
-    assert.equal(world.calls(url).length, 1);
-  }
-  assert.ok(turns.results.services.every(({ status }) => status === 'up'));
+  assert.ok(Math.abs(ids(first).length - ids(second).length) <= 1);
+  assert.ok(second.results.services.every(({ status }) => status === 'up'));
   assert.equal(world.memory.peer?.status, 'up');
 });
 
-it('status-checks.R12.S3 a failure in one half is confirmed by its next run', async () => {
+it('status-checks.R12.S3 only the run with turns reads providers and the backup', async () => {
+  for (const share of ['first', 'second'] as const) {
+    const world = new World();
+    const report = await world.run({ share });
+    assert.equal(world.requests.length, report.samples.length);
+  }
+});
+
+it('status-checks.R12.S3 a failure is confirmed by the next run of its share', async () => {
   const world = new World();
   await world.run();
   world.on(URLS.docs, down);
-  await world.runAfter(5 * MINUTE, { half: 'steady' });
-  const between = await world.runAfter(2 * MINUTE, { half: 'turns' });
-  assert.equal(statusOf(between, 'agent-kit-docs'), 'up');
-  const report = await world.runAfter(3 * MINUTE, { half: 'steady' });
-  assert.equal(statusOf(report, 'agent-kit-docs'), 'down');
+  const first = await world.runAfter(5 * MINUTE, { share: 'first' });
+  const turns = await world.runAfter(2 * MINUTE, { share: 'turns' });
+  const second = await world.runAfter(2 * MINUTE, { share: 'second' });
+  for (const report of [first, turns, second])
+    assert.equal(statusOf(report, 'agent-kit-docs'), 'up');
+  await world.runAfter(MINUTE, { share: 'first' });
+  await world.runAfter(4 * MINUTE, { share: 'second' });
+  assert.equal(world.memory.services['agent-kit-docs']?.status, 'down');
 });
 
-it('the Worker has the schedule that the second half expects', () => {
+it('the Worker has exactly the schedules that the shares expect', () => {
   const config = readFileSync(
     new URL('../wrangler.jsonc', import.meta.url),
     'utf8'
   );
-  assert.ok(config.includes(`"${TURNS_CRON}"`));
+  const crons = /"crons": (\[[^\]]*\])/.exec(config)?.[1] ?? '[]';
+  assert.deepEqual(JSON.parse(crons).sort(), Object.keys(SCHEDULES).sort());
 });

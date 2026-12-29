@@ -29,8 +29,13 @@
   and day. A page view reads a single row.
 - **Lighter runs.** Checks that aren't due on every run take turns (4 per run) and the history has its own row,
   rebuilt hourly, because the first version used 9 to 15 ms of CPU of the 10 allowed.
-- **Two schedules.** 1.5.0 still used 7 to 10 ms in regular checks and 14 to 16 ms right after a deploy. The
-  limit is per run, so the checks are split between two cron triggers, 2 minutes apart.
+- **Split runs.** 1.5.0 still used 7 to 10 ms in regular checks and 14 to 16 ms right after a deploy. The
+  limit is per run, so the checks are split between cron triggers.
+- **Three schedules.** With two (1.5.1), the checks of every 5 minutes still used 7 to 12 ms, over the limit
+  in half of the runs. They are now shared by two runs, and those that take turns keep a third one.
+- **An outside timer starts the backup.** GitHub started its schedule twice in 15 hours instead of every 30
+  minutes, so cron-job.org starts the workflow at minutes 0 and 30. GitHub's schedule stays as a spare. The
+  primary doesn't start it: if it stopped, the backup would stop too.
 - **Migrations** follow [[idempotent-migrations]] and [[never-edit-committed-migrations]].
 
 ## Secrets
@@ -55,7 +60,8 @@ that address.
   the first deploy.
 - **A broken site release also breaks the backup page**, since both are the same deploy. The primary page
   and both monitors are not affected.
-- **GitHub delays or drops scheduled runs.** The primary only alerts after 2 hours.
+- **GitHub delays or drops scheduled runs.** cron-job.org starts the backup, and the primary alerts after 2
+  hours without results. The token it uses can only start, cancel or disable this repository's workflows.
 - **The backup needs write access to the repository** to publish results. Only that workflow gets it, and it
   only pushes to `status-data`.
 - **Results can look up to 5 minutes older on the backup page**, because GitHub caches raw files.
