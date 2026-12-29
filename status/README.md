@@ -36,7 +36,8 @@ Services of a project with the same `name` share one line on the page; give each
 mention.
 
 A check that isn't due on every run (`every` above 0) takes turns with the others, to stay within the
-Worker's 10 ms of CPU.
+Worker's 10 ms of CPU. For the same reason the Worker has two schedules: one for the checks of every 5 minutes
+and another, 2 minutes later, for those that take turns.
 
 | Checked directly   | How                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------ |

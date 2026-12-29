@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { it } from 'node:test';
 import {
   contactForm,
@@ -11,7 +12,7 @@ import {
   signedInFunction,
   supabaseDatabase,
 } from '../src/core/checks.ts';
-import { TURNS_PER_RUN } from '../src/core/config.ts';
+import { TURNS_CRON, TURNS_PER_RUN } from '../src/core/config.ts';
 import { providers, services } from '../src/core/services.ts';
 import { down, HOUR, MINUTE, START, statusOf, URLS, World } from './helpers.ts';
 import { testDatabase } from './helpers.ts';
@@ -402,3 +403,40 @@ for (const [name, url, broken] of [
     assert.equal((await check(world.context())).outcome, 'failed');
   });
 }
+
+it('status-checks.R12.S3 the two halves never share a run and cover everything', async () => {
+  const world = new World();
+  const steady = await world.run({ half: 'steady' });
+  const steadyUrls = new Set(world.requests.map(({ url }) => url));
+  const turns = await world.runAfter(2 * MINUTE, { half: 'turns' });
+  const ids = (report: typeof steady) => report.samples.map((s) => s.service);
+  assert.deepEqual(
+    [...ids(steady), ...ids(turns)].sort(),
+    services.map(({ id }) => id).sort()
+  );
+  for (const { url } of providers) {
+    assert.ok(!steadyUrls.has(url));
+    assert.equal(world.calls(url).length, 1);
+  }
+  assert.ok(turns.results.services.every(({ status }) => status === 'up'));
+  assert.equal(world.memory.peer?.status, 'up');
+});
+
+it('status-checks.R12.S3 a failure in one half is confirmed by its next run', async () => {
+  const world = new World();
+  await world.run();
+  world.on(URLS.docs, down);
+  await world.runAfter(5 * MINUTE, { half: 'steady' });
+  const between = await world.runAfter(2 * MINUTE, { half: 'turns' });
+  assert.equal(statusOf(between, 'agent-kit-docs'), 'up');
+  const report = await world.runAfter(3 * MINUTE, { half: 'steady' });
+  assert.equal(statusOf(report, 'agent-kit-docs'), 'down');
+});
+
+it('the Worker has the schedule that the second half expects', () => {
+  const config = readFileSync(
+    new URL('../wrangler.jsonc', import.meta.url),
+    'utf8'
+  );
+  assert.ok(config.includes(`"${TURNS_CRON}"`));
+});

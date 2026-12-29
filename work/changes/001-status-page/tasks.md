@@ -45,9 +45,13 @@
   - evidence: commit b2bae24; the 4 deploys passed; the main page shows the 12 services up
 - [x] T20 (status-page.R1.S4; status-checks.R13, R14) One line per service on the page; check the npm package and the plugin
   - evidence: `npm test`; both new checks passed against npm and GitHub
-- [ ] T14 (status-alerts.R9.S1) Search both pages, both results files and the run logs for secrets
-- [ ] T15 Force a failure and a recovery on a test address, on both monitors and both channels
-- [ ] T16 Check the CPU time in production (first runs of the first version: 15, 9 and 11 ms); update the docs and `hosting` knowledge
+- [x] T14 (status-alerts.R9.S1) Search both pages, both results files and the run logs for secrets
+  - evidence: no secret in both live pages, both results files, the deploy logs or the backup logs
+- [x] T15 Force a failure and a recovery on a test address, on both monitors and both channels
+  - evidence: 2026-12-28, two rounds on both monitors: Rayko received every "down" and "up again" by email and Telegram
+- [x] T21 (status-checks.R12.S3) Split the main monitor's checks between two runs
+  - evidence: `npm test`; CPU time in production is part of T16
+- [ ] T16 Check the CPU time in production (first runs of the first version: 15, 9 and 11 ms; 1.5.0: 7 to 10 ms); update the docs and `hosting` knowledge
 
 ## Verification
 

@@ -29,6 +29,8 @@
   and day. A page view reads a single row.
 - **Lighter runs.** Checks that aren't due on every run take turns (4 per run) and the history has its own row,
   rebuilt hourly, because the first version used 9 to 15 ms of CPU of the 10 allowed.
+- **Two schedules.** 1.5.0 still used 7 to 10 ms in regular checks and 14 to 16 ms right after a deploy. The
+  limit is per run, so the checks are split between two cron triggers, 2 minutes apart.
 - **Migrations** follow [[idempotent-migrations]] and [[never-edit-committed-migrations]].
 
 ## Secrets

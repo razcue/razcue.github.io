@@ -43,6 +43,9 @@ export interface RunOptions {
   // Only the backup confirms a failure in the same run
   sleep?: (ms: number) => Promise<void>;
   timeoutMs?: number;
+  // One half of the checks: those of every run, or those that take turns and
+  // the other monitor. Everything if it's missing.
+  half?: 'steady' | 'turns';
   wait?: (ms: number) => Promise<void>;
 }
 
@@ -78,7 +81,7 @@ async function mapInPool<T, R>(
 }
 
 export async function runMonitor(options: RunOptions): Promise<RunReport> {
-  const { kind, services, providers, now, sleep } = options;
+  const { kind, services, providers, now, sleep, half } = options;
   const context: CheckContext = {
     fetch: options.fetch,
     timeoutMs: options.timeoutMs,
@@ -149,20 +152,24 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
     startedAt - state.checkedAt >= minutes * 60_000 - DUE_TOLERANCE_MS;
 
   const providerStates = (memory.providerStates ??= {});
-  const waiting = [
-    ...services
-      .filter(({ every }) => every[kind] > 0)
-      .map(({ id, every }) => ({
-        id,
-        state: memory.services[id],
-        every: every[kind],
-      })),
-    ...providers.map(({ id }) => ({
-      id,
-      state: providerStates[id],
-      every: PROVIDER_EVERY[kind],
-    })),
-  ].filter(({ state, every }) => isDue(state, every));
+  const waiting = (
+    half === 'steady'
+      ? []
+      : [
+          ...services
+            .filter(({ every }) => every[kind] > 0)
+            .map(({ id, every }) => ({
+              id,
+              state: memory.services[id],
+              every: every[kind],
+            })),
+          ...providers.map(({ id }) => ({
+            id,
+            state: providerStates[id],
+            every: PROVIDER_EVERY[kind],
+          })),
+        ]
+  ).filter(({ state, every }) => isDue(state, every));
   // New ones and failures to confirm never wait for a turn
   const urgent = waiting.filter(({ state }) => isDue(state, Infinity));
   const turns = waiting
@@ -172,7 +179,9 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
   const chosen = new Set([...urgent, ...turns].map(({ id }) => id));
 
   await checkServices(
-    services.filter(({ id, every }) => every[kind] === 0 || chosen.has(id))
+    services.filter(({ id, every }) =>
+      every[kind] === 0 ? half !== 'turns' : chosen.has(id)
+    )
   );
 
   // 2. The other monitor
@@ -197,7 +206,8 @@ export async function runMonitor(options: RunOptions): Promise<RunReport> {
       kind === 'primary' ? 1 : undefined
     );
   };
-  if (isDue(memory.peer, PEER_EVERY[kind])) await watchPeer();
+  if (half !== 'steady' && isDue(memory.peer, PEER_EVERY[kind]))
+    await watchPeer();
 
   // 3. The backup runs too seldom to wait for its next run to confirm
   if (sleep) {

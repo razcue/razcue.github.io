@@ -6,6 +6,13 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.5.1] - 2026-12-28
+
+### Changed
+
+- The main status monitor splits its checks between two runs, 2 minutes apart, to
+  stay within the free plan's CPU limit. Every check keeps its frequency.
+
 ## [1.5.0] - 2026-12-28
 
 ### Added
@@ -154,6 +161,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.5.1]: https://github.com/razcue/razcue.github.io/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/razcue/razcue.github.io/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/razcue/razcue.github.io/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/razcue/razcue.github.io/compare/v1.2.1...v1.3.0

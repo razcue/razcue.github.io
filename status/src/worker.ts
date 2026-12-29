@@ -1,4 +1,5 @@
 import type { Secrets } from './channels/channels.ts';
+import { TURNS_CRON } from './core/config.ts';
 import { runMonitor } from './core/monitor.ts';
 import { providers, services } from './core/services.ts';
 import { renderDocument } from './core/view.ts';
@@ -20,13 +21,18 @@ const PAGE_HEADERS = {
     "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 
+// A local test run has no schedule and checks everything
+const halfOf = (cron?: string) =>
+  cron ? (cron === TURNS_CRON ? 'turns' : 'steady') : undefined;
+
 export default {
-  async scheduled(_event: unknown, env: Env): Promise<void> {
+  async scheduled(event: { cron?: string }, env: Env): Promise<void> {
     const report = await runMonitor({
       kind: 'primary',
       memory: await readMemory(env.DB),
       services,
       providers,
+      half: halfOf(event.cron),
       secrets: env,
       // Workers reject a fetch that is called as a method of another object
       fetch: (input, init) => fetch(input, init),
