@@ -5,6 +5,7 @@ import {
   type FormEvent,
 } from 'preact/compat';
 import type { Messages } from '../utils/i18n';
+import { DRAFT_EVENT, takeContactDraft } from '../utils/contact-draft';
 
 // 16px text at every size: iOS zooms the page into smaller fields
 const FIELD_CLASS =
@@ -69,6 +70,23 @@ export default function Contact({ t }: ContactProps) {
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // A conversation sent over from the chat
+  useEffect(() => {
+    const loadDraft = () => {
+      const draft = takeContactDraft();
+      if (!draft) return;
+      setFormData((prev) => ({ ...prev, ...draft }));
+      // Name and email are what is left to fill in
+      setTimeout(() => {
+        document.getElementById('name')?.focus({ preventScroll: true });
+      }, 300);
+    };
+
+    loadDraft();
+    window.addEventListener(DRAFT_EVENT, loadDraft);
+    return () => window.removeEventListener(DRAFT_EVENT, loadDraft);
   }, []);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -247,6 +265,7 @@ export default function Contact({ t }: ContactProps) {
               value={formData.message}
               onChange={handleChange}
               required
+              maxLength={5000}
               rows={6}
               className={`${FIELD_CLASS} resize-none`}
               placeholder={t.contact.placeholders.message}

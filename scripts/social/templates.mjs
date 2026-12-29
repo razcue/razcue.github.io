@@ -132,7 +132,7 @@ const BODIES = {
     text: `<div class="number">${slide.number}</div>${heading(slide)}`,
   }),
   closing: (slide) => ({ text: heading(slide) }),
-  feature: (slide, labels, screens) => ({
+  feature: (slide, _labels, screens) => ({
     text: heading(slide) + points(slide.points),
     visual: devices(screens),
   }),

@@ -85,7 +85,7 @@ export default function Navigation({ locale, t }: NavigationProps) {
   return (
     <nav
       className="flex flex-col gap-16 mt-24 low:gap-6 low:mt-8"
-      aria-label="Main navigation"
+      aria-label={t.nav.main}
     >
       {/* Main Navigation */}
       <ul className="flex flex-col gap-4 low:gap-2">
@@ -102,7 +102,6 @@ export default function Navigation({ locale, t }: NavigationProps) {
                   ? 'text-accent w-9/12'
                   : 'text-text-secondary hover:text-accent w-8/12'
               }`}
-              aria-label={`Navigate to ${item.label} section`}
             >
               <div className="flex items-center gap-3">
                 {/* # symbol - only visible on hover */}
@@ -137,7 +136,7 @@ export default function Navigation({ locale, t }: NavigationProps) {
               href={locale === 'es' ? '/es/blog/' : '/blog/'}
               className="flex items-center gap-3 text-xl text-text-secondary hover:text-accent transition-colors group"
             >
-              <i className="i-tabler-external-link w-5 h-5" />
+              <i className="i-tabler-article w-5 h-5" />
               <span className="font-medium">{t.nav.blog}</span>
             </a>
           </li>

@@ -36,7 +36,7 @@ jobs:
       - name: Check
         run: npm run check
 
-      - name: Test the social post generator
+      - name: Test the chat texts and the social post generator
         run: npm test
 
       - name: Check version and changelog

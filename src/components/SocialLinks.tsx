@@ -5,6 +5,7 @@ const ICONS: Record<SocialNetwork, string> = {
   github: 'i-tabler-brand-github?mask',
   devto: 'i-brand-devto?mask',
   bluesky: 'i-tabler-brand-bluesky?mask',
+  instagram: 'i-tabler-brand-instagram?mask',
 };
 
 interface SocialLinksProps {

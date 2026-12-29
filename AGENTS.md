@@ -114,7 +114,7 @@ npm run build:linkedin     # Generate LinkedIn banners
 
 # Social posts (see social/README.md)
 npm run social -- <post>   # Images and captions from social/posts/<post>.yaml (or --all)
-npm test                   # Tests of the social post generator
+npm test                   # Tests of the chat texts and the social post generator
 
 # Versioning (see "Versioning & Releases")
 npm run version:bump -- minor  # bump site + API versions (patch|minor|major|X.Y.Z)

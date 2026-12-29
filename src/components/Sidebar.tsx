@@ -120,11 +120,11 @@ export default function Sidebar({
   };
 
   const navItems = [
-    { id: 'about' },
-    { id: 'projects' },
-    { id: 'experience' },
-    { id: 'open-to' },
-    { id: 'contact' },
+    { id: 'about', label: t.nav.about },
+    { id: 'projects', label: t.nav.projects },
+    { id: 'experience', label: t.nav.experience },
+    { id: 'open-to', label: t.nav.openTo },
+    { id: 'contact', label: t.nav.contact },
   ];
 
   return (
@@ -135,7 +135,7 @@ export default function Sidebar({
           <button
             onClick={handleBack}
             className="my-4 text-text-secondary hover:text-accent transition-colors cursor-pointer"
-            aria-label="Go back"
+            aria-label={t.a11y.goBack}
           >
             <i className="i-tabler-arrow-left w-6 h-6" />
           </button>
@@ -161,7 +161,7 @@ export default function Sidebar({
                       ? 'text-accent w-9/12'
                       : 'text-text-secondary hover:text-accent w-8/12'
                   }`}
-                  aria-label={`Navigate to ${item.id} section`}
+                  aria-label={item.label}
                 >
                   <div
                     className={`w-4 h-3 border-2 duration-500 transition-all ${activeSection === item.id ? 'border-accent rotate-65' : 'border-text-secondary opacity-30'}`}
@@ -218,7 +218,7 @@ export default function Sidebar({
 
       {/* Chat with Toast */}
       <div className="mb-1.5 md:mb-2.5">
-        <ChatWithToast t={t} />
+        <ChatWithToast locale={locale} t={t} />
       </div>
 
       {/* Download with Toast */}

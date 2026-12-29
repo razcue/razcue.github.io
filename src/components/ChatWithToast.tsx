@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef } from 'preact/compat';
 import { useToastStore } from '../stores/toast';
 import type { Messages } from '../utils/i18n';
+import type { Locale } from '../utils/locale';
 import ChatWidget from './ChatWidget';
 
 interface ChatWithToastProps {
+  locale: Locale;
   t: Messages<'a11y' | 'chat'>;
 }
 
-export default function ChatWithToast({ t }: ChatWithToastProps) {
+export default function ChatWithToast({ locale, t }: ChatWithToastProps) {
   const {
     activeToast,
     activeDialog,
@@ -72,6 +74,7 @@ export default function ChatWithToast({ t }: ChatWithToastProps) {
           open={isDialogVisible}
           onClose={closeDialog}
           returnFocusRef={buttonRef}
+          locale={locale}
           t={t}
         />
       )}

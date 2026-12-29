@@ -17,7 +17,7 @@ export default function Footer({ locale }: FooterProps) {
       {/* Desktop shows them below the menu */}
       <SocialLinks
         t={t}
-        networks={['devto', 'bluesky']}
+        networks={['devto', 'bluesky', 'instagram']}
         className="lg:hidden gap-1"
         iconClassName="text-xl"
       />

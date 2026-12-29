@@ -1,6 +1,7 @@
 export default {
   // Navigation
   nav: {
+    main: 'Main navigation',
     home: 'Home',
     about: 'About',
     projects: 'Projects',
@@ -392,14 +393,26 @@ export default {
     rateLimitedMessage:
       "You've sent a lot of messages in a short time. Please wait a few minutes and try again, or use the contact form.",
     typing: 'The assistant is typing…',
+    starters: [
+      'What kind of projects does Rayko build?',
+      'What results has Rayko achieved?',
+      'How can I contact Rayko or follow his work?',
+    ],
+    handoff: 'Send this conversation to Rayko',
+    handoffSubject: 'From a chat on your portfolio',
+    handoffIntro:
+      "Hi Rayko, I'd like to follow up on this conversation with your assistant:",
+    handoffVisitor: 'Me',
   },
 
   // Labels for screen readers (controls without visible text)
   a11y: {
     skipToContent: 'Skip to main content',
+    goBack: 'Go back',
     github: 'GitHub profile (opens in a new tab)',
     devto: 'dev.to profile (opens in a new tab)',
     bluesky: 'Bluesky profile (opens in a new tab)',
+    instagram: 'Instagram profile (opens in a new tab)',
     openChat: "Chat with Rayko's AI assistant",
     downloadResume: 'Download resume',
     dismiss: 'Dismiss',

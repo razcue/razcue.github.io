@@ -72,19 +72,16 @@ export default function Hero({ t }: HeroProps) {
         ref={containerRef}
         onMouseEnter={() => window.innerWidth >= 1024 && setIsHovering(true)}
         onMouseLeave={() => window.innerWidth >= 1024 && setIsHovering(false)}
+        onKeyDown={(e) => e.key === 'Escape' && setIsOpen(false)}
       >
-        {/* Main Button - Download with Arrow Toggle Inside */}
-        <a
-          href="/Rayko_Azcue_Resume.pdf"
-          download="Rayko_Azcue_Resume.pdf"
-          className="relative px-4 py-3 text-accent font-medium overflow-hidden group w-50 cursor-pointer flex items-center justify-center gap-2"
-          style={{ background: 'transparent' }}
-        >
+        {/* The menu toggle and the download link, side by side in one frame */}
+        <div className="relative px-4 py-3 text-accent font-medium overflow-hidden group w-50 flex items-center justify-center gap-2">
           {/* Toggle Button - Rotated Square */}
           <button
+            type="button"
             onClick={handleToggleClick}
             // 24px hit area (WCAG 2.5.8); the negative margin keeps the layout
-            className="relative flex items-center justify-center p-1.5 -m-0.5 -translate-y-px"
+            className="relative z-10 flex items-center justify-center p-1.5 -m-0.5 -translate-y-px cursor-pointer"
             aria-label={t.a11y.downloadOptions}
             aria-expanded={isOpen}
           >
@@ -101,7 +98,14 @@ export default function Hero({ t }: HeroProps) {
               }}
             />
           </button>
-          <span className="uppercase">{t.hero.downloadResume}</span>
+          {/* ::after makes the whole frame clickable */}
+          <a
+            href="/Rayko_Azcue_Resume.pdf"
+            download="Rayko_Azcue_Resume.pdf"
+            className="uppercase after:content-[''] after:absolute after:inset-0"
+          >
+            {t.hero.downloadResume}
+          </a>
 
           {/* Animated borders: full-size lines scaled down to short corner
               ticks, so the hover animation runs on the compositor */}
@@ -109,7 +113,7 @@ export default function Hero({ t }: HeroProps) {
           <span className="absolute top-0 right-0 w-px h-full bg-accent origin-top scale-y-[0.17] group-hover:scale-y-100 transition-transform duration-500 ease-out delay-100"></span>
           <span className="absolute bottom-0 left-0 w-full h-px bg-accent origin-left scale-x-[0.04] group-hover:scale-x-100 transition-transform duration-500 ease-out delay-100"></span>
           <span className="absolute bottom-0 left-0 w-px h-full bg-accent origin-bottom scale-y-[0.17] group-hover:scale-y-100 transition-transform duration-500 ease-out delay-200"></span>
-        </a>
+        </div>
 
         {/* Dropdown Menu - matches anchor width (w-44) */}
         {isOpen && (

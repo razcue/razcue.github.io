@@ -53,6 +53,7 @@ ${postLines}
 - [GitHub](${SOCIAL_URLS.github}): source code, including this site
 - [dev.to](${SOCIAL_URLS.devto}): articles
 - [Bluesky](${SOCIAL_URLS.bluesky}): short posts
+- [Instagram](${SOCIAL_URLS.instagram}): tips for business websites
 `;
 
   return new Response(body, {

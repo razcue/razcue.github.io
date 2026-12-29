@@ -1,6 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Resend } from 'resend';
 
+import { escapeHtml } from '../lib/escapeHtml';
+import { clientIp, rateLimit } from '../lib/rateLimit';
+
+const MAX_FIELD_LENGTH = 200;
+const MAX_MESSAGE_LENGTH = 5000;
+const MESSAGES_PER_HOUR = 10;
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 // An empty request sends nothing: Resend rejects a bad key before it looks at
@@ -75,12 +82,33 @@ export default async function handler(
   }
 
   try {
-    const { name, email, subject, message } = request.body;
+    const { name, email, subject, message } = request.body ?? {};
 
     // Validate required fields
-    if (!name || !email || !subject || !message) {
+    const fields = [name, email, subject, message];
+    if (!fields.every((field) => typeof field === 'string' && field.trim())) {
       return response.status(400).json({ error: 'All fields are required' });
     }
+    if (
+      [name, email, subject].some((field) => field.length > MAX_FIELD_LENGTH) ||
+      message.length > MAX_MESSAGE_LENGTH
+    ) {
+      return response.status(413).json({ error: 'Message is too long' });
+    }
+
+    const { allowed, retryAfterSeconds } = rateLimit(
+      `contact:hour:${clientIp(request)}`,
+      MESSAGES_PER_HOUR,
+      3_600_000
+    );
+    if (!allowed) {
+      response.setHeader('Retry-After', String(retryAfterSeconds));
+      return response.status(429).json({ error: 'Too many messages' });
+    }
+
+    // What the visitor wrote is shown as text, never run as HTML
+    const [safeName, safeEmail, safeSubject, safeMessage] =
+      fields.map(escapeHtml);
 
     // Send email to you (notification) with sender's info included
     const notificationEmail = await resend.emails.send({
@@ -90,14 +118,14 @@ export default async function handler(
       subject: `Portfolio Contact from ${name}: ${subject}`,
       html: `
         <h2>New contact form submission</h2>
-        <p><strong>From:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>From:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Subject:</strong> ${safeSubject}</p>
         <hr>
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${safeMessage.replace(/\n/g, '<br>')}</p>
         <hr>
-        <p><em>Reply directly to this email to respond to ${email}</em></p>
+        <p><em>Reply directly to this email to respond to ${safeEmail}</em></p>
       `,
     });
 
@@ -112,11 +140,11 @@ export default async function handler(
         to: email,
         subject: 'Thank you for contacting me!',
         html: `
-          <h2>Thank you for reaching out, ${name}!</h2>
+          <h2>Thank you for reaching out, ${safeName}!</h2>
           <p>I've received your message and will get back to you as soon as possible.</p>
           <hr>
           <p><strong>Your message:</strong></p>
-          <p>${message.replace(/\n/g, '<br>')}</p>
+          <p>${safeMessage.replace(/\n/g, '<br>')}</p>
           <hr>
           <p>Best regards,<br>Rayko Azcue</p>
         `,

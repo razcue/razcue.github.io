@@ -1,6 +1,7 @@
 export default {
   // Navigation
   nav: {
+    main: 'Navegación principal',
     home: 'Inicio',
     about: 'Sobre Mí',
     projects: 'Proyectos',
@@ -415,14 +416,26 @@ export default {
     rateLimitedMessage:
       'Has enviado muchos mensajes en poco tiempo. Espera unos minutos e inténtalo de nuevo, o usa el formulario de contacto.',
     typing: 'El asistente está escribiendo…',
+    starters: [
+      '¿Qué tipo de proyectos hace Rayko?',
+      '¿Qué resultados ha conseguido Rayko?',
+      '¿Cómo puedo contactar con Rayko o seguir su trabajo?',
+    ],
+    handoff: 'Enviar esta conversación a Rayko',
+    handoffSubject: 'Desde el chat de tu portafolio',
+    handoffIntro:
+      'Hola, Rayko. Quiero dar seguimiento a esta conversación con tu asistente:',
+    handoffVisitor: 'Yo',
   },
 
   // Etiquetas para lectores de pantalla (controles sin texto visible)
   a11y: {
     skipToContent: 'Saltar al contenido principal',
+    goBack: 'Volver',
     github: 'Perfil de GitHub (se abre en una pestaña nueva)',
     devto: 'Perfil de dev.to (se abre en una pestaña nueva)',
     bluesky: 'Perfil de Bluesky (se abre en una pestaña nueva)',
+    instagram: 'Perfil de Instagram (se abre en una pestaña nueva)',
     openChat: 'Chatear con el asistente de IA de Rayko',
     downloadResume: 'Descargar currículum',
     dismiss: 'Cerrar',

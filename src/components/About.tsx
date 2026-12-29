@@ -66,7 +66,10 @@ export default function About({ locale }: AboutProps) {
 
           <div className="space-y-2 text-text-secondary text-sm sm:text-base lg:text-lg leading-relaxed">
             {t.about.description.map((paragraph, index) => (
-              <p key={index} className={`${index === 1 && 'hidden lg:block'}`}>
+              <p
+                key={index}
+                className={index === 1 ? 'short:hidden' : undefined}
+              >
                 {index === 0 ? (
                   <>
                     {t.about.beforeDescription}{' '}

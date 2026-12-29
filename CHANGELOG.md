@@ -6,6 +6,35 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.8.0] - 2026-12-29
+
+### Added
+
+- AI chat: three starter questions, and a button that puts the conversation in the
+  contact form, ready to review and send.
+- Link to the Instagram profile, next to dev.to and Bluesky, and in the AI chat.
+
+### Changed
+
+- AI chat: emails, phone numbers and web addresses are short links that open or call.
+- The second "About" paragraph also shows on phones tall enough for it.
+- CI asks for an accessibility score of at least 95.
+
+### Fixed
+
+- The chat window stays inside the screen on laptops; its top could be cut off.
+- Long web addresses no longer overflow the chat messages, and lists keep their lines.
+- The resume button and its menu are two separate controls for keyboards and screen
+  readers, and Escape closes the menu.
+- Screen reader labels of the menus are in Spanish on the Spanish pages.
+- The Blog link no longer has the icon of an external link.
+
+### Security
+
+- Updated the site and API packages with known vulnerabilities that had a compatible fix.
+- The contact form shows what visitors write as plain text in the email, and limits the
+  length and number of messages.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added
@@ -201,6 +230,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.8.0]: https://github.com/razcue/razcue.github.io/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/razcue/razcue.github.io/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/razcue/razcue.github.io/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/razcue/razcue.github.io/compare/v1.5.1...v1.5.2
