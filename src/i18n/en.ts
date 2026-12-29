@@ -398,6 +398,8 @@ export default {
   a11y: {
     skipToContent: 'Skip to main content',
     github: 'GitHub profile (opens in a new tab)',
+    devto: 'dev.to profile (opens in a new tab)',
+    bluesky: 'Bluesky profile (opens in a new tab)',
     openChat: "Chat with Rayko's AI assistant",
     downloadResume: 'Download resume',
     dismiss: 'Dismiss',

@@ -83,9 +83,12 @@ export default function Navigation({ locale, t }: NavigationProps) {
   ];
 
   return (
-    <nav className="space-y-16 mt-24" aria-label="Main navigation">
+    <nav
+      className="flex flex-col gap-16 mt-24 low:gap-6 low:mt-8"
+      aria-label="Main navigation"
+    >
       {/* Main Navigation */}
-      <ul className="space-y-4">
+      <ul className="flex flex-col gap-4 low:gap-2">
         {navItems.map((item) => (
           <li key={item.id}>
             <a

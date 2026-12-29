@@ -1,0 +1,29 @@
+# New feature: the public status page, photographed live
+template: feature
+phone: https://status.razcue-dev.workers.dev
+en:
+  title: A *live status page* for all my projects
+  points:
+    - Real checks, day and night
+    - Alerts by email and Telegram
+    - Two monitors that watch each other
+  caption:
+    bluesky: |
+      New: a live status page for all my projects.
+
+      It asks the AI chat real questions, sends test emails and checks the game database, day and night. If something stops, I get an alert by email and Telegram.
+
+      https://status.razcue-dev.workers.dev
+es:
+  title: El *estado en vivo* de todos mis proyectos
+  points:
+    - Pruebas reales, día y noche
+    - Alertas por correo y Telegram
+    - Dos monitores que se vigilan entre sí
+  caption:
+    bluesky: |
+      Nuevo: una página con el estado en vivo de todos mis proyectos.
+
+      Le hace preguntas reales al chat de IA, envía correos de prueba y comprueba la base de datos del juego, día y noche. Si algo se detiene, recibo una alerta por correo y Telegram.
+
+      https://status.razcue-dev.workers.dev

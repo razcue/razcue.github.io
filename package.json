@@ -1,7 +1,7 @@
 {
   "name": "razcue-portfolio",
   "type": "module",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -19,6 +19,8 @@
     "prebuild": "node scripts/responsive-images.mjs",
     "version:bump": "node scripts/version.mjs",
     "version:check": "node scripts/version.mjs --check",
+    "test": "node --test scripts/social/social-posts.test.mjs",
+    "social": "node scripts/social/social-posts.mjs",
     "sync:api-profile": "node scripts/sync-api-profile.mjs",
     "commitlint": "commitlint",
     "prepare": "husky"
@@ -49,7 +51,8 @@
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "terser": "^5.37.0",
-    "unocss": "^66.5.6"
+    "unocss": "^66.5.6",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=22.12.0"

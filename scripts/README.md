@@ -9,6 +9,8 @@ Throwaway scripts go in `.agent-kit/scratch/` (gitignored).
 | Script | What it does | Usage | Test |
 |---|---|---|---|
 | [`responsive-images`](responsive-images.mjs) | Generate the smaller hero and avatar image variants used in srcset | `node scripts/responsive-images.mjs` | — |
+| [`social-posts`](social/social-posts.mjs) | Generate the social network images (article, carousel, feature, before/after) from a text file | `node scripts/social/social-posts.mjs <post>|--all` | ✅ |
+| [`templates`](social/templates.mjs) | The four social post templates (HTML and CSS) that social-posts.mjs renders | `imported by scripts/social/social-posts.mjs` | — |
 | [`sync-api-profile`](sync-api-profile.mjs) | Regenerate api/lib/profile.json for the chat and Alexa from the resume config and i18n | `node scripts/sync-api-profile.mjs [--check]` | — |
 | [`version`](version.mjs) | Print, bump or check the single version shared by the site and the API | `node scripts/version.mjs [patch|minor|major|X.Y.Z|--check]` | — |
 <!-- scripts:end -->

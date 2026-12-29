@@ -6,6 +6,21 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.7.0] - 2026-12-29
+
+### Added
+
+- Links to the dev.to and Bluesky profiles: below the menu on desktop and next to the
+  copyright line on phones, and in the structured data and `llms.txt`.
+- The AI chat knows both profiles.
+- Templates for social network posts (article, carousel, new feature, before and after):
+  `npm run social` turns a text file into images and captions in English and Spanish, and the `social-posts` skill plans and
+  writes them.
+
+### Changed
+
+- The desktop menu is more compact on laptops with little height, so its links stay in view.
+
 ## [1.6.0] - 2026-12-29
 
 ### Added
@@ -186,6 +201,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.7.0]: https://github.com/razcue/razcue.github.io/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/razcue/razcue.github.io/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/razcue/razcue.github.io/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/razcue/razcue.github.io/compare/v1.5.0...v1.5.1

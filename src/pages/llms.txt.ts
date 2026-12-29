@@ -1,3 +1,4 @@
+import { SOCIAL_URLS } from '../data/social';
 import { getCollection } from 'astro:content';
 
 const baseUrl = 'https://razcue.github.io';
@@ -49,7 +50,9 @@ ${postLines}
 
 - [Blog index](${baseUrl}/blog/): all articles, filterable by tag
 - [RSS feed](${baseUrl}/rss.xml)
-- [GitHub](https://github.com/razcue): source code, including this site
+- [GitHub](${SOCIAL_URLS.github}): source code, including this site
+- [dev.to](${SOCIAL_URLS.devto}): articles
+- [Bluesky](${SOCIAL_URLS.bluesky}): short posts
 `;
 
   return new Response(body, {

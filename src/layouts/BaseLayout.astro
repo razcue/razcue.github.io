@@ -1,4 +1,5 @@
 ---
+import { SOCIAL_URLS } from '../data/social';
 import '../styles/global.css';
 import { getTranslation, pickMessages, type Locale } from '../utils/i18n';
 import Sidebar from '../components/Sidebar';
@@ -240,7 +241,7 @@ const blogPosting =
             jobTitle: t.seo.jobTitle,
             description: finalDescription,
             sameAs: [
-              'https://github.com/razcue',
+              ...Object.values(SOCIAL_URLS),
               'https://www.npmjs.com/~razcue',
             ],
             knowsAbout: [

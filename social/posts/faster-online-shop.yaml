@@ -1,0 +1,38 @@
+# Before and after: a result from the resume, without naming the client
+template: before-after
+en:
+  title: A *faster shop* that more people find
+  text: Speed and SEO work on an online shop.
+  metric: Time to show the main content
+  before: 3.2 s
+  after: 1.4 s
+  result: '*+38%* organic traffic'
+  caption:
+    instagram: |
+      An online shop showed its main content in 3.2 seconds. After the speed and SEO work, it took 1.4.
+
+      Organic traffic grew by 38%.
+
+      A fast page helps people find you, and gives them a reason to stay.
+
+      #onlineshop #ecommerce #websitespeed #seo
+    bluesky: |
+      An online shop showed its main content in 3.2 seconds. After the speed and SEO work, it took 1.4.
+
+      Organic traffic grew by 38%.
+es:
+  title: Una *tienda más rápida* que más gente encuentra
+  text: Trabajo de velocidad y SEO en una tienda en línea.
+  metric: Tiempo hasta mostrar el contenido principal
+  before: 3,2 s
+  after: 1,4 s
+  result: '*+38 %* de tráfico orgánico'
+  caption:
+    instagram: |
+      Una tienda en línea mostraba su contenido principal en 3,2 segundos. Tras el trabajo de velocidad y SEO, tardaba 1,4.
+
+      El tráfico orgánico creció un 38 %.
+
+      Una página rápida ayuda a que te encuentren y da un motivo para quedarse.
+
+      #tiendaonline #negocios #emprendedores #seo

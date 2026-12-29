@@ -5,6 +5,7 @@
 // answer from, out of the same sources as the resume and the site:
 //   - resume-build/configs/default.json  (summary, experience, skills, education, contact)
 //   - src/i18n/en.ts                     (availability, target roles, projects)
+//   - src/data/social.ts                 (public profiles)
 // Run after changing either source: `npm run sync:api-profile`.
 // `--check` exits with an error if the committed file is out of date (used in CI).
 // Needs Node 22.18+ (imports the .ts i18n file with built-in type stripping).
@@ -20,6 +21,7 @@ const resume = JSON.parse(
   readFileSync(join(root, 'resume-build/configs/default.json'), 'utf8')
 );
 const { default: en } = await import(join(root, 'src/i18n/en.ts'));
+const { SOCIAL_URLS } = await import(join(root, 'src/data/social.ts'));
 
 const profile = {
   name: 'Rayko Azcue',
@@ -37,7 +39,7 @@ const profile = {
   contact: {
     email: resume.contactInfo.email,
     phone: resume.contactInfo.phone,
-    github: 'https://github.com/razcue',
+    ...SOCIAL_URLS,
     website: 'https://razcue.github.io',
   },
   highlights: resume.experienceHighlights,

@@ -1,0 +1,60 @@
+# Instagram carousel for business owners, from the checklist in the article
+template: carousel
+es:
+  title: 5 cosas que debes *comprobar* en tu web
+  text: Media hora, desde tu móvil y sin saber programar.
+  steps:
+    - title: Úsala como un cliente
+      text: 'Haz lo que la gente viene a hacer: reservar una mesa, hacer un pedido o pedir un presupuesto.'
+    - title: Envíate un mensaje
+      text: Usa tu formulario de contacto y asegúrate de que llega al correo que de verdad lees.
+    - title: Haz una lista de sus servicios
+      text: Pagos, correo, mapas, reservas, chat. Anota qué empresa ofrece cada uno.
+    - title: Decide quién recibe el aviso
+      text: 'Elige a una persona y dos canales, por ejemplo correo y WhatsApp.'
+    - title: Repítelo cada mes
+      text: A mano es un buen comienzo. Cuando un fallo te cueste ventas, automatízalo.
+  closing:
+    title: Guarda esta lista y *prueba tu web* hoy
+    text: ¿Encontraste algo que no funciona? Escríbeme y lo vemos.
+  caption:
+    instagram: |
+      ¿Cuándo fue la última vez que usaste tu propia web como un cliente? 👀
+
+      Una página puede cargar perfectamente con el formulario, el pago o las reservas averiados. Estas 5 comprobaciones llevan una media hora y no necesitas saber programar.
+
+      📌 Guarda la lista y repítela cada mes.
+      💬 ¿Qué es lo único que tiene que funcionar todos los días en tu web? Cuéntamelo en los comentarios.
+
+      🔗 Artículo completo: enlace en mi perfil, o razcue.github.io/es/blog
+
+      #negocios #emprendedores #paginasweb #desarrolloweb #cuba
+en:
+  title: 5 things to *check* on your website
+  text: Half an hour, from your phone, with no coding.
+  steps:
+    - title: Use it like a customer
+      text: 'Do what people come to do: book a table, place an order or ask for a quote.'
+    - title: Send yourself a message
+      text: Use your contact form and make sure it reaches the inbox you really read.
+    - title: List the services behind it
+      text: Payments, email, maps, bookings, chat. Write down which company runs each one.
+    - title: Decide who gets the alert
+      text: Pick one person and two channels, such as email and WhatsApp.
+    - title: Repeat it every month
+      text: By hand is a good start. Once a failure costs you sales, automate it.
+  closing:
+    title: Save this list and *test your website* today
+    text: Found something that doesn't work? Message me and we'll look at it.
+  caption:
+    instagram: |
+      When did you last use your own website like a customer? 👀
+
+      A page can load perfectly while its form, payments or bookings are broken. These 5 checks take about half an hour, with no coding.
+
+      📌 Save the list and repeat it every month.
+      💬 What's the one thing on your website that has to work every day? Tell me in the comments.
+
+      🔗 Full article: link in my profile, or razcue.github.io/blog
+
+      #smallbusiness #webdevelopment #websitetips #entrepreneur

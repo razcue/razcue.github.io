@@ -8,6 +8,7 @@ import JobStatus from '../../components/JobStatus.tsx';
 import Experience from '../../components/Experience.tsx';
 import Contact from '../../components/Contact.tsx';
 import Footer from '../../components/Footer.tsx';
+import SocialLinks from '../../components/SocialLinks.tsx';
 import { pickMessages, type Locale } from '../../utils/i18n';
 
 const currentLocale: Locale = 'es';
@@ -40,6 +41,13 @@ const currentLocale: Locale = 'es';
           locale={currentLocale}
           t={pickMessages(currentLocale, ['nav'])}
           client:idle
+        />
+
+        <SocialLinks
+          t={pickMessages(currentLocale, ['a11y'])}
+          networks={['devto', 'bluesky']}
+          className="gap-3 -ml-1 mt-12 low:mt-8"
+          iconClassName="text-3xl"
         />
       </div>
 

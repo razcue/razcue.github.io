@@ -56,6 +56,11 @@ All output (briefs, emails, tailored resumes) goes to `job-hunt/applications/`, 
   the **same English slug**. The sitemap and `llms.txt` are generated at build time.
 - MDX skeleton: `.knowledge/stack/blog-article-structure.md`.
 
+## Social Posts Workflow
+
+`social-posts` skill (`.claude/skills/social-posts/SKILL.md`): ideas, texts, images and captions for Instagram,
+Bluesky, WhatsApp and dev.to. Post files and calendar in `social/` (public). It never publishes.
+
 ---
 
 ## Global Skills
@@ -68,7 +73,7 @@ All output (briefs, emails, tailored resumes) goes to `job-hunt/applications/`, 
 | `analytics-tracking`    | Set up or audit analytics                  |
 | `brainstorming`         | Explore ideas before building              |
 
-Project skills (`.claude/skills/`): `blog-article`, `bilingual-blog-post`, `job-hunt`, `resume-build`.
+Project skills (`.claude/skills/`): `blog-article`, `bilingual-blog-post`, `social-posts`, `job-hunt`, `resume-build`.
 
 Styling is UnoCSS, not Tailwind: don't use Tailwind/shadcn-specific skills here.
 
@@ -106,6 +111,10 @@ npm run format:check # Prettier check
 # Resume / LinkedIn
 npm run build:resume       # Build CV from default.json (add `short` via node for the one-page resume)
 npm run build:linkedin     # Generate LinkedIn banners
+
+# Social posts (see social/README.md)
+npm run social -- <post>   # Images and captions from social/posts/<post>.yaml (or --all)
+npm test                   # Tests of the social post generator
 
 # Versioning (see "Versioning & Releases")
 npm run version:bump -- minor  # bump site + API versions (patch|minor|major|X.Y.Z)

@@ -95,6 +95,8 @@ ${projectsList}
 Email: ${profile.contact.email}
 Phone: ${profile.contact.phone}
 GitHub: ${profile.contact.github}
+dev.to: ${profile.contact.devto}
+Bluesky: ${profile.contact.bluesky}
 Website: ${profile.contact.website}
 
 ## GUIDELINES

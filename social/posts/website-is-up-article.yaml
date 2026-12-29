@@ -1,0 +1,28 @@
+# The article, for its announcement
+template: article
+en:
+  title: Your website is up. *Is it working?*
+  text: How two free monitors check what visitors really do.
+  chat:
+    question: What does Rayko do?
+    answer: Something went wrong
+  caption:
+    bluesky: |
+      My website was up for 19 weeks while its AI chat was broken. The page loaded, so nothing looked wrong.
+
+      Now two monitors ask the chat a real question every day, and they watch each other too. Cost: $0 a month.
+
+      https://razcue.github.io/blog/your-website-is-up-is-it-working/
+es:
+  title: Tu web carga. *¿Pero funciona?*
+  text: Cómo dos monitores gratuitos prueban lo que hacen tus visitantes.
+  chat:
+    question: ¿A qué se dedica Rayko?
+    answer: Algo salió mal
+  caption:
+    bluesky: |
+      Mi web estuvo 19 semanas en línea con su chat de IA averiado. La página cargaba, así que todo parecía ir bien.
+
+      Ahora dos monitores le hacen una pregunta real cada día, y también se vigilan entre sí. Cuesta 0 dólares al mes.
+
+      https://razcue.github.io/es/blog/your-website-is-up-is-it-working/

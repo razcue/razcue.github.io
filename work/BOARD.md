@@ -7,4 +7,6 @@
 | [feature 001-contact-form-and-analytics](features/001-contact-form-and-analytics.md) — Make the contact form easier to use and measure what visitors do | done | 2/2 | — |
 | [feature 002-software-engineer-positioning](features/002-software-engineer-positioning.md) — Present the site as a software engineer focused on reliability, conversions and business objectives | done | 1/1 | — |
 | [feature 003-monitoring-article](features/003-monitoring-article.md) — Publish the monitoring article, improve the share buttons and check the blog comments | done | 3/3 | — |
+| [feature 004-social-links](features/004-social-links.md) — Link the dev.to and Bluesky profiles | done | 2/2 | — |
+| [feature 005-social-templates](features/005-social-templates.md) — Social post templates | done | 4/4 | — |
 | [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | done | 23/23 | — |

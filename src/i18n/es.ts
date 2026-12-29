@@ -421,6 +421,8 @@ export default {
   a11y: {
     skipToContent: 'Saltar al contenido principal',
     github: 'Perfil de GitHub (se abre en una pestaña nueva)',
+    devto: 'Perfil de dev.to (se abre en una pestaña nueva)',
+    bluesky: 'Perfil de Bluesky (se abre en una pestaña nueva)',
     openChat: 'Chatear con el asistente de IA de Rayko',
     downloadResume: 'Descargar currículum',
     dismiss: 'Cerrar',
