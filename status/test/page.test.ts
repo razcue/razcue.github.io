@@ -196,6 +196,7 @@ it('status-page.R1.S4 parts share one line, and the alert names the part', async
     'AI chat',
     'Contact form',
     'GitHub streak',
+    'Blog comments',
   ]);
 
   world.on(`${URLS.home}es/`, down);

@@ -21,6 +21,8 @@ export default {
     minRead: 'min read',
     shareArticle: 'Share this article',
     shareOn: 'Share on',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
     comments: 'Comments',
     updated: 'Updated',
     readMore: 'Read more',

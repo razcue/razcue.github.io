@@ -368,6 +368,16 @@ it('status-checks.R12.S2 the history is rebuilt hourly or on a change', async ()
   assert.equal(await run(5 * MINUTE), world.now);
 });
 
+it('status-checks.R4.S3 comments that Giscus cannot read fail', async () => {
+  const world = new World();
+  const comments = services.find(({ id }) => id === 'portfolio-comments')!;
+  assert.equal((await comments.check(world.context())).outcome, 'ok');
+  world.on(URLS.comments, () =>
+    Response.json({ error: 'Discussion not found' }, { status: 404 })
+  );
+  assert.equal((await comments.check(world.context())).outcome, 'failed');
+});
+
 it('status-checks.R13.S1 the npm package needs a version and its file', async () => {
   const world = new World();
   const check = npmPackage('@razcue/agent-kit');

@@ -1,0 +1,144 @@
+---
+title: 'Your Website Is Up. Is It Working?'
+description: 'A page can load perfectly while its key feature is broken. How I check what my projects really do, with two monitors and alerts by email and Telegram.'
+pubDate: 2026-12-29
+heroImage: '/blog-images/your-website-is-up-is-it-working-hero.webp'
+tags: ['monitoring', 'reliability', 'web-development', 'business']
+draft: false
+featured: false
+readingTime: 5
+locale: 'en'
+---
+
+import MonitorDiagram from '../../../components/MonitorDiagram';
+
+A few days ago I opened my own portfolio, asked its AI chat a question and got an error.
+
+The page looked perfect. It loaded fast, the design was in place and every link worked. The chat had been broken since August 16. I found out on December 27, **19 weeks later**.
+
+The fix was quick. The more useful question was how to be the first to know next time. This is what I built, and the part of it that any business website can use.
+
+## Loading Isn't the Same as Working
+
+My chat sends each question to an AI model run by another company, Groq. In August, Groq retired the model I was using. My code hadn't changed, my server was running and my site was online. One piece behind the scenes was gone, and only somebody who used the chat could notice.
+
+Most websites have pieces like that:
+
+- The contact form depends on an email service.
+- The online payment depends on a payment provider.
+- The booking calendar or the map depends on somebody else's system.
+
+Each of them can stop while the page still looks fine. A basic uptime check asks "does the page load?" and gets a yes.
+
+<div className="my-6 p-4 bg-accent/10 border-l-4 border-accent rounded-r-lg">
+  <p className="text-text-primary">
+    <strong>The key idea:</strong> check what your visitors come to do, and not
+    only whether the page opens.
+  </p>
+</div>
+
+---
+
+## Test What Visitors Actually Do
+
+So I built monitors that behave like a visitor. A basic check stops once the page answers. Mine go on to use it:
+
+| Part          | What the monitor does                                   |
+| ------------- | ------------------------------------------------------- |
+| Website       | Opens the page and looks for text that must be there    |
+| AI chat       | Asks a real question and expects a real answer          |
+| Contact form  | Sends a real test email through the same email service  |
+| Game database | Sends a request that only a working database can answer |
+
+The chat check is the one I was missing. Simplified, it fits in a few lines:
+
+```ts
+const response = await fetch(chatUrl, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    message: 'In one short sentence, what does Rayko do?',
+  }),
+});
+const { reply } = await response.json();
+const working = response.ok && reply?.trim().length > 0;
+```
+
+The pages are checked every 5 minutes. The chat gets one question an hour, because each answer uses some of my AI quota, and the test email goes out every 6 hours for the same reason.
+
+One failure can be a hiccup, so a check has to **fail twice in a row** before I get an alert. For the chat, that means I'd know in a little over an hour.
+
+---
+
+## Who Watches the Monitor?
+
+A monitor can stop too, and silence looks a lot like good news. That's why there are two, on different companies' servers, and each one checks that the other is still running.
+
+<MonitorDiagram />
+
+Both send their alerts by email and by Telegram, separately. If one channel has a problem, the message still arrives through the other. Every Monday each monitor also sends a short summary, so I know that the alerts themselves work.
+
+This paid off within hours. The backup runs on GitHub's free scheduler, which should have started it every 30 minutes. GitHub skipped most of those runs, and during the first night the main monitor sent me this:
+
+```text
+DOWN: Backup monitor
+Reason: it stopped checking: no new results
+```
+
+By the next morning an independent timer was starting the backup, and it has run on schedule since.
+
+---
+
+## What It Costs
+
+It costs **$0 a month**. Everything runs on free plans: Cloudflare for the main monitor, GitHub for the backup, Resend for the emails and Telegram for the messages.
+
+Free plans come with limits, and I designed around them:
+
+- **Short runs.** Cloudflare's free plan gives each run 10 milliseconds of processor time, so the checks are split into small groups.
+- **A few emails a day.** The email test uses 8 of the 100 daily emails that Resend includes.
+- **No guarantees.** Free schedulers can start late, as I learned on the first night. For an online shop with orders at every hour, I'd use a paid plan for the main monitor.
+
+The result is public: you can see the [live status of my projects](https://status.razcue-dev.workers.dev) right now.
+
+---
+
+## A Checklist for Your Business
+
+You don't need my code to start. Whether you run a restaurant, a shop or an app, these five checks take about half an hour:
+
+1. **Use your site like a customer.** On your phone, do the one thing people come for: book a table, place an order, ask for a quote.
+2. **Send yourself a message** through the contact form, and make sure it reaches the inbox you actually read.
+3. **List the services your site depends on:** payments, email, maps, bookings, chat. Write down who runs each one and which email address receives their notices.
+4. **Decide who gets the alert.** Choose a person and two channels, such as email and WhatsApp or Telegram.
+5. **Repeat it on a schedule.** Once a month by hand is a good start. When a failure would cost you sales, automate it.
+
+---
+
+## The Bottom Line
+
+| Question                              | Where to start                              |
+| ------------------------------------- | ------------------------------------------- |
+| Does the page load?                   | Any free uptime service                     |
+| Does the main feature work?           | A check that does what a customer does      |
+| Would you know if it stopped tonight? | Alerts on two channels                      |
+| Would you know if the alerts stopped? | A second monitor, or a regular test message |
+
+A website earns its place when it does its job: taking the booking, sending the message, answering the question. That's the part worth checking, and it's the part I now check all day.
+
+If you'd like this for your own website, [write to me](/#contact) and tell me what your customers use it for.
+
+---
+
+## Resources
+
+- [Live status of my projects](https://status.razcue-dev.workers.dev)
+- [Source code of the monitors](https://github.com/razcue/razcue.github.io/tree/master/status)
+- [Cloudflare Workers: limits](https://developers.cloudflare.com/workers/platform/limits/)
+- [GitHub Actions: the schedule event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+---
+
+## Follow Up
+
+_What's the one thing on your website that has to work every day? Tell me in the comments._

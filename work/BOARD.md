@@ -6,4 +6,5 @@
 |---|---|---|---|
 | [feature 001-contact-form-and-analytics](features/001-contact-form-and-analytics.md) — Make the contact form easier to use and measure what visitors do | done | 2/2 | — |
 | [feature 002-software-engineer-positioning](features/002-software-engineer-positioning.md) — Present the site as a software engineer focused on reliability, conversions and business objectives | done | 1/1 | — |
-| [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | in-progress | 11/16 | T12 Rayko: create the Telegram bot, the Cloudflare token and the secrets |
+| [feature 003-monitoring-article](features/003-monitoring-article.md) — Publish the monitoring article, improve the share buttons and check the blog comments | done | 3/3 | — |
+| [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | done | 23/23 | — |

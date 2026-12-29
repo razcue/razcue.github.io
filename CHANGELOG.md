@@ -6,6 +6,19 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.6.0] - 2026-12-29
+
+### Added
+
+- Article "Your Website Is Up. Is It Working?" in English and Spanish: how the status
+  page checks what visitors do, and a checklist for any business website.
+- Articles can be shared on WhatsApp and X, or by copying their link.
+- Status page: the blog comments are checked every hour.
+
+### Removed
+
+- The Dev.to share button.
+
 ## [1.5.2] - 2026-12-29
 
 ### Changed
@@ -173,6 +186,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.6.0]: https://github.com/razcue/razcue.github.io/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/razcue/razcue.github.io/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/razcue/razcue.github.io/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/razcue/razcue.github.io/compare/v1.4.0...v1.5.0

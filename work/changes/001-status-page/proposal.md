@@ -1,6 +1,7 @@
 ---
 id: 001-status-page
-status: in-progress # draft | approved | in-progress | parked | done | dropped
+status: done
+merged: 2026-12-29
 ---
 
 # Status page with two monitors and alerts

@@ -43,6 +43,8 @@ export default {
     minRead: 'min de lectura',
     shareArticle: 'Compartir este artículo',
     shareOn: 'Compartir en',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace copiado',
     comments: 'Comentarios',
     updated: 'Actualizado',
     readMore: 'Leer más',

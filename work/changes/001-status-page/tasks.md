@@ -55,7 +55,8 @@
   - evidence: `npm test`; CPU time in production is part of T16
 - [x] T23 (status-alerts.R5) Start the backup from cron-job.org, because GitHub skips most of its schedule
   - evidence: 2026-12-29, started at 11:00:06 UTC by the timer and finished without errors; docs and `hosting` updated
-- [ ] T16 Check the CPU time in production (1.4.0: 6 to 15 ms; 1.5.0: 7 to 10 ms; 1.5.1: 7 to 12 ms every 5 minutes, 5 to 8 ms for turns)
+- [x] T16 Check the CPU time in production (1.4.0: 6 to 15 ms; 1.5.0: 7 to 10 ms; 1.5.1: 3 to 18 ms)
+  - evidence: 2026-12-29, 1.5.2, 24 runs in 40 minutes: 3 to 15 ms, 4 over 10 ms, none stopped by Cloudflare. Accepted: a stopped run is repeated by the next one, 5 minutes later, and the backup alerts when the results are over 15 minutes old
 
 ## Verification
 

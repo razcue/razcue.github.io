@@ -69,11 +69,31 @@ const seo = {
 };
 
 const postUrl = `https://razcue.github.io${localePrefix}/blog/${slug}/`;
-const shareUrls = {
-  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`,
-  devto: `https://dev.to/new?prefill=---%0Atitle%3A%20${encodeURIComponent(title)}%0Apublished%3A%20false%0Adescription%3A%20${encodeURIComponent(description)}%0A---%0A%0A${encodeURIComponent(`${t.blog.readMore}: ${postUrl}`)}`,
-  reddit: `https://reddit.com/submit?url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(title)}`,
-};
+const encodedUrl = encodeURIComponent(postUrl);
+const encodedTitle = encodeURIComponent(title);
+// The backgrounds give white text a contrast of at least 4.5:1
+const shareLinks = [
+  {
+    name: 'WhatsApp',
+    href: `https://wa.me/?text=${encodeURIComponent(`${title} ${postUrl}`)}`,
+    background: 'bg-[#075E54]',
+  },
+  {
+    name: 'X',
+    href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
+    background: 'bg-[#0A0A0A]',
+  },
+  {
+    name: 'LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    background: 'bg-[#0077B5]',
+  },
+  {
+    name: 'Reddit',
+    href: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+    background: 'bg-[#C83500]',
+  },
+];
 ---
 
 <BaseLayout {...seo}>
@@ -183,31 +203,50 @@ const shareUrls = {
           {t.blog.shareArticle}
         </h3>
         <div class="flex flex-wrap gap-3">
-          <a
-            href={shareUrls.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 bg-[#0077B5] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
+          {
+            shareLinks.map(({ name, href, background }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`px-4 py-2 ${background} text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium`}
+              >
+                {t.blog.shareOn} {name}
+              </a>
+            ))
+          }
+          <button
+            type="button"
+            id="copy-link"
+            data-url={postUrl}
+            data-copied={t.blog.linkCopied}
+            class="px-4 py-2 bg-surface text-text border border-text-secondary rounded-lg hover:text-accent hover:border-accent transition-colors text-sm font-medium cursor-pointer"
           >
-            {t.blog.shareOn} LinkedIn
-          </a>
-          <a
-            href={shareUrls.devto}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 bg-[#0A0A0A] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
-          >
-            {t.blog.shareOn} Dev.to
-          </a>
-          <a
-            href={shareUrls.reddit}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 bg-[#C83500] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
-          >
-            {t.blog.shareOn} Reddit
-          </a>
+            <span aria-live="polite">{t.blog.copyLink}</span>
+          </button>
         </div>
+        <script is:inline>
+          (function () {
+            var button = document.getElementById('copy-link');
+            if (!button) return;
+            var label = button.querySelector('span');
+            var text = label.textContent;
+            button.addEventListener('click', function () {
+              navigator.clipboard.writeText(button.dataset.url).then(
+                function () {
+                  label.textContent = button.dataset.copied;
+                  setTimeout(function () {
+                    label.textContent = text;
+                  }, 2000);
+                },
+                // Copying is blocked: show the address to copy it by hand
+                function () {
+                  label.textContent = button.dataset.url;
+                }
+              );
+            });
+          })();
+        </script>
       </div>
 
       <!-- Giscus Comments: one thread per slug, shared by the EN and ES versions -->

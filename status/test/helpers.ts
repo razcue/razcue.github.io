@@ -29,6 +29,8 @@ export const URLS = {
   home: 'https://razcue.github.io/',
   chat: 'https://razcue-github-io.vercel.app/api/chat',
   contact: 'https://razcue-github-io.vercel.app/api/contact',
+  comments:
+    'https://giscus.app/api/discussions?repo=razcue%2Frazcue.github.io&term=astro-changes-everything&category=&number=0&strict=true&first=1',
   docs: 'https://razcue.github.io/agent-kit/en',
   game: 'https://t3super.razcue-dev.workers.dev/',
   vercel: 'https://www.vercel-status.com/api/v2/status.json',
@@ -89,6 +91,7 @@ export class World {
     ]) {
       this.on(url, () => new Response(everyPage));
     }
+    this.on(URLS.comments, () => json({ discussion: { comments: [] } }));
     this.on(URLS.chat, () => json({ reply: 'Rayko builds software.' }));
     this.on(URLS.contact, ({ method }) =>
       method === 'GET'

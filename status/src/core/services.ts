@@ -12,6 +12,8 @@ import {
 import type { Provider, Service } from './types.ts';
 
 const API = 'https://razcue-github-io.vercel.app/api';
+const COMMENTS =
+  'https://giscus.app/api/discussions?repo=razcue%2Frazcue.github.io&term=astro-changes-everything&category=&number=0&strict=true&first=1';
 const T3SUPER_SUPABASE = 'https://hkknprtqlhhvxozvjboa.supabase.co';
 // Not a secret: the game sends this key to every visitor's browser
 const T3SUPER_PUBLIC_KEY = 'sb_publishable_IiOW8SSGKqjrD979mQKp6Q_qqG3Edwu';
@@ -83,6 +85,15 @@ export const services: Service[] = [
     every: everyRun,
     providers: ['vercel', 'github'],
     check: page(`${API}/streak?locale=en&theme=dark`, '<title>Contributions:'),
+  },
+  {
+    id: 'portfolio-comments',
+    project: 'Portfolio',
+    name: 'Blog comments',
+    every: everyHour,
+    providers: ['github'],
+    // The comments of an article that has some, read from GitHub by Giscus
+    check: page(COMMENTS, '"discussion":{'),
   },
   {
     id: 'agent-kit-docs',

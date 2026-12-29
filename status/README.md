@@ -44,6 +44,7 @@ Worker's 10 ms of CPU. For the same reason the Worker has three schedules (`SCHE
 | Contact form email | `GET /api/contact` asks Resend whether the form's own key is accepted; sends nothing |
 | Email delivery     | One email to Resend's test inbox every 6 hours, from each monitor (8 a day)          |
 | T3Super database   | The refusal to read a closed table comes from Postgres, so it proves that it works   |
+| Blog comments      | Giscus reads the discussion of an article that already has one                       |
 | npm package        | npm offers a version and its file can be downloaded                                  |
 | Claude Code plugin | The repository can be cloned and its marketplace leads to the plugin                 |
 | Online play        | The `match` function refuses a call without a session, before doing anything         |
