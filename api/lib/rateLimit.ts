@@ -1,4 +1,4 @@
-import type { VercelRequest } from '@vercel/node';
+import type { VercelRequest } from './http';
 
 // Fixed-window, per-IP rate limiter kept in the function instance's memory.
 // It's best-effort: Vercel can run several instances and recycles them, so a

@@ -6,6 +6,13 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.8.1] - 2026-12-29
+
+### Security
+
+- The API has no packages with known vulnerabilities (there were 38). The email package is
+  up to date, and the two Vercel packages it didn't need are gone.
+
 ## [1.8.0] - 2026-12-29
 
 ### Added
@@ -230,6 +237,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.8.1]: https://github.com/razcue/razcue.github.io/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/razcue/razcue.github.io/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/razcue/razcue.github.io/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/razcue/razcue.github.io/compare/v1.5.2...v1.6.0

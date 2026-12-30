@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '../lib/http';
 
 // GitHub streak card for the homepage, drawn here from GitHub's public
 // contributions page and served through Vercel's CDN with

@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '../lib/http';
 
 import profile from '../lib/profile.json';
 import { groqReply, type GroqMessage } from '../lib/groq';

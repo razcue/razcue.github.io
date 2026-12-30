@@ -1,20 +1,18 @@
 {
   "name": "razcue-portfolio-api",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Serverless API for portfolio contact form",
   "main": "api/contact.ts",
   "scripts": {
     "build": "echo 'No build step required for serverless functions'",
-    "dev": "vercel dev",
-    "deploy": "vercel --prod"
+    "dev": "npx vercel@65 dev",
+    "deploy": "npx vercel@65 --prod"
   },
   "dependencies": {
-    "@vercel/node": "^3.2.21",
-    "resend": "^4.0.1"
+    "resend": "^6.51.2"
   },
   "devDependencies": {
     "@types/node": "^20.17.9",
-    "typescript": "^5.7.2",
-    "vercel": "^48.10.2"
+    "typescript": "^5.7.2"
   }
 }

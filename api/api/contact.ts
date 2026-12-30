@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '../lib/http';
 import { Resend } from 'resend';
 
 import { escapeHtml } from '../lib/escapeHtml';
