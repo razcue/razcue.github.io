@@ -12,4 +12,5 @@ Assumed business rules: none
 - [x] Remove `@vercel/node` and `vercel`: their latest versions (44 and 69) still had 36 alerts
   - evidence: only two types were used, now in `api/lib/http.ts`; the deploy runs its own `npx vercel@65`;
     `npm audit` in `api/` → 38 to 0; type-check passes
-- [ ] After the deploy: send one real message with the contact form
+- [x] After the deploy: one real message sent with the contact form
+  - evidence: the user confirmed that the email arrived
