@@ -446,14 +446,15 @@ export default {
   openTo: {
     title: 'Currently employed, open to relocation and new opportunities',
     intro:
-      "Below are the roles I'm targeting and my availability. If you think I might be a good fit, let's talk!",
+      "I've worked in e-commerce, emergency services, logistics, tourism, business management and more. I start by understanding the problem your clients or your team face, then build the software that solves it. Have one in mind? Let's talk!",
     rolesTitle: 'Target Roles',
     roles: [
-      'Frontend Developer',
-      'Full Stack Developer',
-      'Backend Developer',
-      'QA Automation',
+      'Full Stack Engineer',
+      'Product Engineer',
+      'Senior Frontend Engineer',
     ],
+    tools:
+      'Daily tools: Claude Code, spec-driven development and automated tests.',
     preferredRole: 'Preferred',
     availabilityTitle: 'Availability & Location',
     availability: [

@@ -14,4 +14,5 @@
 | [feature 008-astro-7](features/008-astro-7.md) — Move the site to Astro 7 | done | 4/4 | — |
 | [feature 009-blog-reading](features/009-blog-reading.md) — Make blog articles easier to read and explore | done | 5/5 | — |
 | [feature 010-phone-buttons-and-article-header](features/010-phone-buttons-and-article-header.md) — Easier phone buttons and article titles first | done | 3/3 | — |
+| [feature 011-open-to-roles](features/011-open-to-roles.md) — Update the Open To roles to current job titles | done | 2/2 | — |
 | [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | done | 23/23 | — |

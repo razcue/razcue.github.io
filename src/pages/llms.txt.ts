@@ -27,7 +27,7 @@ export async function GET() {
 This is the personal portfolio and blog of Rayko Azcue Pérez (razcue). The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
 
 - Open to global remote roles (English or Spanish, hours compatible with the Cuba time zone) and to relocation with family to Spain, Portugal, Latin America, Australia or other Mediterranean countries. Relocation requires visa sponsorship for the family.
-- Target roles: Frontend Developer (preferred), Full Stack Developer, Backend Developer, QA Automation.
+- Target roles: Full Stack Engineer (preferred), Product Engineer, Senior Frontend Engineer.
 - Languages: Spanish (native), English (C1).
 
 ## Profile

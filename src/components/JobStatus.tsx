@@ -10,10 +10,10 @@ export default function JobStatus({ locale }: JobStatusProps) {
   return (
     <section
       id="open-to"
-      className="min-h-[100dvh] flex items-center px-2 lg:px-6 lg:px-8"
+      className="min-h-[100dvh] flex items-center short:pb-11 px-2 lg:px-6 lg:px-8"
     >
       <div className="w-full">
-        <h2 className="text-lg short:text-base sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
+        <h2 className="text-lg short:text-base short:leading-tight sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
           {t.openTo.title}
         </h2>
         <p className="text-text-secondary text-xs sm:text-base lg:text-lg mb-4 short:mb-2 lg:mb-8">
@@ -26,13 +26,13 @@ export default function JobStatus({ locale }: JobStatusProps) {
             <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-text mb-2 lg:mb-4">
               {t.openTo.rolesTitle}
             </h3>
-            <ul className="space-y-2 short:space-y-1">
+            <ul className="space-y-2 short:space-y-0.5">
               {t.openTo.roles.map((role: string, i: number) => (
                 <li
                   key={i}
                   className="flex items-center gap-2 text-text-secondary text-xs sm:text-base lg:text-lg"
                 >
-                  <span className="i-tabler-check w-5 h-5 text-accent" />
+                  <span className="i-tabler-check w-5 h-5 text-accent flex-shrink-0" />
                   {role}
                   {i === 0 && (
                     <span className="ml-0 sm:ml-2 px-2 pb-[0.02rem] pt-[0.1rem] text-[0.65rem] sm:text-base sm:pb-0.5 sm:pt-1 sm:px-3 border border-accent text-accent rounded-full">
@@ -42,6 +42,9 @@ export default function JobStatus({ locale }: JobStatusProps) {
                 </li>
               ))}
             </ul>
+            <p className="mt-3 short:mt-2 lg:mt-6 text-text-secondary text-xs sm:text-base lg:text-lg">
+              {t.openTo.tools}
+            </p>
           </div>
 
           {/* Availability */}
@@ -49,7 +52,7 @@ export default function JobStatus({ locale }: JobStatusProps) {
             <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-text mb-2 lg:mb-4">
               {t.openTo.availabilityTitle}
             </h3>
-            <ul className="space-y-2 short:space-y-1 mb-6 short:mb-3">
+            <ul className="space-y-2 short:space-y-0.5 mb-6 short:mb-3">
               {t.openTo.availability.map((item: string, i: number) => (
                 <li
                   key={i}

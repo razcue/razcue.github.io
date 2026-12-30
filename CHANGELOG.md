@@ -6,6 +6,14 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.9.2] - 2026-12-30
+
+### Changed
+
+- "Open To" lists current job titles, with Full Stack Engineer as the preferred one, describes
+  the sectors I've worked in and how I approach a client's problem, and names my daily tools. The chat and
+  `llms.txt` use the same titles.
+
 ## [1.9.1] - 2026-12-29
 
 ### Changed
@@ -280,6 +288,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.9.2]: https://github.com/razcue/razcue.github.io/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/razcue/razcue.github.io/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/razcue/razcue.github.io/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/razcue/razcue.github.io/compare/v1.8.1...v1.8.2

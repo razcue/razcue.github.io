@@ -15,14 +15,15 @@ export default {
   openTo: {
     title: 'Actualmente empleado, abierto a reubicación y nuevas oportunidades',
     intro:
-      'Abajo están los roles que me interesan y mi disponibilidad. Si crees que puedo ser un buen candidato, ¡hablemos!',
+      'He trabajado en comercio electrónico, servicios de emergencia, logística, turismo, gestión empresarial y más. Primero entiendo el problema de tus clientes o de tu equipo y luego creo el software que lo resuelve. ¿Tienes uno en mente? ¡Hablemos!',
     rolesTitle: 'Roles Buscados',
     roles: [
-      'Frontend Developer',
-      'Full Stack Developer',
-      'Backend Developer',
-      'QA Automation',
+      'Ingeniero Full Stack',
+      'Product Engineer',
+      'Ingeniero Frontend Senior',
     ],
+    tools:
+      'Uso a diario: Claude Code, desarrollo guiado por especificaciones y tests automatizados.',
     preferredRole: 'Preferido',
     availabilityTitle: 'Disponibilidad y Ubicación',
     availability: [
