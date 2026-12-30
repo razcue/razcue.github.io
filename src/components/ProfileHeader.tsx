@@ -17,9 +17,9 @@ export default function ProfileHeader({ t }: ProfileHeaderProps) {
             {t.hero.name}
           </h1>
           <div className="flex justify-between">
-            <h2 className="text-base md:text-xl lg:text-2xl text-accent">
+            <p className="text-base md:text-xl lg:text-2xl text-accent">
               {t.hero.subtitle}
-            </h2>
+            </p>
             <a
               className="hidden lg:block i-tabler-brand-github?mask text-lg md:text-2xl lg:text-3xl bg-text-secondary hover:bg-accent transition-colors mt-0.5 lg:mt-0"
               href="https://github.com/razcue"

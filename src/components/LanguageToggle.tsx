@@ -29,7 +29,7 @@ export default function LanguageToggle({
     <button
       type="button"
       onClick={toggleLanguage}
-      className="text-sm md:text-base font-medium text-primary hover:text-accent transition-colors cursor-pointer"
+      className="min-w-10 min-h-7 -my-1 text-sm md:text-base font-medium text-primary hover:text-accent transition-colors cursor-pointer"
       // The accessible name starts with the visible text (WCAG 2.5.3)
       aria-label={t.a11y.switchLanguage}
     >

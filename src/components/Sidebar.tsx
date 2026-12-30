@@ -151,20 +151,21 @@ export default function Sidebar({
       {/* Main Navigation - Only show on home page */}
       {showNavigation && (
         <>
-          <ul className="block lg:hidden space-y-4 mb-2 md:mb-6 pl-2">
+          {/* Each button is larger than its square, so it's easy to tap. The
+              negative margins keep the squares where they were. */}
+          <ul className="block lg:hidden -mt-2 mb-0 md:mb-4">
             {navItems.map((item) => (
               <li key={item.id}>
                 <button
                   onClick={() => scrollToSection(item.id)}
-                  className={`flex items-center justify-start gap-4 text-sm transition-all text-left cursor-pointer group ${
-                    activeSection === item.id
-                      ? 'text-accent w-9/12'
-                      : 'text-text-secondary hover:text-accent w-8/12'
-                  }`}
+                  className="flex items-center justify-center w-10 h-7 cursor-pointer"
                   aria-label={item.label}
+                  aria-current={
+                    activeSection === item.id ? 'location' : undefined
+                  }
                 >
                   <div
-                    className={`w-4 h-3 border-2 duration-500 transition-all ${activeSection === item.id ? 'border-accent rotate-65' : 'border-text-secondary opacity-30'}`}
+                    className={`w-3 h-3 border-2 duration-500 transition-all ${activeSection === item.id ? 'border-accent rotate-65' : 'border-text-secondary opacity-30'}`}
                   />
                 </button>
               </li>
@@ -182,7 +183,7 @@ export default function Sidebar({
           <li>
             <a
               href={locale === 'es' ? '/es/blog/' : '/blog/'}
-              className="text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
+              className="pl-2 pr-2 -ml-2 -mr-2 text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
               style={{ writingMode: 'vertical-rl' }}
             >
               <span className="font-medium">{t.nav.blog}</span>
@@ -238,7 +239,7 @@ export default function Sidebar({
       <div className="flex flex-col items-center">
         <a
           href="mailto:razcue@yandex.com"
-          className="text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
+          className="pl-2 pr-2 -ml-2 -mr-2 text-text-secondary hover:text-accent transition-colors text-xs md:text-sm font-medium tracking-widest"
           style={{ writingMode: 'vertical-rl' }}
         >
           razcue@yandex.com

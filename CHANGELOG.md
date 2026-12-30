@@ -6,6 +6,18 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.9.1] - 2026-12-29
+
+### Changed
+
+- Blog articles start with the title, and the main image is smaller on large screens.
+
+### Fixed
+
+- The section, language, blog and email buttons on phones have a larger area to tap.
+- Screen readers no longer announce the job title as a section heading, and know which
+  section is open on phones.
+
 ## [1.9.0] - 2026-12-29
 
 ### Added
@@ -268,6 +280,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.9.1]: https://github.com/razcue/razcue.github.io/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/razcue/razcue.github.io/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/razcue/razcue.github.io/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/razcue/razcue.github.io/compare/v1.8.0...v1.8.1

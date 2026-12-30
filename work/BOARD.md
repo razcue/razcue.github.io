@@ -10,7 +10,8 @@
 | [feature 004-social-links](features/004-social-links.md) — Link the dev.to and Bluesky profiles | done | 2/2 | — |
 | [feature 005-social-templates](features/005-social-templates.md) — Social post templates | done | 4/4 | — |
 | [feature 006-chat-links-and-security](features/006-chat-links-and-security.md) — Safe security updates, small fixes and a more useful chat | done | 6/6 | — |
-| [feature 007-api-security-updates](features/007-api-security-updates.md) — Security updates for the API | in-progress | 3/3 | — |
+| [feature 007-api-security-updates](features/007-api-security-updates.md) — Security updates for the API | done | 3/3 | — |
 | [feature 008-astro-7](features/008-astro-7.md) — Move the site to Astro 7 | done | 4/4 | — |
-| [feature 009-blog-reading](features/009-blog-reading.md) — Make blog articles easier to read and explore | done | 4/4 | — |
+| [feature 009-blog-reading](features/009-blog-reading.md) — Make blog articles easier to read and explore | done | 5/5 | — |
+| [feature 010-phone-buttons-and-article-header](features/010-phone-buttons-and-article-header.md) — Easier phone buttons and article titles first | done | 3/3 | — |
 | [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | done | 23/23 | — |

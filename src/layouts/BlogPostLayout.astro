@@ -132,22 +132,6 @@ const shareLinks = [
         )
       }
       <article class="min-w-0 xl:col-start-1 xl:row-start-1">
-        <!-- Hero Image -->
-        {
-          heroImage && (
-            <img
-              src={heroImage}
-              srcset={heroSrcSet(heroImage)}
-              sizes={heroSizes.post}
-              width="1200"
-              height="630"
-              fetchpriority="high"
-              alt={title}
-              class="w-full h-auto aspect-[1200/630] object-cover rounded-lg mb-8"
-            />
-          )
-        }
-
         <!-- Header -->
         <header class="mb-8">
           <div
@@ -221,6 +205,22 @@ const shareLinks = [
             )
           }
         </header>
+
+        <!-- Hero Image -->
+        {
+          heroImage && (
+            <img
+              src={heroImage}
+              srcset={heroSrcSet(heroImage)}
+              sizes={heroSizes.post}
+              width="1200"
+              height="630"
+              fetchpriority="high"
+              alt={title}
+              class="w-full max-w-[44rem] h-auto aspect-[1200/630] object-cover rounded-lg mb-8"
+            />
+          )
+        }
 
         {
           showContents && (
