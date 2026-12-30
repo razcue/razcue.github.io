@@ -65,8 +65,8 @@ export const heroSrcSet = (heroImage: string) =>
 // Rendered widths, as `sizes`. Every page keeps a 3rem (lg: 5rem) fixed
 // sidebar on the right; the rest is each layout's padding.
 export const heroSizes = {
-  // Blog post: max-w-4xl article with px-6
-  post: '(min-width: 1024px) 848px, calc(100vw - 6rem)',
+  // Blog post: 50rem column with px-6
+  post: '(min-width: 896px) 800px, calc(100vw - 6rem)',
   // Blog index card: two columns from md, one column below
   card: '(min-width: 1280px) 540px, (min-width: 768px) calc(50vw - 5rem), calc(100vw - 4rem)',
   // Featured post: half the card from lg, full width below

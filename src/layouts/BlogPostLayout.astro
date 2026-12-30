@@ -2,17 +2,20 @@
 // Shared page for a blog post in either locale. The [slug].astro pages only
 // pick the entries; everything a reader sees comes from here and from i18n.
 import { existsSync } from 'node:fs';
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import { getTranslation } from '../utils/i18n';
-import { heroSizes, heroSrcSet } from '../components/blog/types';
+import BlogCard from '../components/blog/BlogCard';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { heroSizes, heroSrcSet, toPostSummary } from '../components/blog/types';
+import { getTranslation, pickMessages } from '../utils/i18n';
+import { relatedPosts } from '../utils/related-posts';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const {
   title,
   seoTitle,
@@ -51,6 +54,20 @@ const formattedUpdatedDate = updatedDate
 const slug = entry.id.replace(/^(en|es)\//, '');
 const ogPng = `/blog-images/${slug}-og.png`;
 const image = existsSync(`public${ogPng}`) ? ogPng : heroImage;
+
+// Main sections only: with the subsections, long articles get a very long list
+const sections = headings.filter(({ depth }) => depth === 2);
+const showContents = sections.length >= 3;
+
+const related = relatedPosts(
+  toPostSummary(entry),
+  (
+    await getCollection(
+      'blog',
+      ({ data }) => data.locale === locale && !data.draft
+    )
+  ).map(toPostSummary)
+);
 
 // Search results show ~60 characters: add the name only when it fits
 const pageTitle = seoTitle ?? title;
@@ -98,225 +115,310 @@ const shareLinks = [
 
 <BaseLayout {...seo}>
   <!-- Main Content -->
-  <main
-    id="main-content"
-    tabindex="-1"
-    class="flex-1 overflow-y-auto focus:outline-none"
-  >
-    <article class="container mx-auto px-6 py-12 max-w-4xl">
-      <!-- Hero Image -->
+  <!-- No overflow here: it would stop the table of contents from sticking -->
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+    <div
+      class="mx-auto px-6 py-12 max-w-[53rem] xl:max-w-[68rem] xl:grid xl:grid-cols-[minmax(0,50rem)_12rem] xl:gap-12"
+    >
       {
-        heroImage && (
-          <img
-            src={heroImage}
-            srcset={heroSrcSet(heroImage)}
-            sizes={heroSizes.post}
-            width="1200"
-            height="630"
-            fetchpriority="high"
-            alt={title}
-            class="w-full h-auto aspect-[1200/630] object-cover rounded-lg mb-8"
-          />
+        showContents && (
+          <aside class="hidden xl:block xl:col-start-2 xl:row-start-1">
+            <TableOfContents
+              headings={sections}
+              title={t.blog.contents}
+              variant="side"
+            />
+          </aside>
         )
       }
+      <article class="min-w-0 xl:col-start-1 xl:row-start-1">
+        <!-- Hero Image -->
+        {
+          heroImage && (
+            <img
+              src={heroImage}
+              srcset={heroSrcSet(heroImage)}
+              sizes={heroSizes.post}
+              width="1200"
+              height="630"
+              fetchpriority="high"
+              alt={title}
+              class="w-full h-auto aspect-[1200/630] object-cover rounded-lg mb-8"
+            />
+          )
+        }
 
-      <!-- Header -->
-      <header class="mb-8">
-        <div
-          class="flex flex-wrap items-center gap-3 text-sm text-text-secondary mb-4"
-        >
-          <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        <!-- Header -->
+        <header class="mb-8">
+          <div
+            class="flex flex-wrap items-center gap-3 text-sm text-text-secondary mb-4"
+          >
+            <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+            {
+              formattedUpdatedDate && (
+                <>
+                  <span>•</span>
+                  <span>
+                    {t.blog.updated} {formattedUpdatedDate}
+                  </span>
+                </>
+              )
+            }
+            <span>•</span>
+            <span class="inline-flex items-center gap-1">
+              <span class="i-tabler-clock w-4 h-4" aria-hidden="true"></span>
+              {readingTime}
+              {t.blog.minRead}
+            </span>
+          </div>
+
+          <h1 class="text-4xl md:text-5xl font-bold text-text mb-4">{title}</h1>
+          <p class="text-xl text-text-secondary mb-6 max-w-[44rem]">
+            {description}
+          </p>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            {
+              tags.map((tag: string) => (
+                <a
+                  href={`${localePrefix}/blog/?tag=${tag}`}
+                  class="text-sm px-3 py-1 bg-accent/10 text-accent rounded-lg hover:bg-accent/20 transition-colors"
+                >
+                  #{tag}
+                </a>
+              ))
+            }
+          </div>
+
+          <!-- Project Links -->
           {
-            formattedUpdatedDate && (
-              <>
-                <span>•</span>
-                <span>
-                  {t.blog.updated} {formattedUpdatedDate}
-                </span>
-              </>
+            (liveUrl || githubUrl) && (
+              <div class="flex flex-wrap gap-3 pt-4 border-t border-surface">
+                {liveUrl && (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-accent text-surface rounded-lg hover:bg-accent/90 transition-colors text-sm font-medium"
+                  >
+                    <span class="i-tabler-link w-4 h-4" aria-hidden="true" />
+                    {t.blog.liveDemo}
+                  </a>
+                )}
+                {githubUrl && (
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-surface text-text rounded-lg hover:bg-accent/20 transition-colors text-sm font-medium"
+                  >
+                    <span class="i-tabler-code w-4 h-4" aria-hidden="true" />
+                    {t.blog.viewCode}
+                  </a>
+                )}
+              </div>
             )
           }
-          <span>•</span>
-          <span class="inline-flex items-center gap-1">
-            <span class="i-tabler-clock w-4 h-4" aria-hidden="true"></span>
-            {readingTime}
-            {t.blog.minRead}
-          </span>
-        </div>
+        </header>
 
-        <h1 class="text-4xl md:text-5xl font-bold text-text mb-4">{title}</h1>
-        <p class="text-xl text-text-secondary mb-6">{description}</p>
-
-        <!-- Tags -->
-        <div class="flex flex-wrap gap-2 mb-6">
-          {
-            tags.map((tag: string) => (
-              <a
-                href={`${localePrefix}/blog/?tag=${tag}`}
-                class="text-sm px-3 py-1 bg-accent/10 text-accent rounded-lg hover:bg-accent/20 transition-colors"
-              >
-                #{tag}
-              </a>
-            ))
-          }
-        </div>
-
-        <!-- Project Links -->
         {
-          (liveUrl || githubUrl) && (
-            <div class="flex flex-wrap gap-3 pt-4 border-t border-surface">
-              {liveUrl && (
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 bg-accent text-surface rounded-lg hover:bg-accent/90 transition-colors text-sm font-medium"
-                >
-                  <span class="i-tabler-link w-4 h-4" aria-hidden="true" />
-                  {t.blog.liveDemo}
-                </a>
-              )}
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 bg-surface text-text rounded-lg hover:bg-accent/20 transition-colors text-sm font-medium"
-                >
-                  <span class="i-tabler-code w-4 h-4" aria-hidden="true" />
-                  {t.blog.viewCode}
-                </a>
-              )}
+          showContents && (
+            <div class="xl:hidden mb-8">
+              <TableOfContents
+                headings={sections}
+                title={t.blog.contents}
+                variant="inline"
+              />
             </div>
           )
         }
-      </header>
 
-      <!-- Article Content -->
-      <div class="prose prose-lg dark:prose-invert max-w-none mb-12">
-        <Content />
-      </div>
+        <!-- Article Content -->
+        <div class="prose prose-lg dark:prose-invert max-w-none mb-12">
+          <Content />
+        </div>
 
-      <!-- Share Buttons -->
-      <div class="border-t border-surface pt-8 mb-12">
-        <h3 class="text-lg font-semibold text-text mb-4">
-          {t.blog.shareArticle}
-        </h3>
-        <div class="flex flex-wrap gap-3">
-          {
-            shareLinks.map(({ name, href, background }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={`px-4 py-2 ${background} text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium`}
+        <!-- Share Buttons -->
+        <div class="border-t border-surface pt-8 mb-12">
+          <h3 class="text-lg font-semibold text-text mb-4">
+            {t.blog.shareArticle}
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            {
+              shareLinks.map(({ name, href, background }) => (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`px-4 py-2 ${background} text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium`}
+                >
+                  {t.blog.shareOn} {name}
+                </a>
+              ))
+            }
+            <button
+              type="button"
+              id="copy-link"
+              data-url={postUrl}
+              data-copied={t.blog.linkCopied}
+              class="px-4 py-2 bg-surface text-text border border-text-secondary rounded-lg hover:text-accent hover:border-accent transition-colors text-sm font-medium cursor-pointer"
+            >
+              <span aria-live="polite">{t.blog.copyLink}</span>
+            </button>
+          </div>
+          <script is:inline>
+            (function () {
+              var button = document.getElementById('copy-link');
+              if (!button) return;
+              var label = button.querySelector('span');
+              var text = label.textContent;
+              button.addEventListener('click', function () {
+                navigator.clipboard.writeText(button.dataset.url).then(
+                  function () {
+                    label.textContent = button.dataset.copied;
+                    setTimeout(function () {
+                      label.textContent = text;
+                    }, 2000);
+                  },
+                  // Copying is blocked: show the address to copy it by hand
+                  function () {
+                    label.textContent = button.dataset.url;
+                  }
+                );
+              });
+            })();
+          </script>
+        </div>
+
+        <!-- What to read next -->
+        {
+          related.length > 0 && (
+            <section
+              aria-labelledby="keep-reading"
+              class="border-t border-surface pt-8 mb-12"
+            >
+              <h2
+                id="keep-reading"
+                class="text-lg font-semibold text-text mb-4"
               >
-                {t.blog.shareOn} {name}
-              </a>
-            ))
-          }
-          <button
-            type="button"
-            id="copy-link"
-            data-url={postUrl}
-            data-copied={t.blog.linkCopied}
-            class="px-4 py-2 bg-surface text-text border border-text-secondary rounded-lg hover:text-accent hover:border-accent transition-colors text-sm font-medium cursor-pointer"
-          >
-            <span aria-live="polite">{t.blog.copyLink}</span>
-          </button>
-        </div>
-        <script is:inline>
-          (function () {
-            var button = document.getElementById('copy-link');
-            if (!button) return;
-            var label = button.querySelector('span');
-            var text = label.textContent;
-            button.addEventListener('click', function () {
-              navigator.clipboard.writeText(button.dataset.url).then(
-                function () {
-                  label.textContent = button.dataset.copied;
-                  setTimeout(function () {
-                    label.textContent = text;
-                  }, 2000);
-                },
-                // Copying is blocked: show the address to copy it by hand
-                function () {
-                  label.textContent = button.dataset.url;
-                }
-              );
-            });
-          })();
-        </script>
-      </div>
+                {t.blog.keepReading}
+              </h2>
+              <div class="grid gap-6 sm:grid-cols-2">
+                {related.map((post) => (
+                  <BlogCard
+                    post={post}
+                    locale={locale}
+                    t={pickMessages(locale, ['blog'])}
+                  />
+                ))}
+              </div>
+            </section>
+          )
+        }
 
-      <!-- Giscus Comments: one thread per slug, shared by the EN and ES versions -->
-      <div class="border-t border-surface pt-8">
-        <h3 class="text-lg font-semibold text-text mb-4">{t.blog.comments}</h3>
-        <!-- Loaded only when the reader nears the comments, so the giscus
+        <!-- Giscus Comments: one thread per slug, shared by the EN and ES versions -->
+        <div class="border-t border-surface pt-8">
+          <h3 class="text-lg font-semibold text-text mb-4">
+            {t.blog.comments}
+          </h3>
+          <!-- Loaded only when the reader nears the comments, so the giscus
              script and iframe stay off the critical path -->
-        <div
-          id="giscus-comments"
-          class="min-h-48"
-          data-repo="razcue/razcue.github.io"
-          data-repo-id="R_kgDOP-jCog"
-          data-category="Blog Comments"
-          data-category-id="DIC_kwDOP-jCos4Cx5Lu"
-          data-mapping="specific"
-          data-term={slug}
-          data-strict="1"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-lang={locale}
-          data-loading="lazy"
-        >
-        </div>
-        <script is:inline>
-          (function () {
-            var box = document.getElementById('giscus-comments');
-            if (!box) return;
-            var giscusTheme = function () {
-              return document.documentElement.getAttribute('data-theme') ===
-                'light'
-                ? 'noborder_light'
-                : 'noborder_dark';
-            };
-            var load = function () {
-              var s = document.createElement('script');
-              s.src = 'https://giscus.app/client.js';
-              s.async = true;
-              s.crossOrigin = 'anonymous';
-              for (var key in box.dataset) s.dataset[key] = box.dataset[key];
-              s.dataset.theme = giscusTheme();
-              box.appendChild(s);
-            };
-            if (!('IntersectionObserver' in window)) return load();
-            var io = new IntersectionObserver(
-              function (entries) {
-                if (!entries[0].isIntersecting) return;
-                io.disconnect();
-                load();
-              },
-              { rootMargin: '600px 0px' }
-            );
-            io.observe(box);
-            // Follow the site's theme toggle
-            new MutationObserver(function () {
-              var frame = box.querySelector('iframe.giscus-frame');
-              if (!frame || !frame.contentWindow) return;
-              frame.contentWindow.postMessage(
-                { giscus: { setConfig: { theme: giscusTheme() } } },
-                'https://giscus.app'
+          <div
+            id="giscus-comments"
+            class="min-h-48"
+            data-repo="razcue/razcue.github.io"
+            data-repo-id="R_kgDOP-jCog"
+            data-category="Blog Comments"
+            data-category-id="DIC_kwDOP-jCos4Cx5Lu"
+            data-mapping="specific"
+            data-term={slug}
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-lang={locale}
+            data-loading="lazy"
+          >
+          </div>
+          <script is:inline>
+            (function () {
+              var box = document.getElementById('giscus-comments');
+              if (!box) return;
+              var giscusTheme = function () {
+                return document.documentElement.getAttribute('data-theme') ===
+                  'light'
+                  ? 'noborder_light'
+                  : 'noborder_dark';
+              };
+              var load = function () {
+                var s = document.createElement('script');
+                s.src = 'https://giscus.app/client.js';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                for (var key in box.dataset) s.dataset[key] = box.dataset[key];
+                s.dataset.theme = giscusTheme();
+                box.appendChild(s);
+              };
+              if (!('IntersectionObserver' in window)) return load();
+              var io = new IntersectionObserver(
+                function (entries) {
+                  if (!entries[0].isIntersecting) return;
+                  io.disconnect();
+                  load();
+                },
+                { rootMargin: '600px 0px' }
               );
-            }).observe(document.documentElement, {
-              attributes: true,
-              attributeFilter: ['data-theme'],
-            });
-          })();
-        </script>
-      </div>
-    </article>
+              io.observe(box);
+              // Follow the site's theme toggle
+              new MutationObserver(function () {
+                var frame = box.querySelector('iframe.giscus-frame');
+                if (!frame || !frame.contentWindow) return;
+                frame.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: giscusTheme() } } },
+                  'https://giscus.app'
+                );
+              }).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme'],
+              });
+            })();
+          </script>
+        </div>
+      </article>
+    </div>
   </main>
+  <!-- Marks the section being read in the table of contents -->
+  <script is:inline>
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('[data-toc] a'));
+      if (!links.length) return;
+      var targets = links.map(function (link) {
+        return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      });
+      var waiting = false;
+      var update = function () {
+        waiting = false;
+        var current = -1;
+        targets.forEach(function (target, i) {
+          if (target && target.getBoundingClientRect().top < 160) current = i;
+        });
+        links.forEach(function (link, i) {
+          if (i === current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      addEventListener(
+        'scroll',
+        function () {
+          if (waiting) return;
+          waiting = true;
+          requestAnimationFrame(update);
+        },
+        { passive: true }
+      );
+    })();
+  </script>
 </BaseLayout>
 
 <style is:global>
@@ -337,7 +439,20 @@ const shareLinks = [
     margin-bottom: 1em;
   }
 
+  /* About 80 characters per line. Code, tables, charts and callouts use the
+     whole column. */
+  .prose > :is(p, ul, ol, blockquote) {
+    max-width: 44rem;
+  }
+
+  @media (min-width: 1024px) {
+    .prose > :is(p, ul, ol, blockquote) {
+      font-size: 1.125rem;
+    }
+  }
+
   .prose h2 {
+    scroll-margin-top: 2rem;
     font-size: 1.875rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--surface);
@@ -397,6 +512,22 @@ const shareLinks = [
   .prose ol {
     margin: 1.25rem 0;
     padding-left: 1.75rem;
+  }
+
+  /* The CSS reset removes the markers. Only the article's own lists get them
+     back, not the ones inside components such as BubbleTimeline */
+  .prose > ul,
+  .prose > :is(ul, ol) ul {
+    list-style: disc;
+  }
+
+  .prose > ol,
+  .prose > :is(ul, ol) ol {
+    list-style: decimal;
+  }
+
+  .prose > :is(ul, ol) li::marker {
+    color: var(--accent);
   }
 
   .prose li {

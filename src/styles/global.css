@@ -32,8 +32,16 @@ html {
   overflow-x: hidden;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* clip, not hidden: hidden turns the body into a scroll container, and
+   position: sticky stops working inside it */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Specific component styles - Custom scrollbar hiding */

@@ -42,7 +42,8 @@ seoTitle: '...'            # optional: shorter <title> when title is over ~60 ch
 description: '...'         # 120–160 chars: it's the search snippet
 pubDate: YYYY-MM-DD        # the real publish date, same in both locales
 heroImage: '/blog-images/<slug>-hero.webp'   # must match a real file in public/
-tags: [...]                # English tags in en/, Spanish tags in es/
+tags: [...]                # English tags in en/, Spanish tags in es/; reuse tags of
+                           # earlier posts: shared tags decide "Keep reading"
 draft: false
 featured: false
 readingTime: N

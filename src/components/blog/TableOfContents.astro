@@ -1,0 +1,76 @@
+---
+// The article's main sections. `side` stays next to the text on wide screens;
+// `inline` is a collapsible list above it on the rest.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  title: string;
+  variant: 'side' | 'inline';
+}
+
+const { headings, title, variant } = Astro.props;
+---
+
+{
+  variant === 'side' ? (
+    <nav
+      aria-label={title}
+      data-toc
+      class="sticky top-12 max-h-[calc(100dvh-6rem)] overflow-y-auto"
+    >
+      <p class="text-sm font-semibold text-text mb-3">{title}</p>
+      <ul class="border-l border-text-secondary/30 text-sm">
+        {headings.map(({ slug, text }) => (
+          <li>
+            <a
+              href={`#${slug}`}
+              class="toc-link block -ml-px border-l-2 border-transparent py-1.5 pl-4 text-text-secondary hover:text-accent transition-colors"
+            >
+              {text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ) : (
+    <nav aria-label={title}>
+      <details class="toc-details rounded-lg bg-surface">
+        <summary class="flex items-center justify-between gap-2 px-4 py-3 font-semibold text-text cursor-pointer">
+          {title}
+          <span
+            class="toc-chevron i-tabler-chevron-down w-5 h-5 shrink-0 text-text-secondary transition-transform"
+            aria-hidden="true"
+          />
+        </summary>
+        <ul class="px-4 pb-3">
+          {headings.map(({ slug, text }) => (
+            <li>
+              <a
+                href={`#${slug}`}
+                class="block py-2 text-text-secondary hover:text-accent transition-colors"
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+  )
+}
+
+<style is:global>
+  .toc-link[aria-current] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .toc-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-details[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+</style>

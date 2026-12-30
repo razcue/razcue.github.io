@@ -47,6 +47,8 @@ export default {
     copyLink: 'Copiar enlace',
     linkCopied: 'Enlace copiado',
     comments: 'Comentarios',
+    contents: 'En esta página',
+    keepReading: 'Sigue leyendo',
     updated: 'Actualizado',
     readMore: 'Leer más',
     liveDemo: 'Demo en vivo',

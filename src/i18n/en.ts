@@ -25,6 +25,8 @@ export default {
     copyLink: 'Copy link',
     linkCopied: 'Link copied',
     comments: 'Comments',
+    contents: 'On this page',
+    keepReading: 'Keep reading',
     updated: 'Updated',
     readMore: 'Read more',
     liveDemo: 'Live Demo',

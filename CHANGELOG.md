@@ -6,6 +6,25 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.9.0] - 2026-12-29
+
+### Added
+
+- Blog articles have a table of contents: beside the text on large screens, where it marks
+  the section being read, and as a collapsible list on the rest.
+- Two articles to read next at the end of each one: those with tags in common first, then
+  the newest.
+
+### Changed
+
+- Blog text is easier to read on large screens: about 80 characters per line instead of 110,
+  in a larger size. Code, tables and charts use more width than the text.
+- Jumps inside a page have no scroll animation for visitors who prefer reduced motion.
+
+### Fixed
+
+- Lists in blog articles show their bullets and numbers.
+
 ## [1.8.2] - 2026-12-29
 
 ### Changed
@@ -249,6 +268,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.9.0]: https://github.com/razcue/razcue.github.io/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/razcue/razcue.github.io/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/razcue/razcue.github.io/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/razcue/razcue.github.io/compare/v1.7.0...v1.8.0
