@@ -59,7 +59,7 @@ All output (briefs, emails, tailored resumes) goes to `job-hunt/applications/`, 
 ## Social Posts Workflow
 
 `social-posts` skill (`.claude/skills/social-posts/SKILL.md`): ideas, texts, images and captions for Instagram,
-Bluesky, WhatsApp and dev.to. Post files and calendar in `social/` (public). It never publishes.
+Bluesky, WhatsApp and dev.to. Post files in `social/posts/` (public), no calendar or schedule. It never publishes.
 
 ---
 

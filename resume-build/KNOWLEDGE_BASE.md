@@ -4,11 +4,17 @@ This file is an extracted, structured summary of the canonical LinkedIn content.
 
 ## Headline
 
-Front End & Full Stack Engineer | Vue · Nuxt · React · TypeScript · Laravel | Remote · Relocation
+Software Engineer · Full Stack & Product | Vue · Nuxt · React · TypeScript · Laravel · Supabase | Remote · Relocation
 
 ## About / Summary
 
-Front End & Full Stack Engineer with 8+ years building scalable, performant web applications across SaaS, e-commerce, and enterprise platforms. Expert in Vue, Nuxt, React and TypeScript. Focus areas include Core Web Vitals optimization, accessible UI, and pragmatic component design.
+Software engineer with 8+ years building reliable web applications for e-commerce, emergency services, logistics, tourism, business management and more. Turns client problems into working software, end to end, listens first, then builds, and measures success by conversions and business objectives met. Gives back to the developer community with open source tools: agent-kit and Blue CSS. Proven track record in remote teams across the US, Spain and LATAM. Focus areas include Core Web Vitals optimization, accessible UI, and pragmatic component design.
+
+Target roles: Full Stack Engineer (preferred), Product Engineer, Senior Frontend Engineer.
+
+Community: wants to give something back to the developer community, with open source tools (agent-kit, Blue CSS) and articles that share what I learn.
+
+Daily tools: Claude Code, spec-driven development and automated tests.
 
 Open to: Remote-first collaborator across EU/US/LATAM. Open to global remote roles, and relocation with family (visa sponsorship required) to Spain, Portugal, Latin America, Australia or other Mediterranean countries.
 
@@ -21,7 +27,7 @@ Technical highlights: Vue, Nuxt, React, TypeScript, Tailwind, Laravel, REST APIs
 
 ## Skills (not exhaustive)
 
-Vue, Nuxt, React, Next, Angular, Node.js, Express.js, Nest, JavaScript, TypeScript, Tailwind, UnoCSS, Laravel, Yii, Symfony, PHP, PostgreSQL, AWS S3, Redis, Docker, Elasticsearch, Swagger, CI/CD, PHPUnit, Faker, Mockery, a11y, Core Web Vitals, SEO, Vuetify, PrimeReact, NgZorro, .NET, C#, Supabase, Vercel, Cloudflare, Linux/Ubuntu, VPS Setup, n8n, Agent Coding, Mono-repos, Vite, Webpack, Redux, Pinia, Zustand, SWR, SSR, SSG, shadcn/ui, shadcn-vue, React Testing Library, StoryBook, Astro, Sanity, Express.js, Sequelize ORM, Doctrine ORM, OAuth2, Laravel Passport, RabbitMQ, Serverless, AWS Lambda, Vercel Serverless Functions, Vercel Edge Functions, Cloudflare Workers, Eloquent ORM, Laravel Sanctum, Inertia.js, GitHub Actions, Nginx, SSL/TLS, Postman, Bruno, Sentry, ESLint, Prettier, CodeRabbit, i18n, SCSS, SASS, BEM Methodology, Conventional Commits, SOLID Principles, DRY, KISS, YAGNI, Google Analytics, Google Search Console, Lighthouse.
+Vue, Nuxt, React, Next, Angular, Node.js, Express.js, Nest, JavaScript, TypeScript, Tailwind, UnoCSS, Laravel, Yii, Symfony, PHP, PostgreSQL, AWS S3, Redis, Docker, Elasticsearch, Swagger, CI/CD, PHPUnit, Faker, Mockery, a11y, Core Web Vitals, SEO, Vuetify, PrimeReact, NgZorro, .NET, C#, Supabase, Vercel, Cloudflare, Linux/Ubuntu, VPS Setup, n8n, Claude Code, Agent Coding, Spec-Driven Development, Automated Testing, MCP, Mono-repos, Vite, Webpack, Redux, Pinia, Zustand, SWR, SSR, SSG, shadcn/ui, shadcn-vue, React Testing Library, StoryBook, Astro, Sanity, Express.js, Sequelize ORM, Doctrine ORM, OAuth2, Laravel Passport, RabbitMQ, Serverless, AWS Lambda, Vercel Serverless Functions, Vercel Edge Functions, Cloudflare Workers, Eloquent ORM, Laravel Sanctum, Inertia.js, GitHub Actions, Nginx, SSL/TLS, Postman, Bruno, Sentry, ESLint, Prettier, CodeRabbit, i18n, SCSS, SASS, BEM Methodology, Conventional Commits, SOLID Principles, DRY, KISS, YAGNI, Google Analytics, Google Search Console, Lighthouse.
 
 ## Additional Skills (Soft Skills & Tools)
 
@@ -176,6 +182,12 @@ Team Leadership, Mentoring, Figma to Code, Pixel-Perfect Design, Mobile-First De
   - Built forms and reports for internal audits and asset numbers for locals.
   - Implemented automated report generation and audit trail logging, reducing manual reporting effort by ~20-30%.
   - Collaborated with cross-departmental stakeholders to align the system with regulations, smoothing audits and reducing rework.
+
+## Projects
+
+- agent-kit — https://razcue.github.io/agent-kit/ — Open source kit (MIT) that sets up a project for Claude Code: rules enforced by hooks, a small session context, work that resumes where it stopped, and specs traced to tests. TypeScript, Node.js, Nuxt, Claude Code, MCP.
+- Blue CSS — https://razcue.github.io/blue-css/ — Open source CSS framework (MIT, npm `@razcue/blue-css`) without classes, for MVPs: styles semantic, accessible HTML, works alongside Tailwind and shadcn, and ships only the CSS each project uses. Vite plugin, Nuxt module, CLI and reka-ui preset. CSS, JavaScript, Vite, Nuxt, Lightning CSS.
+- T3Super (alpha) — https://t3super.razcue-dev.workers.dev/ — 1v1 browser game based on tic-tac-toe, with random board rules, gear and abilities. Online, against a bot or on one screen. Nuxt, Vue, TypeScript, Supabase, Cloudflare.
 
 ## Common Technologies (reference only)
 

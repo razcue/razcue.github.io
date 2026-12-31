@@ -1,6 +1,6 @@
 ---
 name: social-posts
-description: 'Plan, write and generate social network posts for Rayko (Instagram, Bluesky, dev.to, WhatsApp): ideas, texts in English and Spanish, images from the four templates, a caption per network, and the content calendar. Use for "make this week''s posts", "social post", "Instagram carousel", "caption", "announce the article", "what should I post", or after an article or release is published. Never publishes.'
+description: 'Plan, write and generate social network posts for Rayko (Instagram, Bluesky, dev.to, WhatsApp): ideas, texts in English and Spanish, images from the four templates and a caption per network. Use for "make this week''s posts", "social post", "Instagram carousel", "caption", "announce the article", "what should I post", or after an article or release is published. Never publishes.'
 ---
 
 # Social Posts
@@ -25,7 +25,7 @@ The file format, templates and sizes are in `social/README.md`: read it before y
 | Bluesky   | Developers                 | English                     | One lesson or number, a link, a real image |
 | dev.to    | Developers                 | English                     | Full articles, a day or so after the site  |
 
-Pace: two Bluesky posts and one Instagram post a week, an article every two weeks. Fewer good posts beat filling the calendar. X is on hold (the account was suspended at sign-up): make nothing for it unless the author says it is back.
+No calendar or posting schedule: prepare posts when the author asks, and never set dates. X is on hold (the account was suspended at sign-up): make nothing for it unless the author says it is back.
 
 ## Voice
 
@@ -37,13 +37,12 @@ Pace: two Bluesky posts and one Instagram post a week, an article every two week
 
 ## Steps
 
-1. **Look around** (no questions yet): `social/calendar.md`, `ls social/posts/`, the top entries of `CHANGELOG.md`, and the newest posts in `src/content/blog/en/`.
-2. **Propose** what to post, in a short table: date, network, template, idea. Include what is already `ready`. Mix the kinds: useful tips, project news, results, lessons. Don't repeat a topic on the same network within a month. Wait for the author's choice, unless they already gave the idea.
+1. **Look around** (no questions yet): `ls social/posts/`, the top entries of `CHANGELOG.md`, and the newest posts in `src/content/blog/en/`.
+2. **Propose** what to post, in a short table: network, template, idea. Include posts in `social/posts/` that the author may not have published yet. Mix the kinds: useful tips, project news, results, lessons. Don't repeat a topic on the same network. Wait for the author's choice, unless they already gave the idea.
 3. **Write** `social/posts/<name>.yaml` from the closest example, with a caption for each network it goes to.
 4. **Generate**: `npm run social -- <name>`. It fails when a text doesn't fit or a caption is too long: shorten the text, don't drop the check.
 5. **Look at every image** you are going to hand over, and fix what reads badly at phone size.
 6. **Hand over**, per post: the folder's full path, which images in which order, the caption in a code block, and the steps for that network (below). Name any claim the author should confirm.
-7. **Update** `social/calendar.md`. Set `published` only when the author says so or you can see it on the public profile.
 
 ## Networks
 

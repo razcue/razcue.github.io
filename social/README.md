@@ -1,7 +1,7 @@
 # Social posts
 
 One text file per post, four templates, one command. The `social-posts` skill does the
-whole job, from the idea to the captions, and keeps `calendar.md`.
+whole job, from the idea to the captions.
 
 ```bash
 npm run social -- five-website-checks   # or --all

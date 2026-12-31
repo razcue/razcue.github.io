@@ -1,3 +1,21 @@
+{{#*inline "projects"}}
+{{#if projects.length}}
+<div class="section">
+  <div class="section-title">
+    {{#if (eq language "es")}}Proyectos{{else}}Projects{{/if}}
+  </div>
+  {{#each projects}}
+  <div class="entry compact">
+    <div class="entry-header">
+      <span class="organization">{{name}}</span>
+      <span class="location"><a href="https://{{url}}" style="color: #000; text-decoration: none">{{url}}</a></span>
+    </div>
+    <p>{{description}}</p>
+  </div>
+  {{/each}}
+</div>
+{{/if}}
+{{/inline}}
 <!doctype html>
 <html lang="{{language}}">
   <head>
@@ -33,6 +51,11 @@
       .header h1 {
         margin-bottom: 6px;
         font-size: 14pt;
+      }
+
+      .headline {
+        margin-bottom: 6px;
+        font-size: 11pt;
       }
 
       .header-divider {
@@ -129,8 +152,17 @@
           padding: 0;
         }
 
-        .entry {
-          page-break-inside: avoid;
+        /* A long job may continue on the next page; its title stays with
+           its first bullet, and no bullet is split */
+        .entry li,
+        .entry p {
+          break-inside: avoid;
+        }
+
+        .entry-header,
+        .position-header,
+        .entry li:first-child {
+          break-after: avoid;
         }
 
         /* Prevent orphan section titles */
@@ -153,6 +185,9 @@
     <!-- Header -->
     <div class="header">
       <h1>Rayko Azcue Pérez</h1>
+      {{#if headline}}
+      <div class="headline">{{headline}}</div>
+      {{/if}}
       <div class="header-divider"></div>
       <div class="contact-info">
         {{location}} • {{phone}} •
@@ -181,13 +216,15 @@
         {{#if (eq language "es")}}Highlights de Experiencia{{else}}Experience Highlights{{/if}}
       </div>
       {{#each experienceHighlights}}
-      <div class="entry" style="margin-bottom: 8px;">
+      <div class="entry" style="margin-bottom: 8px; display: flow-root;">
         <span>{{text}}</span>
         {{#if company}}<span style="float: right;">{{company}}</span>{{/if}}
       </div>
       {{/each}}
     </div>
     {{/if}}
+
+    {{#if isShort}}{{> projects}}{{/if}}
 
     <!-- Technical Skills -->
     {{#if skills}}
@@ -290,6 +327,7 @@
       </div>
       {{/each}}
     </div>
+    {{> projects}}
     {{/if}}
   </body>
 </html>

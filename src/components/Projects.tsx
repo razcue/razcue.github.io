@@ -21,7 +21,7 @@ interface ProjectItem {
 // dark one on the light theme. The hidden one is lazy, so it isn't downloaded.
 function Screenshot({ prefix, alt }: { prefix: string; alt: string }) {
   return (
-    <div className="relative shrink-0 w-28 sm:w-40 xl:w-full xl:aspect-[2/1]">
+    <div className="relative shrink-0 w-20 sm:w-40 xl:w-full xl:aspect-[2/1]">
       {(
         [
           ['dark-only', 'light'],
@@ -64,11 +64,11 @@ export default function Projects({ locale }: ProjectsProps) {
         <h2 className="text-lg sm:text-2xl lg:text-4xl font-bold text-text mb-1 sm:mb-2 lg:mb-4">
           {t.projects.title}
         </h2>
-        <p className="text-text-secondary text-sm sm:text-base lg:text-lg mb-3 lg:mb-6">
+        <p className="text-text-secondary text-xs sm:text-base lg:text-lg mb-3 lg:mb-4 2xl:mb-6">
           {t.projects.intro}
         </p>
 
-        <ul className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-6">
+        <ul className="grid grid-cols-1 xl:grid-cols-3 gap-3 short:gap-2 sm:gap-6 lg:gap-3 2xl:gap-6">
           {featured.map((project) => (
             <li
               key={project.title}
@@ -83,26 +83,26 @@ export default function Projects({ locale }: ProjectsProps) {
                   )}
                 />
               )}
-              <div className="flex flex-col flex-1 min-w-0 p-3 sm:p-4 xl:p-5">
-                <h3 className="text-base sm:text-lg xl:text-2xl font-semibold text-text mb-2">
+              <div className="flex flex-col flex-1 min-w-0 p-3 sm:p-4 lg:p-3 xl:p-4 2xl:p-5">
+                <h3 className="text-base sm:text-lg 2xl:text-2xl font-semibold text-text mb-1 sm:mb-2 lg:mb-1 xl:mb-2">
                   {project.title}
                 </h3>
-                <p className="sm:hidden lg:block xl:hidden text-text-secondary text-xs leading-relaxed mb-3">
+                <p className="sm:hidden lg:block 2xl:hidden text-text-secondary text-xs xl:text-sm leading-normal mb-2 xl:mb-3">
                   {project.shortDescription ?? project.description}
                 </p>
-                <p className="hidden sm:block lg:hidden xl:block text-text-secondary text-sm 2xl:text-base leading-relaxed mb-3">
+                <p className="hidden sm:block lg:hidden 2xl:block text-text-secondary text-sm leading-relaxed mb-3">
                   {project.description}
                 </p>
-                <p className="text-text-secondary hidden sm:block text-xs xl:text-sm font-mono mb-4">
+                <p className="text-text-secondary hidden sm:block lg:hidden xl:block text-xs font-mono mb-4">
                   {project.technologies.join(' · ')}
                 </p>
-                <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2 xl:gap-3 mt-auto">
+                <div className="flex gap-2 xl:gap-3 mt-auto">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener"
-                      className="sm:flex-1 lg:flex-none xl:flex-1 text-center whitespace-nowrap px-2 py-2 border border-accent bg-accent text-surface text-xs sm:text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
+                      className="flex-1 text-center whitespace-nowrap px-2 py-1.5 xl:py-2 border border-accent bg-accent text-surface text-xs sm:text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
                     >
                       {project.liveLabel ?? project.title}
                       <span className="sr-only"> {t.projects.newTab}</span>
@@ -113,7 +113,7 @@ export default function Projects({ locale }: ProjectsProps) {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener"
-                      className="sm:flex-1 lg:flex-none xl:flex-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2 py-2 border border-accent text-accent text-xs sm:text-sm font-medium rounded-lg hover:bg-accent/10 transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 xl:py-2 border border-accent text-accent text-xs sm:text-sm font-medium rounded-lg hover:bg-accent/10 transition-colors"
                     >
                       <i
                         className="i-tabler-brand-github w-4 h-4"

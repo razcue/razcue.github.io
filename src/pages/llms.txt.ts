@@ -22,7 +22,7 @@ export async function GET() {
 
   const body = `# Rayko Azcue
 
-> Software engineer with 8+ years of experience. Builds reliable software that businesses can trust with their money, designed to boost conversions and meet specific business objectives, from idea to production. Works across SaaS, e-commerce and enterprise platforms with Vue, Nuxt, React and TypeScript, plus Laravel, Node.js and Supabase on the back end. Creator of agent-kit, an open source kit for Claude Code.
+> Software engineer with 8+ years of experience. Builds reliable software that businesses can trust with their money, designed to boost conversions and meet specific business objectives, from idea to production. Works across SaaS, e-commerce and enterprise platforms with Vue, Nuxt, React and TypeScript, plus Laravel, Node.js and Supabase on the back end. Gives back to the developer community with open source tools: agent-kit, a kit for Claude Code, and Blue CSS, a CSS framework without classes.
 
 This is the personal portfolio and blog of Rayko Azcue Pérez (razcue). The site is available in English and Spanish; every Spanish page lives at the same path under \`/es/\`.
 
@@ -39,7 +39,8 @@ This is the personal portfolio and blog of Rayko Azcue Pérez (razcue). The site
 
 ## Projects
 
-- [agent-kit](${baseUrl}/agent-kit/en): open source kit that sets up a project for agent-driven development with Claude Code ([source](https://github.com/razcue/agent-kit))
+- [agent-kit](${baseUrl}/agent-kit/): open source kit that sets up a project for agent-driven development with Claude Code ([source](https://github.com/razcue/agent-kit))
+- [Blue CSS](${baseUrl}/blue-css/): open source CSS framework without classes that ships only the styles a project uses ([source](https://github.com/razcue/blue-css))
 - [T3Super](https://t3super.razcue-dev.workers.dev/): 1v1 tic-tac-toe browser game with random board rules, gear and abilities
 
 ## Blog

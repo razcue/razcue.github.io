@@ -256,8 +256,9 @@ export default {
   // Projects Section
   projects: {
     title: 'Projects',
-    intro: 'What I am building now. Try them, and tell me what you think.',
-    sourceCode: 'Source code',
+    intro:
+      'My small way of giving back to the developer community, plus a game. Try them, and tell me what you think.',
+    sourceCode: 'Source',
     screenshotAlt: 'Screenshot of {title}',
     newTab: '(opens in a new tab)',
     status: {
@@ -276,12 +277,27 @@ export default {
           'An open source kit that sets up a project for Claude Code. Answer a few questions and get rules enforced by hooks, a small session context, work that resumes where it stopped, and specs traced to tests.',
         technologies: ['TypeScript', 'Node.js', 'Nuxt', 'Claude Code', 'MCP'],
         githubUrl: 'https://github.com/razcue/agent-kit',
-        liveUrl: 'https://razcue.github.io/agent-kit/en',
-        liveLabel: 'Read the docs',
+        liveUrl: 'https://razcue.github.io/agent-kit/',
+        liveLabel: 'Docs',
         license: 'MIT',
         status: 'deployed',
         featured: true,
         screenshots: '/projects/agent-kit',
+      },
+      {
+        title: 'Blue CSS',
+        shortDescription:
+          'CSS without classes: write good HTML and ship only the styles you use.',
+        description:
+          'An open source CSS framework without classes. It styles semantic, accessible HTML, works alongside Tailwind and shadcn, and ships only the styles your pages use.',
+        technologies: ['CSS', 'JavaScript', 'Vite', 'Nuxt', 'reka-ui'],
+        githubUrl: 'https://github.com/razcue/blue-css',
+        liveUrl: 'https://razcue.github.io/blue-css/',
+        liveLabel: 'Docs',
+        license: 'MIT',
+        status: 'deployed',
+        featured: true,
+        screenshots: '/projects/blue-css',
       },
       {
         title: 'T3Super',

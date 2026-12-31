@@ -6,6 +6,25 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.10.0] - 2026-12-30
+
+### Added
+
+- Blue CSS, my open source CSS framework without classes, in the projects, the resume, the chat
+  and `llms.txt`.
+
+### Changed
+
+- The projects section fits three projects on one screen, and says why I build them: my small
+  way of giving back to the developer community.
+- The resume, in its one-page and full versions, matches the site: Software Engineer focused on
+  full stack and product work, starting from the client's problem. It also adds my projects and
+  daily tools, and the one-page version has a shorter list of skills.
+
+### Removed
+
+- The social posts calendar: posts are prepared on request, without dates.
+
 ## [1.9.2] - 2026-12-30
 
 ### Changed
@@ -288,6 +307,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.10.0]: https://github.com/razcue/razcue.github.io/compare/v1.9.2...v1.10.0
 [1.9.2]: https://github.com/razcue/razcue.github.io/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/razcue/razcue.github.io/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/razcue/razcue.github.io/compare/v1.8.2...v1.9.0

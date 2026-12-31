@@ -280,8 +280,8 @@ export default {
   projects: {
     title: 'Proyectos',
     intro:
-      'Lo que estoy construyendo ahora. Pruébalos y cuéntame qué te parecen.',
-    sourceCode: 'Código fuente',
+      'Mi granito de arena para la comunidad de desarrollo, y un juego. Pruébalos y cuéntame qué te parecen.',
+    sourceCode: 'Código',
     screenshotAlt: 'Captura de pantalla de {title}',
     newTab: '(se abre en una pestaña nueva)',
     status: {
@@ -300,17 +300,32 @@ export default {
           'Un kit de código abierto que prepara un proyecto para Claude Code. Respondes unas preguntas y obtienes reglas aplicadas con hooks, un contexto de sesión pequeño, trabajo que se retoma donde quedó y especificaciones conectadas a los tests.',
         technologies: ['TypeScript', 'Node.js', 'Nuxt', 'Claude Code', 'MCP'],
         githubUrl: 'https://github.com/razcue/agent-kit',
-        liveUrl: 'https://razcue.github.io/agent-kit/es',
-        liveLabel: 'Documentación',
+        liveUrl: 'https://razcue.github.io/agent-kit/',
+        liveLabel: 'Docs',
         license: 'MIT',
         status: 'deployed',
         featured: true,
         screenshots: '/projects/agent-kit',
       },
       {
+        title: 'Blue CSS',
+        shortDescription:
+          'CSS sin clases: escribe buen HTML e incluye solo los estilos que usas.',
+        description:
+          'Un framework CSS de código abierto y sin clases. Da estilo a HTML semántico y accesible, convive con Tailwind y shadcn, y solo incluye los estilos que tus páginas usan.',
+        technologies: ['CSS', 'JavaScript', 'Vite', 'Nuxt', 'reka-ui'],
+        githubUrl: 'https://github.com/razcue/blue-css',
+        liveUrl: 'https://razcue.github.io/blue-css/',
+        liveLabel: 'Docs',
+        license: 'MIT',
+        status: 'deployed',
+        featured: true,
+        screenshots: '/projects/blue-css',
+      },
+      {
         title: 'T3Super',
         shortDescription:
-          'Tres en raya 1 contra 1 con reglas al azar, equipo y habilidades. En línea o contra un bot.',
+          'Tres en raya 1 contra 1 con reglas al azar, equipo y habilidades.',
         description:
           'El tres en raya, a otro nivel: un juego 1 contra 1 en el navegador donde cada tablero sortea reglas al azar, los jugadores llevan equipo con habilidades y ganar un tablero significa golpear al rival hasta dejarlo sin vida. Juega en línea, contra un bot o en la misma pantalla.',
         technologies: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Cloudflare'],

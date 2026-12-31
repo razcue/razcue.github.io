@@ -112,6 +112,7 @@ For each accepted job, create `job-hunt/applications/YYYY-MM-DD-<company>-<role>
 
 - Posting link, date found, track (A/B), eligibility wording (quoted)
 - Company: what it does, size/stage, tech stack, anything recent (funding, launches)
+- Which public project fits the job, if any: agent-kit (developer tools, Claude Code), Blue CSS (frontend, accessibility, design systems) or T3Super (Nuxt, Supabase, games). Use one line in the email, with its link
 - Requirements mapped to evidence: requirement → matching experience (knowledge base or a Step 3 answer). Mark gaps honestly.
 - **Track A:** the relocation package checklist with quotes, the destination notes, and the visa route if it's known and verified (with sources)
 - **Questions to ask the employer**, e.g. dependent visas, spouse work rights, relocation support, family health cover, schooling, timeline, who pays visa fees

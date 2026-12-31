@@ -15,4 +15,5 @@
 | [feature 009-blog-reading](features/009-blog-reading.md) — Make blog articles easier to read and explore | done | 5/5 | — |
 | [feature 010-phone-buttons-and-article-header](features/010-phone-buttons-and-article-header.md) — Easier phone buttons and article titles first | done | 3/3 | — |
 | [feature 011-open-to-roles](features/011-open-to-roles.md) — Update the Open To roles to current job titles | done | 2/2 | — |
+| [feature 012-resume-update](features/012-resume-update.md) — Match the resume to the portfolio, add Blue CSS and drop the posts calendar | done | 4/4 | — |
 | [change 001-status-page](changes/001-status-page) — Status page with two monitors and alerts | done | 23/23 | — |

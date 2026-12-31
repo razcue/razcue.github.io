@@ -43,7 +43,7 @@ Then run `npm run build` and compare dates and titles across the copies.
 
 ## Config shape
 
-Same as `default.json`. Anything missing in a tailored config (contact info, education, skills keys) falls back to `default.json`.
+Same as `default.json`. Anything missing in a tailored config (contact info, education, skills keys) falls back to `default.json`. `headline` and `projects` fall back only when the language is the same.
 
 ```jsonc
 {
@@ -52,7 +52,10 @@ Same as `default.json`. Anything missing in a tailored config (contact info, edu
     "location": "Havana, Cuba",        // use "La Habana, Cuba" for es
     "availability": "Open to relocation with family · Visa sponsorship required"  // optional line under contact info
   },
+  "headline": "Software Engineer · Full Stack & Product",   // optional line under the name
   "summary": "...",
+  "shortSkills": { "technical": "...", "additional": "..." },   // optional, for the one-page version
+  "projects": [ { "name", "url", "description" } ],   // optional
   "skills": { "technical": "...", "additional": "...", "languages": "..." },
   "education": [ ... ],
   "experienceHighlights": [ "Result sentence @Company", ... ],   // used by the one-page version

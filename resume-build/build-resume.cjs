@@ -90,9 +90,19 @@ function loadDefaultConfig() {
  * Prioritizes config values, uses defaults for missing contactInfo/education
  */
 function mergeWithDefaults(config, defaults) {
+  // Texts from the defaults are in their language: a resume in another one brings its own
+  const sameLanguage =
+    (config.metadata?.language || 'en') ===
+    (defaults.metadata?.language || 'en');
+
   return {
     ...defaults,
     ...config,
+    headline: config.headline ?? (sameLanguage ? defaults.headline : ''),
+    // A tailored config with its own skills uses those in the short version too
+    shortSkills:
+      config.shortSkills ?? (config.skills ? null : defaults.shortSkills),
+    projects: config.projects ?? (sameLanguage ? defaults.projects : []),
     contactInfo: {
       ...defaults.contactInfo,
       ...(config.contactInfo || {}),
@@ -185,8 +195,12 @@ function renderResume(templateSource, config, isShort) {
     website: (config.contactInfo.website || '').replace(/^https?:\/\//, ''),
     // Optional line under the contact info, e.g. "Open to relocation · Visa sponsorship required"
     availability: config.contactInfo.availability || '',
+    headline: config.headline || '',
+    projects: config.projects || [],
     summary: config.summary || null,
-    skills: config.skills || null,
+    skills: isShort
+      ? { ...config.skills, ...config.shortSkills }
+      : config.skills || null,
     education: config.education || [],
     experience: isShort ? [] : config.experience || [],
     experienceHighlights: parsedHighlights,

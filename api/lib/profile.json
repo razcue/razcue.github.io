@@ -2,7 +2,7 @@
   "name": "Rayko Azcue",
   "headline": "Software Engineer: reliable software designed to boost conversions and meet business objectives",
   "yearsOfExperience": 8,
-  "summary": "Senior Front End & Full Stack Engineer with 8+ years building scalable, performant web applications across SaaS, e-commerce, and other sectors, with focus on Vue, Nuxt, PHP and TypeScript. Proven track record in remote-first distributed teams across US, Spain, and LATAM.",
+  "summary": "Software engineer with 8+ years building reliable web applications for e-commerce, emergency services, logistics, tourism, business management and more. Turns client problems into working software, end to end, listens first, then builds, and measures success by conversions and business objectives met. Gives back to the developer community with open source tools: agent-kit and Blue CSS. Proven track record in remote teams across the US, Spain and LATAM.",
   "location": "Havana, Cuba",
   "languages": "English (C1 - Advanced), Spanish (Native)",
   "openTo": {
@@ -30,13 +30,13 @@
   },
   "highlights": [
     "Built a company-wide ERP alone (Nuxt + Supabase) for a 3-province beverage distributor, saving an estimated 30+ hours/week of manual work and cutting stock discrepancies by ~70%. @El Asadito SRL",
-    "Increased organic traffic by 38% via polished SEO strategy and improved Core Web Vitals (LCP 3.2s → 1.4s, CLS 0.15 → 0.08). @Delfín Motor Labs SL",
-    "Shipped pixel-perfect, responsive UIs across internal CMS and consumer-facing monetization app, closing 120+ Jira tasks by translating Figma designs into production-ready front-end features. @Blue Creator Agency",
-    "Drove 15% conversion lift by migrating 40+ Vue components from Vuetify to Tailwind, cutting bundle size 19% and improving LCP from 9.1s to 6.6s. @Blue Creator Agency",
     "Architected and developed end-to-end CRM with WooCommerce integration, automated invoicing, and Panama tax compliance module from scratch. @BSE America",
-    "Mentored 3 junior developers, improving code review approval rate from 40% to 85% through code standards. @BSE America",
+    "Drove 15% conversion lift by migrating 40+ Vue components from Vuetify to Tailwind, cutting bundle size 19% and improving LCP from 9.1s to 6.6s. @Blue Creator Agency | Kimia Group",
+    "Increased organic traffic by 38% via polished SEO strategy and improved Core Web Vitals (LCP 3.2s → 1.4s, CLS 0.15 → 0.08). @Delfín Motor Labs SL",
     "Enhanced geolocation capabilities for Fire & EMS operations, built a barcode/QR scanner processing 5,000+ daily scans with >99% accuracy. @First Due",
-    "Led multi-tenant document management system with Elasticsearch capabilities, cutting typical search times from seconds to <1s. @Grupo de Electrónica para el Turismo"
+    "Led multi-tenant document management system with Elasticsearch capabilities, cutting typical search times from seconds to <1s. @Grupo de Electrónica para el Turismo",
+    "Mentored 3 junior developers, raising code review approval from 40% to 85%. @BSE America",
+    "Shipped pixel-perfect, responsive UIs across internal CMS and consumer-facing monetization app, closing 120+ Jira tasks by translating Figma designs into production-ready front-end features. @Blue Creator Agency | Kimia Group"
   ],
   "experience": [
     {
@@ -154,7 +154,7 @@
     }
   ],
   "skills": {
-    "technical": "Vue, Nuxt, React, Next, Angular, Node.js, Express.js, Nest, JavaScript, TypeScript, Tailwind, UnoCSS, Laravel, Yii, Symfony, PHP, PostgreSQL, AWS S3, Redis, Docker, Elasticsearch, Swagger, CI/CD, PHPUnit, Faker, Mockery, a11y, Core Web Vitals, SEO, Vuetify, PrimeReact, NgZorro, .NET, C#, Supabase, Vercel, Cloudflare, Linux/Ubuntu, VPS Setup, n8n, Agent Coding, Mono-repos, Vite, Webpack, Redux, Pinia, Zustand, SWR, SSR, SSG, shadcn/ui, shadcn-vue, React Testing Library, StoryBook, Astro, Sanity, Express.js, Sequelize ORM, Doctrine ORM, OAuth2, Laravel Passport, RabbitMQ, Serverless, AWS Lambda, Vercel Serverless Functions, Vercel Edge Functions, Cloudflare Workers, Eloquent ORM, Laravel Sanctum, Inertia.js, GitHub Actions, Nginx, SSL/TLS, Postman, Bruno, Sentry, ESLint, Prettier, CodeRabbit, i18n, SCSS, SASS, BEM Methodology, Conventional Commits, SOLID Principles, DRY, KISS, YAGNI, Google Analytics, Google Search Console, Lighthouse, Amazon's Alexa Skills",
+    "technical": "Vue, Nuxt, React, Next, Angular, Node.js, Express.js, Nest, JavaScript, TypeScript, Tailwind, UnoCSS, Laravel, Yii, Symfony, PHP, PostgreSQL, AWS S3, Redis, Docker, Elasticsearch, Swagger, CI/CD, PHPUnit, Faker, Mockery, a11y, Core Web Vitals, SEO, Vuetify, PrimeReact, NgZorro, .NET, C#, Supabase, Vercel, Cloudflare, Linux/Ubuntu, VPS Setup, n8n, Claude Code, Agent Coding, Spec-Driven Development, Automated Testing, MCP, Mono-repos, Vite, Webpack, Redux, Pinia, Zustand, SWR, SSR, SSG, shadcn/ui, shadcn-vue, React Testing Library, StoryBook, Astro, Sanity, Sequelize ORM, Doctrine ORM, OAuth2, Laravel Passport, RabbitMQ, Serverless, AWS Lambda, Vercel Serverless Functions, Vercel Edge Functions, Cloudflare Workers, Eloquent ORM, Laravel Sanctum, Inertia.js, GitHub Actions, Nginx, SSL/TLS, Postman, Bruno, Sentry, ESLint, Prettier, CodeRabbit, i18n, SCSS, SASS, BEM Methodology, Conventional Commits, SOLID Principles, DRY, KISS, YAGNI, Google Analytics, Google Search Console, Lighthouse, Amazon's Alexa Skills",
     "additional": "Team Leadership, Mentoring, Figma to Code, Pixel-Perfect Design, Mobile-First Design, Jira, Trello, Notion, Agile, Scrum, Kanban, Sprint Planning, Backlog Management, Cross-functional Collaboration, Technical Decision Making, Code Review, Technical Writing, Product and Module Ownership, Autonomy, Remote Work, Distributed Teams, Adaptability, Continuous Learning, Knowledge Sharing, Slack, Microsoft Teams, Pair Programming, Technical Interviewing, Stakeholder Communication"
   },
   "education": [
@@ -183,7 +183,20 @@
         "MCP"
       ],
       "status": "Deployed",
-      "url": "https://razcue.github.io/agent-kit/en"
+      "url": "https://razcue.github.io/agent-kit/"
+    },
+    {
+      "title": "Blue CSS",
+      "description": "An open source CSS framework without classes. It styles semantic, accessible HTML, works alongside Tailwind and shadcn, and ships only the styles your pages use.",
+      "technologies": [
+        "CSS",
+        "JavaScript",
+        "Vite",
+        "Nuxt",
+        "reka-ui"
+      ],
+      "status": "Deployed",
+      "url": "https://razcue.github.io/blue-css/"
     },
     {
       "title": "T3Super",
