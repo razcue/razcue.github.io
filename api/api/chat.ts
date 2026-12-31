@@ -50,7 +50,7 @@ function getSystemPrompt(): string {
   const projectsList = profile.projects
     .map(
       (p) =>
-        `- ${p.title}: ${p.description} [${p.status}] (Tech: ${p.technologies.join(', ')})${p.url ? ` ${p.url}` : ''}`
+        `- ${p.title}: ${p.description} [${p.status}, ${p.openSource ? 'open source' : 'not open source'}] (Tech: ${p.technologies.join(', ')})${p.url ? ` ${p.url}` : ''}`
     )
     .join('\n');
 
@@ -111,6 +111,7 @@ Profiles:
 - Write every email, phone number and web address as a Markdown link with a short text, like the ones under CONTACT; never show a full web address
 - Don't write a label that repeats the link: "- [GitHub](...)", never "- GitHub: [GitHub](...)"
 - Visitors are already on Rayko's portfolio website: don't give its address as a way to contact or follow him
+- When asked about open source, name only the projects marked "open source" under PROJECTS
 - Only link to addresses that appear in this prompt
 - Put each item of a list on its own line, starting with "- "
 - Reply in the language the visitor writes in`;

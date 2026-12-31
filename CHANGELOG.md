@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/): one version for
 the whole repository. The release process is described in `AGENTS.md`
 ("Versioning & Releases").
 
+## [1.10.1] - 2026-12-30
+
+### Fixed
+
+- The chat names only agent-kit and Blue CSS when asked about open source projects.
+
+### Removed
+
+- Old, unfinished and discontinued projects: the chat and Alexa only talk about the current ones.
+
 ## [1.10.0] - 2026-12-30
 
 ### Added
@@ -307,6 +317,7 @@ First versioned release: the portfolio as deployed at the time.
 - CI on every pull request: format, lint, type-check, build and Lighthouse
   budgets.
 
+[1.10.1]: https://github.com/razcue/razcue.github.io/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/razcue/razcue.github.io/compare/v1.9.2...v1.10.0
 [1.9.2]: https://github.com/razcue/razcue.github.io/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/razcue/razcue.github.io/compare/v1.9.0...v1.9.1

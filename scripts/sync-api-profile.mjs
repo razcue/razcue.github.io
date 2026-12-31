@@ -67,6 +67,7 @@ const profile = {
     description: project.description,
     technologies: project.technologies,
     status: en.projects.status[project.status] ?? project.status,
+    openSource: project.license === 'MIT',
     url: project.liveUrl ?? project.githubUrl,
   })),
 };

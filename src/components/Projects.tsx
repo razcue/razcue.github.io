@@ -46,8 +46,8 @@ function Screenshot({ prefix, alt }: { prefix: string; alt: string }) {
   );
 }
 
-// Only projects marked `featured` in src/i18n are shown here; the full list
-// also feeds the chat assistant (scripts/sync-api-profile.mjs).
+// Only projects marked `featured` in src/i18n are shown here; every project in
+// the list also feeds the chat and Alexa (scripts/sync-api-profile.mjs).
 export default function Projects({ locale }: ProjectsProps) {
   const t = getTranslation(locale);
   const items: ProjectItem[] = t.projects.items;

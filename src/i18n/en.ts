@@ -264,9 +264,6 @@ export default {
     status: {
       deployed: 'Deployed',
       alpha: 'Alpha',
-      'in-progress': 'In Progress',
-      deprecated: 'Deprecated',
-      idea: 'Idea',
     },
     items: [
       {
@@ -312,62 +309,6 @@ export default {
         status: 'alpha',
         featured: true,
         screenshots: '/projects/t3super',
-      },
-      {
-        title: 'My Wedding Website',
-        description:
-          'A simple and elegant website to showcase my wedding celebration. Features photo gallery and event details, with a beautiful interactive experience.',
-        technologies: ['Astro', 'React', 'TypeScript', 'UnoCSS', 'Three.js'],
-        githubUrl: 'https://github.com/razcue/my-weeding',
-        liveUrl: 'https://anais-rayko-weeding.vercel.app/',
-        license: 'MIT',
-        status: 'deployed',
-        pictureDesktopUrl: '/my-weeding-desktop.webp',
-        pictureMobileUrl: '/my-weeding-mobile.webp',
-      },
-      {
-        title: 'Aqua Bar & Grill',
-        description:
-          'A custom restaurant website featuring customized admin panel for easy content management powered by Sanity CMS. Built with high-performance Astro architecture, React components, UnoCSS styling, and Google Analytics 4 integration for comprehensive analytics.',
-        technologies: [
-          'Astro',
-          'Sanity',
-          'React',
-          'TypeScript',
-          'UnoCSS',
-          'GA4',
-        ],
-        license: 'Private',
-        status: 'in-progress',
-      },
-      {
-        title: 'EasyFolio Hub',
-        description:
-          'A zero-cost infrastructure platform that enables anyone to create stunning portfolio or CV websites without technical knowledge. Built as a source-available, community-driven solution using GitHub as the data layer and Vercel for hosting. Features a mobile-first responsive design powered by Nuxt, Vue, and UnoCSS.',
-        technologies: ['Nuxt', 'Vue', 'TypeScript', 'UnoCSS', 'GitHub API'],
-        githubUrl: 'https://github.com/razcue/easyfolio-hub',
-        liveUrl: 'https://easyfolio-hub.vercel.app/',
-        license: 'Source-available',
-        status: 'deprecated',
-        pictureDesktopUrl: '/easyfolio-hub-desktop.webp',
-        pictureMobileUrl: '/easyfolio-hub-mobile.webp',
-      },
-      {
-        title: 'EasyFolio Template',
-        description:
-          'A flexible, public template for creating professional portfolio and CV websites. Features customizable themes with light/dark mode support, JSON-based content management, and ready-to-deploy configuration for GitHub Pages or Vercel. Built with Nuxt, Vue, and UnoCSS for a fully responsive experience.',
-        technologies: ['Nuxt', 'Vue', 'TypeScript', 'UnoCSS'],
-        githubUrl: 'https://github.com/razcue/easyfolio-template',
-        license: 'CC BY-NC 4.0',
-        status: 'deprecated',
-      },
-      {
-        title: 'In-Tool Companions',
-        description:
-          'A SaaS on AI-powered embeddable widgets and extensions featuring interactive companions with chat capabilities and integrated applications. Designed for code editors, browsers, and other tools; providing a unified platform for creating, managing, and deploying intelligent companions across different environments.',
-        technologies: ['Nuxt', 'TypeScript', 'AI/ML', 'WebSocket', 'APIs'],
-        license: 'Private',
-        status: 'idea',
       },
     ],
   },
